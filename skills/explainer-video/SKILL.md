@@ -95,6 +95,6 @@ description lines into the title field.
 Skills from the same repo (`maleonro/startup-product-skills`); install the ones you use.
 
 - `youtube-seo`: the publish package and its checker. Needed for step 10.
-- `landing-page`: `JUAN.md` and `JUAN-PROMPT.md`, the full design-judge pattern. Optional.
+- `design-judge`: the full design-judge pattern (its `OTHER-MEDIA.md` covers video). Optional.
 - `product-launch-video`: 15-45 s launch films. Its `references/remotion.md` covers Remotion and its
   `scripts/motion.py` is a start for the frozen-frame measure. Optional.

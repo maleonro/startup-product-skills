@@ -123,7 +123,7 @@ exact, the image bill can drop close to zero. Voice and music remain.
 npx skills add maleonro/startup-product-skills --skill explainer-video
 npx skills add maleonro/startup-product-skills --skill youtube-seo
 # optional: the full design-judge pattern, and Remotion notes plus a motion meter
-npx skills add maleonro/startup-product-skills --skill landing-page
+npx skills add maleonro/startup-product-skills --skill design-judge
 npx skills add maleonro/startup-product-skills --skill product-launch-video
 ```
 
@@ -157,4 +157,4 @@ teaches.
     sheets.
   - Poppler's `pdftotext`, [OpenAlex](https://openalex.org), [Crossref](https://www.crossref.org)
     and [PubMed](https://pubmed.ncbi.nlm.nih.gov) for fact-checking.
-- The design-judge loop comes from this repo's `landing-page` skill.
+- The design-judge loop comes from this repo's `design-judge` skill.

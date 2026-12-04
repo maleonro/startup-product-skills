@@ -52,8 +52,8 @@ Two rights are separate: **the composition** and **the recording**.
 
 ## Judge it with evidence
 
-You cannot watch it. Build the evidence, then give it to a design judge (the `landing-page`
-skill's Juan is one) until 8/10:
+You cannot watch it. Build the evidence, then give it to a design judge (this repo's
+`design-judge` skill; its `OTHER-MEDIA.md` covers video) until 8/10:
 
 - frames decoded to images, and a contact sheet of every 4th frame per scene;
 - a strip of the frames on each side of every cut;

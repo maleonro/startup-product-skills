@@ -88,9 +88,9 @@ A fresh subagent each round, on your strongest model, that scores and never edit
 - Ask for a verdict file: a score out of 10, the top 3 issues, and exact fixes with shot names.
 - From round 2, give it the previous verdict and ask which fixes landed: fixed, partly or not.
 - Apply the fixes, render, measure, and run a new judge. Stop at 8/10, or when the owner approves.
-- The full pattern, with a prompt template, is `JUAN.md` and `JUAN-PROMPT.md` in this repo's
-  `landing-page` skill (install it too, or work from this section). It is written for app screens:
-  say the evidence is a video's sheets and measures.
+- The full pattern, with a prompt template, is this repo's `design-judge` skill (install it too, or
+  work from this section). Its `OTHER-MEDIA.md` covers video: contact sheets, motion measured
+  without the camera, and a viewer with no context who retells the story.
 
 ## 7. Tooling traps
 

@@ -20,13 +20,13 @@ It stops the two usual failures: pretty pages that say nothing you can check, an
 - [`SKILL.md`](SKILL.md) — the order, the rules and the checklist.
 - [`COPY.md`](COPY.md) — how to write and fact-check the copy document.
 - [`MASCOT.md`](MASCOT.md) — sprite sheets, the interactive component, the peeking-bust pattern, the render brief, where a mascot does not go.
-- [`JUAN.md`](JUAN.md) — how to run the design judge: plan mode, mock and live rounds, hard states, the review panel.
-- [`JUAN-PROMPT.md`](JUAN-PROMPT.md) — the prompt template for each Juan round.
+- [`JUAN.md`](JUAN.md) — what is different about the design judge on a landing: a named bar, the review panel, landing evidence. The loop itself and its prompt template live in the [`design-judge`](../design-judge/) skill; install it too.
 
 ## Install
 
 ```bash
 npx skills add maleonro/startup-product-skills --skill landing-page
+npx skills add maleonro/startup-product-skills --skill design-judge   # Juan runs on it
 ```
 
 ## Credits

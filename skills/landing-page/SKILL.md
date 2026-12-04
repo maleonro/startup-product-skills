@@ -9,7 +9,7 @@ The home page is the one screen every buyer sees. This skill builds it in the or
 
 Worked example throughout: the Kairon home relaunch (Sept 2026). Its decisions are quoted as examples, not rules.
 
-**Read before building:** [COPY.md](COPY.md) (the copy document), [MASCOT.md](MASCOT.md) (only if the page gets a character), [JUAN.md](JUAN.md) + [JUAN-PROMPT.md](JUAN-PROMPT.md) (the design judge).
+**Read before building:** [COPY.md](COPY.md) (the copy document), [MASCOT.md](MASCOT.md) (only if the page gets a character), [JUAN.md](JUAN.md) (the design judge; it runs on this repo's [`design-judge`](../design-judge/) skill).
 
 ## The order (do not skip ahead)
 
@@ -21,7 +21,7 @@ Worked example throughout: the Kairon home relaunch (Sept 2026). Its decisions a
 
 4. **Let search volume pick the words.** Look up monthly volume for the candidate phrases in each market before choosing the H1, the `<title>` and the description. Kairon's hero dropped "outbound", "LinkedIn" and "email" for "Claude MCP": 5,400 searches a month against 390 for "linkedin outreach". Words with volume that left the H1 go in the title and description.
 
-5. **Shape the page with Juan while it is a plan.** Give Juan today's page (screenshots) and the copy document. Ask for structure, not pixels. See [JUAN.md](JUAN.md) (plan mode).
+5. **Shape the page with Juan while it is a plan.** Give Juan today's page (screenshots) and the copy document. Ask for structure, not pixels. See [`design-judge`](../design-judge/SKILL.md) (plan mode) and [JUAN.md](JUAN.md).
 
 6. **Put the product working in the fold.** Not a screenshot, not an illustration: rebuild the product's real surface as a component and let it play a real story in about ten seconds. Kairon's fold is one dark band: the claim and the trial button on the left, a rebuilt Claude window on the right running a real request to a live campaign. Section order after the fold: the pain, the solutions, the proof, the price, the ask. Doubts go on their own FAQ page, linked from the nav.
 
@@ -31,7 +31,7 @@ Worked example throughout: the Kairon home relaunch (Sept 2026). Its decisions a
 
 9. **Motion enhances what is already there.** The page is prerendered and fully visible at first paint; every animation only moves content that is already on screen, and `prefers-reduced-motion` gets none of it. One accent color per surface: on Kairon's fold it belongs to the trial button, so an arrow sticker that competed with it was redrawn in neutrals.
 
-10. **Judge the mock, then the live page, with Juan until 8/10.** HTML mock with the real tokens, screenshots light and dark at every width, Juan writes a verdict with a score and exact fixes, you apply them, repeat. Then the same on the real built page. See [JUAN.md](JUAN.md).
+10. **Judge the mock, then the live page, with Juan until 8/10.** HTML mock with the real tokens, screenshots light and dark at every width, Juan writes a verdict with a score and exact fixes, you apply them, repeat. Then the same on the real built page. See [`design-judge`](../design-judge/SKILL.md) (judge loop) and [JUAN.md](JUAN.md) (the panel).
 
 11. **Verify in every language, in the browser.** Open the page in each locale. A string that lives in two dictionaries (a shared one and a page one that overrides it) type-checks perfectly while the two languages sell different things. Grep both whenever copy is renamed.
 
