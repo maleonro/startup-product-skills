@@ -97,7 +97,7 @@ No paid step runs without the owner's OK on the exact cost, and the owner runs e
 ```bash
 npx skills add maleonro/startup-product-skills --skill browser-game
 # optional: the design judge for the trailer, and Remotion notes
-npx skills add maleonro/startup-product-skills --skill landing-page
+npx skills add maleonro/startup-product-skills --skill design-judge
 npx skills add maleonro/startup-product-skills --skill product-launch-video
 ```
 

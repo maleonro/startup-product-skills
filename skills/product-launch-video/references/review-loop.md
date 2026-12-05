@@ -1,9 +1,9 @@
 # The design-judge loop
 
 A strict, read-only design subagent judges the plan, then each render, until it scores 8/10
-("I would ship it as is"). If the repo has a named design judge (e.g. a `juan` skill), use it and
-its prompt template; otherwise launch a general-purpose agent with the prompt below. One judge
-across rounds (resume the same agent) keeps context; give it its previous verdict every time.
+("I would ship it as is"). If you have this repo's `design-judge` skill (or a named judge of
+your own), use it and its prompt template; otherwise launch a general-purpose agent with the
+prompt below. Run a fresh judge each round. Give it its previous verdict and its scores so far.
 
 ## Plan mode (before building)
 Give it: the brief in the user's words, the research on the bar, the brand manual and site, the

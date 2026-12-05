@@ -91,6 +91,6 @@ played (`dist-v<n>/`) so you can go back to it.
 
 Skills from the same repo (`maleonro/startup-product-skills`); install the ones you use.
 
-- `landing-page`: `JUAN.md` and `JUAN-PROMPT.md`, the design judge used on the trailer. Optional.
+- `design-judge`: the design judge used on the trailer (its `OTHER-MEDIA.md` covers video). Optional.
 - `product-launch-video`: Remotion and the motion measures. Optional, for step 9.
 - `build-feature` and `review-loop`: the PR discipline, if the game lives in a product repo.
