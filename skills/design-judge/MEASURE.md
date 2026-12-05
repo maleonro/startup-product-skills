@@ -12,7 +12,7 @@ Measure the whole row: the `<label>`, the box of the button. Do not measure the 
 
 - `y + height <= viewport height` cannot fail on a `sticky` element. A pinned row meets it at any height.
 - Playwright's `toBeInViewport()` with no `ratio` passes with any overlap. A row that hung 94 px off the edge passed. Always use `toBeInViewport({ ratio: 1 })`.
-- `ratio: 1` checks containment, not occlusion. An element can sit fully inside the window and still be painted under another one. Add a hit-test. Take 5 points inside the element's box: the center, and 4 points about a quarter of the way in from each corner (rounded corners do not count as the element). At each point, `el.contains(document.elementFromPoint(x, y))` must be true. Anything else fails. An ancestor on top means the element is clipped or cannot be hit there. Any other element (a sibling, a portal, a fixed bar) is an overlay.
+- `ratio: 1` only says the element is inside the window. Another element can still be drawn on top of it. Add a hit-test. Take 5 points inside the element's box: the center, and 4 points about a quarter of the way in from each corner (rounded corners do not count as the element). At each point, ask `document.elementFromPoint(x, y)` what is on top. It must be the element, something inside it, or one of its ancestors. An ancestor passes because a disabled button lets the pointer through to its parent (`pointer-events: none`). Anything else (a sibling, a portal, a fixed bar) is an overlay, and the check fails. Print the tag on top, so you can see what covers it.
 
 Make both claims, on the row and on the action, at every size and in every language.
 
@@ -47,21 +47,21 @@ for (const [width, height] of SIZES) {
     const r = await page.locator(sel).first().evaluate((el) => {
       const b = el.getBoundingClientRect();
       const points = [[0.5, 0.5], [0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]];
-      const covered = points.filter(([fx, fy]) => {
-        const top = document.elementFromPoint(b.x + b.width * fx, b.y + b.height * fy);
-        return !el.contains(top);
-      }).length;
-      return { x: b.x, y: b.y, w: b.width, h: b.height, bottom: b.bottom, covered };
+      const onTop = points
+        .map(([fx, fy]) => document.elementFromPoint(b.x + b.width * fx, b.y + b.height * fy))
+        .filter((top) => !top || !(el === top || el.contains(top) || top.contains(el)))
+        .map((top) => (top ? top.tagName.toLowerCase() : 'outside'));
+      return { x: b.x, y: b.y, w: b.width, h: b.height, bottom: b.bottom, onTop };
     });
     const fits = r.y >= 0 && r.bottom <= height && r.x >= 0 && r.x + r.w <= width;
-    console.log(`${width}x${height}  ${sel}  x=${r.x} y=${r.y} w=${r.w} h=${r.h}  fits=${fits}  covered=${r.covered}/5`);
+    console.log(`${width}x${height}  ${sel}  x=${r.x} y=${r.y} w=${r.w} h=${r.h}  fits=${fits}  covered=${r.onTop.length}/5 ${r.onTop.join(',')}`);
   }
   await page.close();
 }
 await browser.close();
 ```
 
-Run it once per language (switch the locale in the URL or in the saved session). `covered` must be 0 and `fits` must be true for every element that must be visible without scrolling or sideways overflow.
+Run it once per language (switch the locale in the URL or in the saved session). `covered` must be 0 and `fits` must be true for every element that must be visible without scrolling or sideways overflow. A point outside the window prints `outside`, so an element below the fold shows `fits=false` and `outside` together. Read `fits` first.
 
 ## What a screenshot cannot show
 
