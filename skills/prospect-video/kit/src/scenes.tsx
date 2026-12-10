@@ -47,6 +47,39 @@ const parseMarks = (text: string) => {
   });
 };
 
+export const Statement: React.FC<{ s: Extract<Scene, { type: 'statement' }> } & Ctx> = ({ s, accent, words, dur, say, first }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const toks = parseMarks(s.text ?? say);
+  const sayN = say.split(/\s+/).filter(Boolean).length;
+  const synced = !s.strike && s.atWord === undefined && toks.length === sayN && words.length === sayN && !first;
+  const litAt = first ? 0 : wordAt(words, s.atWord, words[0] ?? 0);
+  const size = toks.length <= 7 ? 132 : toks.length <= 14 ? 104 : 88;
+  const cross = ramp(f, fps, wordAt(words, s.strikeAtWord, litAt), 0.2);
+  return (
+    <div style={{ maxWidth: 1650 }}>
+      {s.strike && (
+        <div style={{ position: 'relative', display: 'inline-block', fontSize: 72, fontWeight: 600, letterSpacing: '-0.02em', color: cross > 0.5 ? D.dim : D.mute, marginBottom: 20 }}>
+          {s.strike}
+          <div style={{ position: 'absolute', left: 0, top: '56%', height: 6, width: `${cross * 100}%`, background: accent, borderRadius: 3 }} />
+        </div>
+      )}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0 28px', fontSize: size, fontWeight: 600, lineHeight: 1.1, letterSpacing: '-0.025em' }}>
+        {toks.map((t, i) => {
+          const at = synced ? words[i] : litAt;
+          const lit = first ? 1 : interpolate(f, [at * fps, at * fps + 6], [0, 1], { ...clamp });
+          const color = lit > 0.5 ? (t.hl ? accent : D.text) : D.dim;
+          return (
+            <span key={i} style={{ color }}>
+              {t.w}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
 export const Stat: React.FC<{ s: Extract<Scene, { type: 'stat' }> } & Ctx> = ({ s, accent, locale, words }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
