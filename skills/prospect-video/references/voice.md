@@ -13,7 +13,7 @@ ELEVENLABS_API_KEY=...        # your own key, from your ElevenLabs profile
 ELEVENLABS_VOICE_ID=...       # the id of the cloned voice
 ```
 
-Prices and plan limits change: read ElevenLabs' pricing page before a large batch. The voice
+**Cloning needs a paid plan.** The free plan does not include Instant Voice Cloning: check ElevenLabs' pricing page for the cheapest plan that does. Prices and plan limits change: read it again before a large batch. The voice
 step shows the character count before it sends anything, stops above `ELEVENLABS_MAX_CHARS`
 (default 4000), and keeps every take in `videos/<slug>/takes/`. A line whose text did not change is
 never sent again. An 80-second video is about 1000 to 1400 characters.

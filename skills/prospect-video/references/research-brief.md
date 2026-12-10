@@ -1,7 +1,7 @@
 # Research brief
 
 Read-only research. Never send, invite, create lists or campaigns, or write anything in your
-outreach tool while researching. Return the result as notes with the date of each read.
+outreach tool while researching. Save the result as `videos/<slug>/research.md` with the date of each read (format at the end of this file).
 
 The tool names below are the [Kairon](https://heykairon.com) MCP's. Any LinkedIn data source
 that returns people, companies, posts and job posts works: use its nearest equivalent.
@@ -11,15 +11,42 @@ network results depend on whose account runs the search.
 
 ## What to produce
 
-| # | Item | Mode A (a prospect) | Mode B (an area) |
-|---|---|---|---|
-| 1 | **Sells** | One line from their own site, one short quote, who they sell to, in which countries | Not needed. Instead: the buyer's title, company type and size, countries |
-| 2 | **Market** | Count of their buyer with sharp filters. Keep the exact filters | Count of the area's buyer with sharp filters. Keep the exact filters |
-| 3 | **Network** | 3 or 4 real fits in the sender's network (name, title, company, city) and in the prospect's | Skip, or "contacts in common" if true |
-| 4 | **Signal** | The best "why now" for their buyers | The best "why now" across the area |
-| 5 | **Deciders** | Who decides at the 2 highlighted companies | Who decides at 3 typical companies |
-| 6 | **Messages** | 2 or 3 example first messages, as the prospect writing to their buyers | 1 or 2 example first messages, as the sender writing to the area's buyers |
-| 7 | **Weakest point** | One honest sentence | One honest sentence |
+The two modes need different research, because the viewer is different. In mode A the viewer
+sells, so their buyers are the value. In mode B the viewer is the buyer, so **their own work** is
+the value.
+
+### Mode A: one named prospect
+
+| # | Item | What |
+|---|---|---|
+| 1 | **Sells** | One line from their own site, one short quote, who they sell to, in which countries |
+| 2 | **Market** | Count of their buyer with sharp filters. Keep the exact filters |
+| 3 | **Network** | 3 or 4 real fits in the sender's network (name, title, company, city) and in the prospect's |
+| 4 | **Signal** | The best "why now" for their buyers |
+| 5 | **Deciders** | Who decides at the 2 highlighted companies |
+| 6 | **Messages** | 2 or 3 example first messages, as the prospect writing to their buyers |
+| 7 | **Weakest point** | One honest sentence |
+
+### Mode B: one buyer area (for the video)
+
+| # | Item | What |
+|---|---|---|
+| 1 | **The signal** | The best "why now" across the area, with its count: "11 lenders posted collector jobs this month" (see "Pick the signal" below) |
+| 2 | **The work inside the signal** | Open the posts and count the tasks they ask for (call debtors, send payment reminders, log promises to pay). Keep 3 tasks, each as "N of M posts". Quote the post when you can |
+| 3 | **One real calculator run** | Put stated example inputs (team size, hours per week) into the real calculator, and copy **its result and the inputs** exactly. The video shows what the tool returns, not a number you computed. Say in the video that the inputs are an example |
+| 4 | **Weakest point** | One honest sentence |
+
+### Send list (not in the video)
+
+For mode B, who to send the video to is research too, but it feeds your outreach, not the video.
+Keep it in `research.md` for the bubbles and the campaign:
+
+| # | Item | What |
+|---|---|---|
+| 1 | **Market** | Count of the area's buyer with sharp filters. Keep the exact filters |
+| 2 | **Deciders** | Who decides at 3 typical companies |
+| 3 | **Messages** | 1 or 2 example first messages, as the sender writing to the area's buyers (40-59 words, below) |
+| 4 | **Network** | "Contacts in common", only if true |
 
 ## Tools, in the order that worked
 
@@ -34,9 +61,11 @@ network results depend on whose account runs the search.
    distance to get everyone the prospect knows that the sender does not. If fewer than 3 fit,
    say what is true ("start from contacts in common") instead of inventing "your network".
 4. **Signal**: test two or three types, pick the best (below).
-5. **Deciders**: `search_people` at the 2 or 3 companies, then `linkedin_fetch` each to confirm the
+5. **Mode B, the work**: `job_search` or `signal_search` returns the posts; read each one and tally
+   the tasks. Then run the real calculator with the example inputs.
+6. **Deciders**: `search_people` at the 2 or 3 companies, then `linkedin_fetch` each to confirm the
    title and the start month.
-6. **Messages**: write them last, from facts you verified.
+7. **Messages**: write them last, from facts you verified.
 
 ## Pick the signal: type first, then two tests
 
@@ -82,7 +111,12 @@ What went wrong when this was first tried, so you do not repeat it:
 
 40 to 59 words. One real, checked reason. An offer made for that person (a short video, a
 one-page map, a calculation). One yes/no question. No link. Never a demo. Never claim work you
-did not do: promise it. In the language of the person who receives it.
+did not do: **promise it** ("I can put together...", "We have a calculator that shows...", never
+"I put together a calculation of how much your team could recover"). If the message needs the
+reader's numbers, ask for them: "Tell me how many are on the team and I will send the calculation."
+Example (40 words): "Hola Lucía, vi que Crédito Ejemplo busca gestores de cobranza. Tenemos una
+calculadora que muestra cuántas horas de llamadas y recordatorios se pueden automatizar. Si me
+decís cuántos son en el equipo, te paso la cuenta hecha. ¿Te sirve?" In the language of the person who receives it.
 
 The offer depends on who the leads are. Founders and small tech teams answer to "can I have 20
 minutes of your view?". Established companies (banks, lenders, insurers, universities) do not:
@@ -93,7 +127,9 @@ offer something made for them, such as a benchmark, a calculation or a list they
 ```
 mode: A | B
 sells / buyer: ...
-market: <count> — filters: <exact filters> — read on <date>
+market: <count> — filters: <exact filters> — read on <date>   (mode B: send list only)
+the work (mode B): <task> — N of M posts, x3
+calculator run (mode B): inputs ..., result ... — run on <date>
 network: <source: sender's | prospect's | mutual> — kept: ... — dropped: ... and why
 signals tested: <type, count, passed direct?, passed enough?> x2-3 → chosen: ...
 signal rows: 5 rows (company, what happened, when), highlight 2

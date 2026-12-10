@@ -1,8 +1,8 @@
 # prospect-video
 
-A [Claude Code](https://claude.com/claude-code) skill that makes a personalized prospecting video
-of about 80 seconds, for one named prospect or for one buyer area that a team sends to many
-prospects. It is a script, one call to ElevenLabs per line with a cloned voice of someone on your
+A [Claude Code](https://claude.com/claude-code) skill that makes a personalized prospecting video:
+about 80 seconds for one named prospect, or 35 to 50 seconds for one buyer area that a team sends
+to many prospects. It is a script, one call to ElevenLabs per line with a cloned voice of someone on your
 team, a couple of review rounds, and optionally a short webcam clip of that person in a small box.
 
 The research behind each video is real: the market size, a "why now" signal, who decides, and
@@ -13,7 +13,7 @@ the MP4 and the 2 or 3 chat bubbles to send with it: it never sends anything.
 ## What you get
 
 - A research brief that picks the signal and the network, with two tests every list must pass.
-- A script structure of 12 beats mapped to 7 scene types, with the word-sync rules that matter.
+- Two scripts: 12 beats for a named prospect and 6 for a buyer area, mapped to 8 scene types, with the word-sync rules that matter.
 - A Remotion kit: `video.json` in, a 1080p MP4 out. Dark stage, one accent colour, system fonts,
   word-synced text, captions, optional webcam box. No media or fonts are included.
 - Voice by ElevenLabs with your own key and your own cloned voice. The step shows the character
@@ -22,9 +22,10 @@ the MP4 and the 2 or 3 chat bubbles to send with it: it never sends anything.
 
 ## Two modes
 
-- **One prospect**: "Jordan, I made this for Sample Logistics." Their network, their signal.
-- **One area**: "If you run collections at a lender, this is for you." One video per buyer area,
-  ending on that area's ROI calculator or offer, sent to everyone in the area.
+- **One prospect** (about 80 s): "Jordan, I made this for Sample Logistics." Their network, their signal.
+- **One area** (35-50 s): about the viewer's own work. "11 lenders are hiring collectors this month, and
+  the tasks are the same." One video per buyer area, with what that area's ROI calculator returns,
+  sent to everyone in the area. The video has no message examples: they belong in the send list.
 
 Spanish (voseo or "tú"), English and Portuguese are supported: write each version from scratch.
 
@@ -39,7 +40,7 @@ Spanish (voseo or "tú"), English and Portuguese are supported: write each versi
 
 ## Needs
 
-Node 20 or newer, an ElevenLabs account with a cloned voice, and a LinkedIn data source (Kairon
+Node 20 or newer, a paid ElevenLabs plan with Instant Voice Cloning (the free plan does not include it; check the pricing page for the cheapest plan that does), and a LinkedIn data source (Kairon
 for the research steps as written). The "agent per research" step needs an agent with subagents,
 such as Claude Code.
 
@@ -59,5 +60,6 @@ Or copy the folder into your skills directory:
 
 ```bash
 cp -r skills/prospect-video ~/.claude/skills/prospect-video
-cd ~/.claude/skills/prospect-video/kit && npm install
+# work outside the skill folder, so a skill update never touches your videos and voice takes:
+cp -r ~/.claude/skills/prospect-video/kit ~/prospect-videos && cd ~/prospect-videos && npm install
 ```

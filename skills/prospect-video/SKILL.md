@@ -1,13 +1,13 @@
 ---
 name: prospect-video
-description: Makes a personalized prospecting video of about 80 seconds, either for one named prospect or for one buyer area (collections, payroll, logistics...) that a team sends to many prospects. It researches real data on LinkedIn (market size, network, a "why now" signal, who decides, example messages), writes a short script, voices it with a cloned voice through ElevenLabs, optionally adds a small webcam box, renders it in Remotion and writes the 2-3 chat bubbles to send with it. It stops at the MP4 and never sends anything. Use when the user wants a prospecting video, a "video for this prospect", a video per buyer area or segment, a video to send after a "can I record you a short video?" reply, an outbound video with a cloned voice, or a video that goes with an ROI calculator or lead magnet.
+description: Makes a personalized prospecting video, either for one named prospect (about 80 seconds) or for one buyer area (collections, payroll, logistics...) that a team sends to many prospects (35-50 seconds). It researches real data on LinkedIn (market size, network, a "why now" signal, who decides, example messages), writes a short script, voices it with a cloned voice through ElevenLabs, optionally adds a small webcam box, renders it in Remotion and writes the 2-3 chat bubbles to send with it. It stops at the MP4 and never sends anything. Use when the user wants a prospecting video, a "video for this prospect", a video per buyer area or segment, a video to send after a "can I record you a short video?" reply, an outbound video with a cloned voice, or a video that goes with an ROI calculator or lead magnet.
 ---
 
 # Prospect video
 
 A prospect gets one video that shows, with real data, that you already did the work for them
-(or for their area). One voice, a dark stage, five or six scenes, about 80 seconds.
-It is not a screen recording and not a pitch deck.
+(or for their area). One voice, a dark stage, a few scenes: about 80 seconds for one prospect,
+35 to 50 seconds for an area. It is not a screen recording and not a pitch deck.
 
 The whole thing is: a script, **one call to ElevenLabs per line** with a cloned voice of someone on
 your team, **a couple of review rounds**, and optionally **a webcam clip of that person in a
@@ -38,18 +38,25 @@ small box** at the bottom. The kit in [`kit/`](kit/) renders it from one JSON fi
 
 ## Two modes
 
-| | A. One named prospect | B. One buyer area (segment) |
+The viewer decides which story the video tells. In **A** the viewer sells, so the list of their
+buyers is the value. In **B** the viewer is the buyer, so the value is their own work.
+
+| | A. One named prospect (about 80 s) | B. One buyer area (35-50 s) |
 |---|---|---|
 | Who gets it | One person, by name | Everyone in an area: collections, payroll, field service... |
-| Opening | "Jordan, I made this for Sample Logistics." | "If you run collections at a lender, this is for you." |
-| Research | Their site, their market, **your network** next to theirs, a signal at their company | The area's buyer, the market size, a signal across the area, 3 to 5 typical companies |
-| Messages on screen | Written as them, to people they sell to | Written as you, to the area's buyers |
-| Ends with | "Can I run this for you this week?" | The calculator, report or offer built for that area |
-| Reuse | None | Same MP4 to every prospect in the area, sent with a one-line personal bubble |
+| The video is about | **Their** prospecting: their buyers, their network, their signal | **The viewer's work**: the tasks their area repeats, and what the calculator or offer gives back |
+| Opening | "Jordan, I made this for Sample Logistics." | A real number from the signal: "11 lenders are hiring collectors this month." |
+| Research | Their site, their market, your network next to theirs, a signal at their company | The work inside a signal (3 tasks, "N of M posts") and one real calculator run |
+| Messages on screen | Written as them, to people they sell to | **None.** Example messages go to your send list and the chat bubbles, not the video |
+| Ends with | "Want me to run this for you this week?" | A question they can answer in chat ("How many are in your team?"), and the link in the bubble |
+| Reuse | None | Same MP4 to every prospect in the area, with a one-line personal bubble |
 
-Mode B example: a team that has an ROI calculator per area makes one video per area, ends it on
-that area's calculator link, and sends the file to every prospect in the area. Use real, public
-companies only as "examples of who is hiring" if you checked them, never as "our clients".
+Mode B example: a team that has an ROI calculator per area makes one video per area. The video
+says what the area's job posts ask for, shows what the real calculator returns for stated example
+inputs (for instance hours recovered), and ends on a question. Who to send it to (market size,
+deciders, example messages) is research for the **send list**, not content for the video.
+Use real, public companies only as "examples of who is hiring" if you checked them, never as
+"our clients".
 
 In both modes the video is in the **prospect's language**: Spanish with voseo (Argentina,
 Uruguay) or with "tú" (everyone else), English, or Portuguese. Write each version from scratch.
@@ -58,15 +65,29 @@ Do not translate a finished script.
 ## Workflow
 
 ```
+- [ ] 0. First run, once: the setup works before any research      (kit/README.md)
 - [ ] 1. Intake: mode, who sends, language, the offer, the one angle
 - [ ] 2. Research with real data and pick the signal and the network   (references/research-brief.md)
 - [ ] 3. Fix the weakest point before building; show the idea as text and get a yes
 - [ ] 4. Script: 9-12 lines, one beat each                              (references/script-structure.md)
 - [ ] 5. Voice: record the lines, listen, fix what sounds wrong         (references/voice.md)
-- [ ] 6. Stills: look at 6 frames, fix, then render the MP4
+- [ ] 6. Stills: look at frame 0 and 6 more, fix, then render the MP4
 - [ ] 7. Review rounds until the checklist passes                       (references/review-checklist.md)
 - [ ] 8. Web copy and 2-3 bubbles. Stop. Hand both to the owner.
 ```
+
+### 0. First run (once, 10 minutes)
+
+Do this before any research, so a wrong key or voice shows up now and not after an hour of work.
+1. `node -v` must say 20 or newer.
+2. **Copy `kit/` out of the skill folder** to `~/prospect-videos/` and work there. Updating or
+   reinstalling the skill can overwrite the folder it lives in, and your voice takes cost money.
+3. `cd ~/prospect-videos && npm install`.
+4. Create the `.env` file there yourself with `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID`
+   (copy `.env.example`). Never paste the key into the chat. Cloning a voice needs a paid
+   ElevenLabs plan (see [references/voice.md](references/voice.md)).
+5. Smoke test: `npm run new -- test && npm run voice -- test --dry && npm run voice -- test && npm run frames -- test`.
+   If the owner hears their voice and you see 7 stills, the setup works.
 
 ### 1. Intake
 
@@ -97,18 +118,18 @@ Show the owner the idea as text (buyer, signal, offer, messages) and build only 
 
 ### 4. Script
 
-Use [references/script-structure.md](references/script-structure.md): the beats, the word counts
-and how each beat maps to a scene type of the kit. Write the whole script as `videos/<slug>/video.json`
-(start with `npm run new -- <slug>`).
+Use [references/script-structure.md](references/script-structure.md): mode A has about 12 beats,
+mode B has 6. Each beat maps to a scene type of the kit. Write the whole script as
+`videos/<slug>/video.json` (start with `npm run new -- <slug>`, or `--from prospect` for mode A),
+and keep the research in `videos/<slug>/research.md`.
 
 ### 5-6. Voice and stills
 
-Set up once with the [kit README](kit/README.md) (`npm install`, `.env`). Then:
+From your work folder (`~/prospect-videos`, see step 0):
 
 ```bash
-cd kit
 npm run voice -- <slug>      # records only changed lines; prints the character count first
-npm run frames -- <slug>     # 6 stills in frames/<slug>/. Look at them.
+npm run frames -- <slug>     # frame 0 (the thumbnail) and 6 more stills in frames/<slug>/. Look at them.
 npm run render -- <slug>     # out/<slug>-v1.mp4
 npm run web -- <slug>        # a light copy for chat apps (about 14 MB)
 ```

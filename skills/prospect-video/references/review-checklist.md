@@ -17,7 +17,8 @@ watches the full MP4 with sound. Fix every note in one batch and render as `--na
 - [ ] One angle. The same idea is in the spoken line, on screen, in the messages and in the bubbles.
 - [ ] The weakest point is written down and is either fixed or the smallest part of the story.
 - [ ] The example messages offer something made for that person. None offers a demo.
-- [ ] The messages are 40 to 59 words, one real reason, one yes/no question, no link.
+- [ ] The messages (in the send list and the bubbles) are 40 to 59 words, one real reason, one yes/no question, no link, and promise instead of claiming ("I can put together...", never "I put together...").
+- [ ] Mode B only: the video talks about the viewer's work. It has no market size of their peers, no "who decides" and no example messages.
 
 **Language**
 - [ ] Voseo only for Argentina and Uruguay, "tú" elsewhere, in the lines AND the bubbles.
@@ -29,7 +30,11 @@ watches the full MP4 with sound. Fix every note in one batch and render as `--na
 - [ ] Nothing is cut off, overlapped or too small to read on a phone. Names fit their columns.
 - [ ] The webcam box does not cover text. The caption does not collide with the box.
 - [ ] Counts landed (a count-up caught mid-animation is not a bug: check one second later).
-- [ ] The first frame says what the video is, in a glance, with no sound.
+- [ ] `00-first.png` (frame 0) is full: the hook text is lit and the camera box is there. Chat apps use it as the thumbnail.
+- [ ] Nothing sits still for more than 2 seconds (something appears, counts or changes on every line).
+- [ ] No scene shows more than 7 words as a headline. The voice says the rest.
+- [ ] One orange per scene, on what the voice is saying. Bars use a true scale (percentages out of 100).
+- [ ] The example pill is on the whole video if any scene is a mock-up. A video with a pill never goes to a prospect.
 
 ## Round 2: the owner, with sound
 
