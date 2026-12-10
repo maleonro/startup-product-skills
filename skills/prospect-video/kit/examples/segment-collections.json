@@ -103,7 +103,7 @@
       "scene": {
         "type": "stat",
         "value": 260,
-        "label": "horas por mes, entre todo el equipo",
+        "label": "horas por mes a mano, entre todo el equipo",
         "sub": "Ejemplo: 6 gestores × 10 h por semana",
         "atWord": 12
       }

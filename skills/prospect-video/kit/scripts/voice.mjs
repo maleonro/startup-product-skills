@@ -130,6 +130,6 @@ buildProps(slug, dir);
 
 const total = timeline.total;
 console.log(`\nVoice ready: ${total.toFixed(1)} s (${Math.round((total + 1.4) * FPS)} frames). Props: videos/${slug}/props.json`);
-if (total > 95) console.warn(`  warn: ${total.toFixed(0)} s is long. One prospect: 60-90 s. One area: 35-50 s.`);
+if (total > 95) console.warn(`  warn: ${total.toFixed(0)} s is long. One prospect: 60-95 s. One area: 35-50 s.`);
 for (const b of timeline.beats) if (b.end - b.start > 9 && video.beats.find((x) => x.id === b.id).scene.type !== 'statement' && video.beats.find((x) => x.id === b.id).scene.type !== 'cta') console.warn(`  warn ${b.id}: a data scene of ${(b.end - b.start).toFixed(1)} s. Split it in two lines, or make sure something new appears every 4 s.`);
 console.log(`Next: npm run frames -- ${slug}   (look at the stills), then npm run render -- ${slug}`);

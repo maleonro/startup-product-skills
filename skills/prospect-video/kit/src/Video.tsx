@@ -27,7 +27,7 @@ const Kicker: React.FC<{ text: string; accent: string }> = ({ text, accent }) =>
 };
 
 /** Short captions: 5 words at a time, the chunk being spoken now. */
-const Caption: React.FC<{ say: string; words: number[] }> = ({ say, words }) => {
+const Caption: React.FC<{ say: string; words: number[]; breakAt?: number }> = ({ say, words, breakAt }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const toks = say.split(/\s+/).filter(Boolean);
@@ -36,8 +36,10 @@ const Caption: React.FC<{ say: string; words: number[] }> = ({ say, words }) => 
   words.forEach((w, k) => {
     if (w <= now) i = k;
   });
-  const c = Math.floor(i / 5) * 5;
-  const text = toks.slice(c, c + 5).join(' ');
+  // On a stat, a chunk never runs past the word where the number lands, so the caption does not say it first.
+  const b = breakAt ?? Infinity;
+  const c = i < b ? Math.floor(i / 5) * 5 : b + Math.floor((i - b) / 5) * 5;
+  const text = toks.slice(c, i < b ? Math.min(c + 5, b) : c + 5).join(' ');
   return (
     <div style={{ position: 'absolute', left: 0, right: 0, bottom: 64, display: 'flex', justifyContent: 'center' }}>
       <div style={{ maxWidth: 1000, background: D.card, border: `2px solid ${D.line}`, borderRadius: 18, padding: '14px 32px', fontSize: 44, fontWeight: 600, color: D.text, textAlign: 'center', lineHeight: 1.2 }}>{text}</div>
@@ -64,7 +66,7 @@ const Shell: React.FC<{ beat: Beat; meta: Meta; words: number[]; dur: number; fr
       <div style={{ position: 'absolute', left: 96, right: 96, top: 170, bottom: 270, display: 'flex', alignItems: 'center', transform: `scale(${push})` }}>
         <SceneBody scene={beat.scene} accent={accent} locale={meta.locale} words={words} dur={dur} say={beat.say} first={first} />
       </div>
-      {meta.captions !== false && t !== 'statement' && t !== 'cta' && <Caption say={beat.say} words={words} />}
+      {meta.captions !== false && t !== 'statement' && t !== 'cta' && <Caption say={beat.say} words={words} breakAt={beat.scene.type === 'stat' ? beat.scene.atWord : undefined} />}
       </AbsoluteFill>
     </AbsoluteFill>
   );

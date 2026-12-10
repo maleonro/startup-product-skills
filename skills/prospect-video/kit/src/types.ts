@@ -47,7 +47,7 @@ export type Meta = {
   samplePill?: string;
   /** One accent colour. Default #E73C00. */
   accent?: string;
-  /** Short captions (6 words at a time) at the bottom. Default true. */
+  /** Short captions (5 words at a time) at the bottom. Default true. */
   captions?: boolean;
   /** Seconds of silence after each line. Default 0.3. */
   gap?: number;
