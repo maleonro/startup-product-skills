@@ -1,20 +1,27 @@
 // The shape of videos/<slug>/video.json (what you write) and props.json (what the renderer reads).
 
 export type Scene =
-  /** Big text, lit word by word as the voice says it. `==accent==` colours words. Default text: the spoken line. */
-  | { type: 'statement'; text?: string }
-  /** One big number that counts up. `atWord`: index of the spoken word where the count starts. */
+  /**
+   * Big text. `==accent==` colours words. Keep it to 3-7 words: the voice says the rest.
+   * If `text` has the same words as `say`, it lights word by word with the voice (karaoke).
+   * If not, all of it lights together at `atWord` (default: the first word). In the first line it is lit from frame 0.
+   * `strike`: a grey line above that an orange line crosses out when the text lights.
+   */
+  | { type: 'statement'; text?: string; strike?: string; atWord?: number }
+  /** One big number that counts up. `atWord`: index (counting from 0) of the spoken word where the number appears. */
   | { type: 'stat'; value: number; prefix?: string; suffix?: string; label: string; sub?: string; atWord?: number }
-  /** Rows (companies, signals, contacts). `hl`: row indexes to light up. `widths`: relative column widths. */
-  | { type: 'table'; title?: string; head?: string[]; rows: string[][]; hl?: number[]; widths?: number[]; hlAtWord?: number }
-  /** 2 to 4 people cards: name, title, company. */
-  | { type: 'people'; title?: string; people: { name: string; title: string; company?: string }[] }
-  /** 1 to 3 example messages. `to`: who it goes to (a role, or a name you checked). */
-  | { type: 'messages'; title?: string; messages: { to: string; lang?: string; text: string }[] }
-  /** Horizontal bars. `value` sets the length; `display` is the text shown. Real, sourced numbers only. */
-  | { type: 'bars'; title?: string; bars: { label: string; value: number; display: string }[] }
-  /** The close: one headline, one button-shaped label (the call to action), and who is behind it. */
-  | { type: 'cta'; headline: string; button: string; sub?: string };
+  /** Rows (companies, signals, tasks). `hl`: row indexes to light up. `widths`: relative column widths. `rowsAtWords`: the spoken word (from 0) where each row appears. */
+  | { type: 'table'; title?: string; head?: string[]; rows: string[][]; hl?: number[]; widths?: number[]; hlAtWord?: number; rowsAtWords?: number[] }
+  /** 2 to 4 people cards. `atWord` on a person: the spoken word where that card appears. */
+  | { type: 'people'; title?: string; people: { name: string; title: string; company?: string; atWord?: number }[] }
+  /** 1 to 3 example messages, 35 words or fewer each. `hl`: the phrase (the real reason) to colour, from `hlAtWord`. */
+  | { type: 'messages'; title?: string; messages: { to: string; lang?: string; text: string; hl?: string; hlAtWord?: number; atWord?: number }[] }
+  /** Horizontal bars. If every `display` ends in "%", the scale is 0-100. Real, sourced numbers only. */
+  | { type: 'bars'; title?: string; bars: { label: string; value: number; display: string; atWord?: number }[] }
+  /** Proof: 2 to 4 results or logos-as-text you are allowed to show ("70+", "companies use it"). Real only. */
+  | { type: 'proof'; title?: string; items: { value: string; label: string; atWord?: number }[] }
+  /** The close: a headline that can be answered in chat, optionally a link as underlined text, and who is behind it. */
+  | { type: 'cta'; headline: string; link?: string; sub?: string };
 
 export type Beat = {
   id: string;
@@ -22,11 +29,11 @@ export type Beat = {
   say: string;
   /** What is sent to the voice when pronunciation needs help ("Ficticia" -> "Fictisia"). Captions keep `say`. */
   spoken?: string;
-  /** Small label at the top left of the scene ("1 · Who you sell to"). */
+  /** Step label at the top left: "1 · Who you sell to" is drawn "01 — WHO YOU SELL TO". Name the steps the voice announced, in order. */
   kicker?: string;
-  /** True when the data on this scene is an example, not a measured fact. Shows an "Example" tag. */
+  /** True when the data on this scene is an example, not a measured fact. One fixed pill shows for the whole video. */
   sample?: boolean;
-  /** Where the data on this scene came from ("LinkedIn search, 12 May"). Shown small, top right. */
+  /** Where the data on this scene came from ("LinkedIn search, 12 May"). Shown under the kicker. Hidden on sample scenes. */
   source?: string;
   scene: Scene;
 };
@@ -36,11 +43,11 @@ export type Meta = {
   brand: string;
   /** BCP 47 locale for numbers and the "Example" tag language, e.g. "es-AR", "en-US", "pt-BR". */
   locale: string;
-  /** Label for the sample tag in the video's language. Default "Example". */
-  sampleLabel?: string;
+  /** The one fixed tag shown from frame 0 when any beat has `sample: true`, in the video's language. Default "Example data". */
+  samplePill?: string;
   /** One accent colour. Default #E73C00. */
   accent?: string;
-  /** Show the spoken line as a caption under the scene. Default true. */
+  /** Short captions (6 words at a time) at the bottom. Default true. */
   captions?: boolean;
   /** Seconds of silence after each line. Default 0.3. */
   gap?: number;

@@ -1,48 +1,77 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Easing, Loop, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { D, DEFAULT_ACCENT, FONT, FPS, MONO } from './theme';
+import { AbsoluteFill, Audio, Loop, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { D, DEFAULT_ACCENT, FONT, FPS } from './theme';
 import { SceneBody } from './scenes';
 import type { Beat, Meta, Props } from './types';
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 export const TAIL = 1.4; // seconds of calm after the last line
+const FADE = 8; // frames of cross-fade between two lines. The new scene covers the old one: no flash of black.
 
 export const totalFrames = (p: Props) => Math.ceil((p.timeline.total + TAIL) * FPS);
 
-/** One scene: fades in with its line, stays until the next line starts. */
-const Shell: React.FC<{ beat: Beat; meta: Meta; words: number[]; dur: number; frames: number }> = ({ beat, meta, words, dur, frames }) => {
+/** "1 · Who you sell to" -> "01 — WHO YOU SELL TO": number in the accent, name in grey. */
+const Kicker: React.FC<{ text: string; accent: string }> = ({ text, accent }) => {
+  const m = text.match(/^(\d+)\s*[·—-]\s*(.*)$/);
+  return (
+    <div style={{ position: 'absolute', left: 96, top: 64, fontSize: 26, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: D.mute }}>
+      {m ? (
+        <>
+          <span style={{ color: accent }}>{m[1].padStart(2, '0')}</span> — {m[2]}
+        </>
+      ) : (
+        text
+      )}
+    </div>
+  );
+};
+
+/** Short captions: 5 words at a time, the chunk being spoken now. */
+const Caption: React.FC<{ say: string; words: number[] }> = ({ say, words }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const toks = say.split(/\s+/).filter(Boolean);
+  const now = f / fps;
+  let i = 0;
+  words.forEach((w, k) => {
+    if (w <= now) i = k;
+  });
+  const c = Math.floor(i / 5) * 5;
+  const text = toks.slice(c, c + 5).join(' ');
+  return (
+    <div style={{ position: 'absolute', left: 0, right: 0, bottom: 64, display: 'flex', justifyContent: 'center' }}>
+      <div style={{ maxWidth: 1000, background: D.card, border: `2px solid ${D.line}`, borderRadius: 18, padding: '14px 32px', fontSize: 44, fontWeight: 600, color: D.text, textAlign: 'center', lineHeight: 1.2 }}>{text}</div>
+    </div>
+  );
+};
+
+/** One scene. It fades IN over the previous one (opaque background, so the old one is covered) and never fades out. */
+const Shell: React.FC<{ beat: Beat; meta: Meta; words: number[]; dur: number; frames: number; first: boolean }> = ({ beat, meta, words, dur, frames, first }) => {
   const f = useCurrentFrame();
   const accent = meta.accent ?? DEFAULT_ACCENT;
-  const a = interpolate(f, [0, 8, frames - 8, frames], [0, 1, 1, 0], clamp);
+  const a = first ? 1 : interpolate(f, [0, FADE], [0, 1], clamp);
+  const push = interpolate(f, [0, frames], [1, 1.03], clamp); // a slow push-in: nothing sits perfectly still
+  const t = beat.scene.type;
   return (
-    <AbsoluteFill style={{ opacity: a }}>
-      {beat.kicker && (
-        <div style={{ position: 'absolute', left: 96, top: 64, fontSize: 30, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: accent }}>{beat.kicker}</div>
-      )}
-      <div style={{ position: 'absolute', right: 96, top: 64, textAlign: 'right', maxWidth: 760 }}>
-        <div style={{ fontSize: 28, fontWeight: 600, color: D.mute }}>{meta.brand}</div>
-        {beat.sample && (
-          <div style={{ display: 'inline-block', marginTop: 12, fontSize: 20, letterSpacing: '0.1em', textTransform: 'uppercase', color: D.text, border: `1.5px solid ${D.dim}`, borderRadius: 999, padding: '4px 14px' }}>
-            {meta.sampleLabel ?? 'Example'}
-          </div>
-        )}
-        {beat.source && <div style={{ fontFamily: MONO, fontSize: 19, color: D.dim, marginTop: 12 }}>{beat.source}</div>}
+    <AbsoluteFill style={{ background: D.bg, opacity: a }}>
+      {beat.kicker && <Kicker text={beat.kicker} accent={accent} />}
+      {beat.source && !beat.sample && <div style={{ position: 'absolute', left: 96, top: 108, fontSize: 24, color: D.mute }}>{beat.source}</div>}
+      <div style={{ position: 'absolute', left: 96, right: 96, top: 170, bottom: 270, display: 'flex', alignItems: 'center', transform: `scale(${push})` }}>
+        <SceneBody scene={beat.scene} accent={accent} locale={meta.locale} words={words} dur={dur} say={beat.say} first={first} />
       </div>
-      <div style={{ position: 'absolute', left: 96, right: 96, top: 170, bottom: 270, display: 'flex', alignItems: 'center' }}>
-        <SceneBody scene={beat.scene} accent={accent} locale={meta.locale} words={words} dur={dur} say={beat.say} />
-      </div>
+      {meta.captions !== false && t !== 'statement' && t !== 'cta' && <Caption say={beat.say} words={words} />}
     </AbsoluteFill>
   );
 };
 
-const CamBox: React.FC<{ src: string; frames: number; accent: string }> = ({ src, frames, accent }) => {
+const CamBox: React.FC<{ src: string; frames: number; instant: boolean }> = ({ src, frames, instant }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const inn = spring({ frame: f, fps, config: { damping: 16, stiffness: 140 } });
-  const out = interpolate(f, [frames - 10, frames], [1, 0], { ...clamp, easing: Easing.in(Easing.quad) });
+  const inn = instant ? 1 : spring({ frame: f, fps, config: { damping: 16, stiffness: 140 } });
+  const out = interpolate(f, [frames - 10, frames], [1, 0], clamp);
   const s = inn * out;
   return (
-    <div style={{ position: 'absolute', left: 64, bottom: 56, width: 352, height: 198, borderRadius: 22, overflow: 'hidden', border: `3px solid ${D.line}`, boxShadow: `0 0 0 2px ${accent}33, 0 18px 50px rgba(0,0,0,0.6)`, transform: `scale(${s})`, transformOrigin: 'bottom left', opacity: s }}>
+    <div style={{ position: 'absolute', left: 64, bottom: 56, width: 352, height: 198, borderRadius: 22, overflow: 'hidden', border: `3px solid ${D.line}`, boxShadow: '0 18px 50px rgba(0,0,0,0.6)', transform: `scale(${s})`, transformOrigin: 'bottom left', opacity: s }}>
       <Loop durationInFrames={Math.max(30, 15 * fps)}>
         <OffthreadVideo src={staticFile(src)} muted style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
       </Loop>
@@ -52,46 +81,51 @@ const CamBox: React.FC<{ src: string; frames: number; accent: string }> = ({ src
 
 export const Video: React.FC<Props> = ({ video, timeline, assets }) => {
   const { meta, beats } = video;
-  const accent = meta.accent ?? DEFAULT_ACCENT;
   const total = totalFrames({ video, timeline, assets });
   const camSecs = meta.cam?.seconds ?? 8;
   const mode = meta.cam?.show ?? 'opening';
-  const camWins: [number, number][] = !assets.cam
-    ? []
-    : mode === 'always'
-      ? [[0, total]]
-      : mode === 'opening+closing'
-        ? [[0, Math.round(camSecs * FPS)], [total - Math.round(camSecs * FPS), total]]
-        : [[0, Math.round(camSecs * FPS)]];
-  const showCam = (frame: number) => camWins.some(([a, b]) => frame >= a && frame < b);
+  const tb = timeline.beats;
+  const hasSample = beats.some((b) => b.sample);
+
+  // Camera windows follow the lines: the box leaves at the END of the line that contains `seconds`, never mid-word.
+  const openEnd = Math.round((tb.find((b) => b.end >= camSecs) ?? tb[tb.length - 1]).end * FPS);
+  const closeStart = Math.round((tb.find((b) => b.end >= timeline.total - camSecs) ?? tb[0]).start * FPS);
+  let camWins: [number, number][] = [];
+  if (assets.cam) {
+    if (mode === 'always' || (mode === 'opening+closing' && closeStart <= openEnd)) camWins = [[0, total]];
+    else if (mode === 'opening+closing') camWins = [[0, openEnd], [closeStart, total]];
+    else camWins = [[0, openEnd]];
+  }
 
   return (
     <AbsoluteFill style={{ background: D.bg, fontFamily: FONT, color: D.text }}>
       {assets.voice !== 'placeholder.wav' && <Audio src={staticFile(assets.voice)} />}
       {beats.map((b, i) => {
-        const t = timeline.beats.find((x) => x.id === b.id)!;
+        const t = tb.find((x) => x.id === b.id)!;
         const from = Math.round(t.start * FPS);
-        const next = timeline.beats[i + 1];
+        const next = tb[i + 1];
         const to = next ? Math.round(next.start * FPS) : total;
-        const rel = t.words.map((w) => w - t.start);
+        // The old scene stays FADE frames under the next one while it fades in.
+        const len = Math.max(1, to - from + (next ? FADE : 0));
         return (
-          <Sequence key={b.id} from={from} durationInFrames={Math.max(1, to - from)}>
-            <Shell beat={b} meta={meta} words={rel} dur={t.end - t.start} frames={to - from} />
-            {meta.captions !== false && b.scene.type !== 'statement' && b.scene.type !== 'cta' && (
-              <Caption text={b.say} left={assets.cam && showCam(from) ? 464 : 96} />
-            )}
+          <Sequence key={b.id} from={from} durationInFrames={len}>
+            <Shell beat={b} meta={meta} words={t.words.map((w) => w - t.start)} dur={t.end - t.start} frames={len} first={i === 0} />
           </Sequence>
         );
       })}
+      <div style={{ position: 'absolute', right: 96, top: 64, textAlign: 'right' }}>
+        <div style={{ fontSize: 28, fontWeight: 600, color: D.mute }}>{meta.brand}</div>
+        {hasSample && (
+          <div style={{ display: 'inline-block', marginTop: 12, fontSize: 22, fontWeight: 600, letterSpacing: '0.04em', color: D.text, background: D.card, border: `2px solid ${D.line}`, borderRadius: 999, padding: '6px 18px' }}>
+            {meta.samplePill ?? 'Example data'}
+          </div>
+        )}
+      </div>
       {camWins.map(([a, b], i) => (
         <Sequence key={i} from={a} durationInFrames={Math.max(1, b - a)}>
-          <CamBox src={assets.cam!} frames={b - a} accent={accent} />
+          <CamBox src={assets.cam!} frames={b - a} instant={a === 0} />
         </Sequence>
       ))}
     </AbsoluteFill>
   );
 };
-
-const Caption: React.FC<{ text: string; left: number }> = ({ text, left }) => (
-  <div style={{ position: 'absolute', left, right: 96, bottom: 64, fontSize: 36, lineHeight: 1.3, color: D.text, textAlign: 'left', maxHeight: 150, overflow: 'hidden' }}>{text}</div>
-);

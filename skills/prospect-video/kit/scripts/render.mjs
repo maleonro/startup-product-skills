@@ -1,11 +1,12 @@
 // npm run render -- <slug> [--name v2]   ->  out/<slug>-<name>.mp4 (default name: v1)
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
-import { KIT, die, flag, remotion, slugArg } from './lib.mjs';
+import { KIT, buildProps, die, flag, remotion, slugArg } from './lib.mjs';
 
 const argv = process.argv.slice(2);
 const { slug, dir } = slugArg(argv);
 const name = flag(argv, 'name');
+buildProps(slug, dir);
 const out = path.join('out', `${slug}-${typeof name === 'string' ? name : 'v1'}.mp4`);
 mkdirSync(path.join(KIT, 'out'), { recursive: true });
 const r = remotion(['render', 'src/index.ts', 'Video', out, `--props=${path.join(dir, 'props.json')}`, '--log=error'], { inherit: true });

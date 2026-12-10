@@ -6,7 +6,7 @@
 // A line whose text did not change is NOT sent again, so re-running after a visual edit costs nothing.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
-import { FPS, KIT, die, duration, ffmpeg, flag, loadEnv, readJson, slugArg } from './lib.mjs';
+import { FPS, KIT, buildProps, die, duration, ffmpeg, flag, loadEnv, readJson, slugArg } from './lib.mjs';
 
 loadEnv();
 const argv = process.argv.slice(2);
@@ -125,16 +125,11 @@ const voiceOut = path.join(pub, 'voice.wav');
 if (!ffmpeg(['-i', joined, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '44100', voiceOut]).ok) copyFileSync(joined, voiceOut);
 rmSync(tmp, { recursive: true, force: true });
 
-let cam = null;
-const camSrc = path.join(dir, 'cam.mp4');
-if (existsSync(camSrc)) {
-  copyFileSync(camSrc, path.join(pub, 'cam.mp4'));
-  cam = `${slug}/cam.mp4`;
-}
 writeFileSync(path.join(dir, 'timeline.json'), JSON.stringify(timeline, null, 1));
-writeFileSync(path.join(dir, 'props.json'), JSON.stringify({ video, timeline, assets: { voice: `${slug}/voice.wav`, cam } }, null, 1));
+buildProps(slug, dir);
 
 const total = timeline.total;
 console.log(`\nVoice ready: ${total.toFixed(1)} s (${Math.round((total + 1.4) * FPS)} frames). Props: videos/${slug}/props.json`);
-if (total < 60 || total > 95) console.warn(`  warn: ${total.toFixed(0)} s is outside the 60-95 s target. Trim or add lines.`);
+if (total > 95) console.warn(`  warn: ${total.toFixed(0)} s is long. One prospect: 60-90 s. One area: 35-50 s.`);
+for (const b of timeline.beats) if (b.end - b.start > 7 && video.beats.find((x) => x.id === b.id).scene.type !== 'statement') console.warn(`  warn ${b.id}: a data scene of ${(b.end - b.start).toFixed(0)} s. Split it in two lines.`);
 console.log(`Next: npm run frames -- ${slug}   (look at the stills), then npm run render -- ${slug}`);

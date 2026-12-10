@@ -1,5 +1,5 @@
 // Shared helpers for the kit scripts. Node 20+, no dependencies.
-import { existsSync, readFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -58,4 +58,31 @@ export function readJson(p) {
   } catch (e) {
     die(`${p} is not valid JSON: ${e.message}`);
   }
+}
+
+/**
+ * Rebuilds videos/<slug>/props.json from video.json + timeline.json (+ cam.mp4), so a visual edit never needs a
+ * new voice run. Dies if a line has no recorded take for its current text: run `npm run voice` then.
+ */
+export function buildProps(slug, dir) {
+  const video = readJson(path.join(dir, 'video.json'));
+  const tl = path.join(dir, 'timeline.json');
+  if (!existsSync(tl)) die(`No voice yet for ${slug}. Run \`npm run voice -- ${slug}\` first.`);
+  const timeline = readJson(tl);
+  const ids = timeline.beats.map((b) => b.id).join();
+  if (ids !== video.beats.map((b) => b.id).join()) die(`The lines of video.json changed since the last voice run. Run \`npm run voice -- ${slug}\`.`);
+  for (const b of video.beats) {
+    const t = path.join(dir, 'takes', `${b.id}.txt`);
+    if (!existsSync(t) || readFileSync(t, 'utf8') !== (b.spoken ?? b.say)) die(`The text of ${b.id} changed since it was recorded. Run \`npm run voice -- ${slug}\`.`);
+  }
+  const pub = path.join(KIT, 'public', slug);
+  mkdirSync(pub, { recursive: true });
+  let cam = null;
+  if (existsSync(path.join(dir, 'cam.mp4'))) {
+    copyFileSync(path.join(dir, 'cam.mp4'), path.join(pub, 'cam.mp4'));
+    cam = `${slug}/cam.mp4`;
+  }
+  const props = { video, timeline, assets: { voice: `${slug}/voice.wav`, cam } };
+  writeFileSync(path.join(dir, 'props.json'), JSON.stringify(props, null, 1));
+  return props;
 }
