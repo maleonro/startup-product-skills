@@ -74,8 +74,8 @@ Scene types (`scene.type`):
 
 | Type | Fields | Use for |
 |---|---|---|
-| `statement` | `text?` with `==accent==`, `strike?`, `atWord?` | Hook, the turn, who we are. 3-7 words. Same words as `say`: lights with the voice. Different: lights together at `atWord`. First line: lit from frame 0. `strike` shows a grey line an orange line crosses out |
-| `stat` | `value`, `label`, `sub?`, `prefix?`, `suffix?`, `atWord?` | One number. The label shows first; the number lands on `atWord` |
+| `statement` | `text?` with `==accent==`, `strike?`, `atWord?`, `strikeAtWord?` | Hook, the turn, who we are. 3-7 words. Same words as `say`: lights with the voice. Different: lights together at `atWord`. First line: lit from frame 0. `strike` shows a grey line an orange line crosses out at `strikeAtWord` (default: when the text lights) |
+| `stat` | `value`, `label`, `sub?`, `prefix?`, `suffix?`, `atWord?` | One number. With `sub` (the inputs): the inputs show first, the number lands on `atWord`, `label` is the unit below. Without `sub`: the label shows first |
 | `table` | `rows`, `head?`, `title?`, `hl?`, `widths?`, `rowsAtWords?`, `hlAtWord?` | The signal, or the tasks in the posts. Rows appear on their words |
 | `people` | `people: [{name, title, company?, atWord?}]`, `title?` | Network and deciders |
 | `messages` | `messages: [{to, lang?, text, hl?, hlAtWord?, atWord?}]`, `title?` | One example message, 35 words or fewer, with the real reason (`hl`) coloured |

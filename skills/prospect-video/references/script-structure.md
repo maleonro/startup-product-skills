@@ -18,7 +18,7 @@ example messages: those go to the send list.
 | 2 | The work in those posts | `statement` + `table` | "Y en casi todos los avisos, la tarea es la misma." Then: "Llamar a clientes y mandar recordatorios de pago." | "La misma tarea." Then rows: Llamar a clientes en mora, 9 de 11 / Mandar recordatorios, 8 de 11 / Registrar promesas, 6 de 11 |
 | 3 | The turn | `statement` | "Si suman gente para eso, hoy lo hacen a mano." | Hoy, ==a mano.== |
 | 4 | Who we are | `statement` with `strike` | "Somos Ficticia. En vez de sumar gente, automatizamos esas tareas con inteligencia artificial." | ~~Sumar gestores.~~ ==Automatizar== los recordatorios. The strike lands on "sumar" (`strikeAtWord`), "Automatizar" on "automatizamos" (`atWord`) |
-| 5 | The calculator's answer | `stat` | "Con seis gestores, diez horas por semana cada uno, la calculadora da doscientas sesenta horas por mes." | First the inputs, large, while the voice says them ("Ejemplo: 6 gestores × 10 h por semana"); then **260**, then its unit ("horas por mes, entre todo el equipo") |
+| 5 | The calculator's answer | `stat` | "Con seis gestores, diez horas por semana cada uno, la calculadora da doscientas sesenta horas por mes." | First the inputs, large, while the voice says them ("Ejemplo: 6 gestores × 10 h por semana"); then **260**, then its unit ("horas por mes a mano, entre todo el equipo") |
 | 6 | The ask | `cta` | "¿Cuántos son en tu equipo? Respondeme el número y te paso la cuenta hecha." | ¿Cuántos son en tu equipo? |
 
 The table figures above are examples. In a real video they come from counting the posts, and the

@@ -69,7 +69,7 @@ Do not translate a finished script.
 - [ ] 1. Intake: mode, who sends, language, the offer, the one angle
 - [ ] 2. Research with real data and pick the signal and the network   (references/research-brief.md)
 - [ ] 3. Fix the weakest point before building; show the idea as text and get a yes
-- [ ] 4. Script: 6 beats for an area, about 12 for one prospect                              (references/script-structure.md)
+- [ ] 4. Script: 6 beats for an area, about 12 for one prospect         (references/script-structure.md)
 - [ ] 5. Voice: record the lines, listen, fix what sounds wrong         (references/voice.md)
 - [ ] 6. Stills: look at frame 0 and 6 more, fix, then render the MP4
 - [ ] 7. Review rounds until the checklist passes                       (references/review-checklist.md)
@@ -87,7 +87,7 @@ Do this before any research, so a wrong key or voice shows up now and not after 
    (copy `.env.example`). Never paste the key into the chat. Cloning a voice needs a paid
    ElevenLabs plan (see [references/voice.md](references/voice.md)).
 5. Smoke test: `npm run new -- test && npm run voice -- test --dry && npm run voice -- test && npm run frames -- test`.
-   If the owner hears their voice and you see 7 stills, the setup works.
+   If the owner hears their voice and you see the stills in `frames/test/`, the setup works.
 
 ### 1. Intake
 
@@ -157,7 +157,7 @@ bubbles**, in the sender's own voice. The format that worked:
    use?"
 
 **Mode B (one area)** goes as the first message after they accept the connection, in 2 bubbles, with no link:
-1. "Hola Lucía, gracias por conectar. Te dejo un video de 35 segundos sobre lo que piden los avisos de cobranza este mes."
+1. "Hola Lucía, gracias por conectar. Te dejo un video corto sobre lo que piden los avisos de cobranza este mes."
 2. "¿Cuántos son en tu equipo? Te paso la cuenta hecha."
 
 When they answer, run the real calculator with their number and send the result and the link.
