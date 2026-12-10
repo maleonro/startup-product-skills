@@ -1,6 +1,6 @@
 # Startup Product Skills
 
-Agent skills for founders and small teams who own the outcome, not just the merge. There are 19:
+Agent skills for founders and small teams who own the outcome, not just the merge. There are 20:
 ship a feature, test it, watch it work and prove it moved a number, find the customers who will buy, launch with a page
 and a video that show the real product, teach your market with videos people find, and make a
 game people finish and share.
@@ -51,6 +51,7 @@ We use them together with skills from other authors. Install those from their so
 | [`lead-magnet`](skills/lead-magnet/) | A lead magnet built from your core offer, biased to a done-for-you artifact made from each prospect's own public data, designed as an engine an agent runs across a list. |
 | [`gtm-roadmap`](skills/gtm-roadmap/) | Your ICP and lead magnet turned into a sequenced outreach plan, warmest leads first, with a message and an autonomy level per wave and a first move this week. |
 | [`radar-de-rondas-latam`](skills/radar-de-rondas-latam/) | A weekly radar of LATAM startup funding rounds (in Spanish), consolidated into a ledger that flags companies in expansion mode for prospecting. In a six-week test it found 31 rounds; the best single source found 17. |
+| [`prospect-video`](skills/prospect-video/) | A personalized video of about 80 seconds for one prospect, or for one buyer area sent to many: real research on LinkedIn, a script, a cloned voice through ElevenLabs, an optional webcam box, rendered in Remotion. It stops at the MP4 and the chat bubbles and never sends. |
 
 The first three are a chain: **`icp-definition` → `lead-magnet` → `gtm-roadmap`**.
 
@@ -137,7 +138,8 @@ These skills stand on other people's work:
 - **`landing-page`**:
   - The interactive mascot is adapted from [page-mascot](https://github.com/nilbuild/page-mascot) by Kamran Ahmed (MIT).
   - The design judge's bar was set by the designer-founder of [Ato](https://heyato.ai/launch).
-- **`product-launch-video` and `explainer-video`**: built on [Remotion](https://www.remotion.dev). Its license is free for individuals and companies with up to 3 employees.
+- **`product-launch-video`, `explainer-video` and `prospect-video`**: built on [Remotion](https://www.remotion.dev). Its license is free for individuals and companies with up to 3 employees.
+- **`prospect-video`**: its voice runs on [ElevenLabs](https://elevenlabs.io) with your own cloned voice.
 - **`omni-video-ads`**: runs on Google's Gemini Omni Flash.
 - **`explainer-video`**:
   - It takes its bar from **[Kurzgesagt – In a Nutshell](https://kurzgesagt.org)** (not affiliated or endorsed).
