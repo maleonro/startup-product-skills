@@ -33,7 +33,7 @@ Spanish (voseo or "tú"), English and Portuguese are supported: write each versi
 
 - [`SKILL.md`](SKILL.md): hard rules, the two modes, the 8-step workflow.
 - [`references/research-brief.md`](references/research-brief.md): what to find and how.
-- [`references/script-structure.md`](references/script-structure.md): the beats of the 80 seconds.
+- [`references/script-structure.md`](references/script-structure.md): the beats of each mode.
 - [`references/voice.md`](references/voice.md): cloning a voice, settings, pronunciation, the webcam box.
 - [`references/review-checklist.md`](references/review-checklist.md): before the owner sees it.
 - [`kit/`](kit/): the Remotion project; [`kit/README.md`](kit/README.md) has the install steps.

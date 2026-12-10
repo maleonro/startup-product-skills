@@ -33,7 +33,7 @@ the value.
 |---|---|---|
 | 1 | **The signal** | The best "why now" across the area, with its count: "11 lenders posted collector jobs this month" (see "Pick the signal" below) |
 | 2 | **The work inside the signal** | Open the posts and count the tasks they ask for (call debtors, send payment reminders, log promises to pay). Keep 3 tasks, each as "N of M posts". Quote the post when you can |
-| 3 | **One real calculator run** | Put stated example inputs (team size, hours per week) into the real calculator, and copy **its result and the inputs** exactly. The video shows what the tool returns, not a number you computed. Say in the video that the inputs are an example |
+| 3 | **One real calculator run** | Put stated example inputs (team size, hours per week) into the real calculator, and copy **its result and the inputs** exactly. The video shows what the tool returns, not a number you computed. Say in the video that the inputs are an example. **Open the calculator in a browser** (the owner, or a browser tool: the page needs JavaScript), set the inputs, and copy the numbers from the screen. **Never compute the result yourself**, even if the formula looks obvious: the page may round, add or use factors you cannot see. Save a screenshot as `videos/<slug>/calculator.png` |
 | 4 | **Weakest point** | One honest sentence |
 
 ### Send list (not in the video)
@@ -129,7 +129,7 @@ mode: A | B
 sells / buyer: ...
 market: <count> — filters: <exact filters> — read on <date>   (mode B: send list only)
 the work (mode B): <task> — N of M posts, x3
-calculator run (mode B): inputs ..., result ... — run on <date>
+calculator run (mode B): inputs ..., result ..., screenshot ..., run on <date>
 network: <source: sender's | prospect's | mutual> — kept: ... — dropped: ... and why
 signals tested: <type, count, passed direct?, passed enough?> x2-3 → chosen: ...
 signal rows: 5 rows (company, what happened, when), highlight 2

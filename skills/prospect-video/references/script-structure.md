@@ -17,16 +17,19 @@ example messages: those go to the send list.
 | 1 | The signal as a hook | `statement` | "Este mes, once financieras salieron a buscar gestores de cobranza." | ==11 financieras== buscan gestores de cobranza |
 | 2 | The work in those posts | `statement` + `table` | "Y en casi todos los avisos, la tarea es la misma." Then: "Llamar a clientes y mandar recordatorios de pago." | "La misma tarea." Then rows: Llamar a clientes en mora, 9 de 11 / Mandar recordatorios, 8 de 11 / Registrar promesas, 6 de 11 |
 | 3 | The turn | `statement` | "Si suman gente para eso, hoy lo hacen a mano." | Hoy, ==a mano.== |
-| 4 | Who we are | `statement` with `strike` | "Somos Ficticia. Automatizamos esas tareas con inteligencia artificial, sin sumar gente." | ~~Sumar gestores.~~ ==Automatizar== los recordatorios. |
-| 5 | The calculator's answer | `stat` | "Con ocho gestores, la calculadora da unas doscientas sesenta horas por mes." | 260 · horas por mes · "Ejemplo: 8 gestores, 10 h por semana" |
+| 4 | Who we are | `statement` with `strike` | "Somos Ficticia. En vez de sumar gente, automatizamos esas tareas con inteligencia artificial." | ~~Sumar gestores.~~ ==Automatizar== los recordatorios. The strike lands on "sumar" (`strikeAtWord`), "Automatizar" on "automatizamos" (`atWord`) |
+| 5 | The calculator's answer | `stat` | "Con seis gestores, diez horas por semana cada uno, la calculadora da doscientas sesenta horas por mes." | First the inputs, large, while the voice says them ("Ejemplo: 6 gestores × 10 h por semana"); then **260**, then its unit ("horas por mes, entre todo el equipo") |
 | 6 | The ask | `cta` | "¿Cuántos son en tu equipo? Respondeme el número y te paso la cuenta hecha." | ¿Cuántos son en tu equipo? |
 
 The table figures above are examples. In a real video they come from counting the posts, and the
 calculator beat shows what the **real calculator returns** for the stated inputs (the unit it
 measures: hours recovered, cost, a rate. Do not show a metric the calculator does not give).
 Give the camera box the opening and the closing (`opening+closing`): the ask is better with a face.
-The close is a question the viewer can answer in the chat. The link goes in the bubble, not on the
-screen (a link on a video cannot be tapped).
+The close is a question the viewer can answer in the chat. The link goes in your reply after they
+answer, not on the screen (a link on a video cannot be tapped). Beat 5 shows the inputs first and the
+result after: that is the order the real calculator uses, and the order the viewer needs to trust it.
+The example uses 6 gestores x 10 h per week x 4.33 = 260 h per month, the real calculator's formula
+(copy its screen in a real video, never this arithmetic).
 
 ## Mode A: one named prospect (about 80 s)
 
@@ -46,7 +49,7 @@ screen (a link on a video cannot be tapped).
 
 ## Rules for both modes
 
-- **No data scene over 7 s.** Split the line into two beats (a `statement` and the data scene). `npm run voice` warns.
+- **Something new at least every 4 s**, and no data scene over 9 s. A short headline may hold for 4 s on the slow push-in. For a longer data line, split it into two beats (a `statement` and the data scene). `npm run voice` warns.
 - **3 to 7 words on screen** for a headline. The voice says the rest. If `text` differs from `say`,
   the whole headline lights at once (at `atWord`); if it has the same words, it lights word by word.
 - **Everything arrives with its word.** Use `atWord`, `rowsAtWords`, and `atWord` on a person or a bar

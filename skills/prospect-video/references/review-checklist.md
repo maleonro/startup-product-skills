@@ -9,6 +9,7 @@ watches the full MP4 with sound. Fix every note in one batch and render as `--na
 - [ ] Every number, company, name and quote has a source and a date in your research notes.
 - [ ] Every start month, location and title was checked with `linkedin_fetch`, not read from a search row.
 - [ ] The market count's filters are saved, and a person could repeat the search.
+- [ ] The calculator number matches a screenshot of the real calculator with the same inputs (`calculator.png`). It was never computed by hand.
 - [ ] Scenes with mock data carry `sample: true` and are not going to a prospect. Scenes with real data do not.
 - [ ] No row is a vendor, an agency or a staffing firm unless the video says so.
 - [ ] Nothing says or implies you contacted anyone. Nothing claims work you did not do.
@@ -31,7 +32,7 @@ watches the full MP4 with sound. Fix every note in one batch and render as `--na
 - [ ] The webcam box does not cover text. The caption does not collide with the box.
 - [ ] Counts landed (a count-up caught mid-animation is not a bug: check one second later).
 - [ ] `00-first.png` (frame 0) is full: the hook text is lit and the camera box is there. Chat apps use it as the thumbnail.
-- [ ] Nothing sits still for more than 2 seconds (something appears, counts or changes on every line).
+- [ ] Something new appears at least every 4 seconds (a word lit, a row, a number, a strike). The webcam box counts. A 3-word headline may hold for 4 s with the slow push-in; a data scene frozen for 5 s may not.
 - [ ] No scene shows more than 7 words as a headline. The voice says the rest.
 - [ ] One orange per scene, on what the voice is saying. Bars use a true scale (percentages out of 100).
 - [ ] The example pill is on the whole video if any scene is a mock-up. A video with a pill never goes to a prospect.
@@ -40,7 +41,7 @@ watches the full MP4 with sound. Fix every note in one batch and render as `--na
 
 Ask for one batch of notes, and give a short list of what to listen for (see `voice.md`).
 - [ ] The voice sounds like them. No wrong word, no odd breath, an even volume.
-- [ ] The length is right (60 to 95 seconds). Nothing drags.
+- [ ] The length is right: 35 to 50 s for an area, 60 to 95 s for one prospect. Nothing drags.
 - [ ] They would be comfortable if the prospect checked any claim.
 - [ ] Text and channel approved: the owner picked the channel and will press send.
 

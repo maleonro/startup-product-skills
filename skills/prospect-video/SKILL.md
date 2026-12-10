@@ -48,7 +48,7 @@ buyers is the value. In **B** the viewer is the buyer, so the value is their own
 | Opening | "Jordan, I made this for Sample Logistics." | A real number from the signal: "11 lenders are hiring collectors this month." |
 | Research | Their site, their market, your network next to theirs, a signal at their company | The work inside a signal (3 tasks, "N of M posts") and one real calculator run |
 | Messages on screen | Written as them, to people they sell to | **None.** Example messages go to your send list and the chat bubbles, not the video |
-| Ends with | "Want me to run this for you this week?" | A question they can answer in chat ("How many are in your team?"), and the link in the bubble |
+| Ends with | "Want me to run this for you this week?" | A question they can answer in chat ("How many are in your team?"). The link goes in your reply after they answer |
 | Reuse | None | Same MP4 to every prospect in the area, with a one-line personal bubble |
 
 Mode B example: a team that has an ROI calculator per area makes one video per area. The video
@@ -69,7 +69,7 @@ Do not translate a finished script.
 - [ ] 1. Intake: mode, who sends, language, the offer, the one angle
 - [ ] 2. Research with real data and pick the signal and the network   (references/research-brief.md)
 - [ ] 3. Fix the weakest point before building; show the idea as text and get a yes
-- [ ] 4. Script: 9-12 lines, one beat each                              (references/script-structure.md)
+- [ ] 4. Script: 6 beats for an area, about 12 for one prospect                              (references/script-structure.md)
 - [ ] 5. Voice: record the lines, listen, fix what sounds wrong         (references/voice.md)
 - [ ] 6. Stills: look at frame 0 and 6 more, fix, then render the MP4
 - [ ] 7. Review rounds until the checklist passes                       (references/review-checklist.md)
@@ -156,6 +156,12 @@ bubbles**, in the sender's own voice. The format that worked:
 4. A low-pressure next step: "if it makes sense, I can run it for you this week. What email do I
    use?"
 
+**Mode B (one area)** goes as the first message after they accept the connection, in 2 bubbles, with no link:
+1. "Hola Lucía, gracias por conectar. Te dejo un video de 35 segundos sobre lo que piden los avisos de cobranza este mes."
+2. "¿Cuántos son en tu equipo? Te paso la cuenta hecha."
+
+When they answer, run the real calculator with their number and send the result and the link.
+
 Lowercase and loose beats formal. Do not write "as promised", "the strongest data point" or
 "hope you don't mind": it reads as a template. Do not mention the voice is cloned unless asked.
 Then stop. Say plainly that nothing was sent.
@@ -163,7 +169,7 @@ Then stop. Say plainly that nothing was sent.
 ## Files
 
 - [`references/research-brief.md`](references/research-brief.md): what to find, in which order, with which tools.
-- [`references/script-structure.md`](references/script-structure.md): the beats of the 80 seconds and the rules for each.
+- [`references/script-structure.md`](references/script-structure.md): the beats of each mode and the rules for each.
 - [`references/voice.md`](references/voice.md): cloning a voice, ElevenLabs settings, pronunciation, the webcam box.
 - [`references/review-checklist.md`](references/review-checklist.md): what to check before the owner sees it.
 - [`kit/`](kit/): the Remotion project and its README.
