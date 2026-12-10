@@ -9,6 +9,7 @@ watches the full MP4 with sound. Fix every note in one batch and render as `--na
 - [ ] Every number, company, name and quote has a source and a date in your research notes.
 - [ ] Every start month, location and title was checked with `linkedin_fetch`, not read from a search row.
 - [ ] The market count's filters are saved, and a person could repeat the search.
+- [ ] Each task count (N of M posts) comes from post text saved in `research.md`, not from job titles.
 - [ ] The calculator number matches a screenshot of the real calculator with the same inputs (`calculator.png`). It was never computed by hand.
 - [ ] Scenes with mock data carry `sample: true` and are not going to a prospect. Scenes with real data do not.
 - [ ] No row is a vendor, an agency or a staffing firm unless the video says so.
@@ -18,7 +19,7 @@ watches the full MP4 with sound. Fix every note in one batch and render as `--na
 - [ ] One angle. The same idea is in the spoken line, on screen, in the messages and in the bubbles.
 - [ ] The weakest point is written down and is either fixed or the smallest part of the story.
 - [ ] The example messages offer something made for that person. None offers a demo.
-- [ ] The messages (in the send list and the bubbles) are 40 to 59 words, one real reason, one yes/no question, no link, and promise instead of claiming ("I can put together...", never "I put together...").
+- [ ] The messages in the send list are 40 to 59 words, one real reason, one yes/no question, no link, and promise instead of claiming ("I can put together...", never "I put together..."). The bubbles that go with the video are one short line each.
 - [ ] Mode B only: the video talks about the viewer's work. It has no market size of their peers, no "who decides" and no example messages.
 
 **Language**

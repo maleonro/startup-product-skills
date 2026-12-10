@@ -32,7 +32,7 @@ the value.
 | # | Item | What |
 |---|---|---|
 | 1 | **The signal** | The best "why now" across the area, with its count: "11 lenders posted collector jobs this month" (see "Pick the signal" below) |
-| 2 | **The work inside the signal** | Open the posts and count the tasks they ask for (call debtors, send payment reminders, log promises to pay). Keep 3 tasks, each as "N of M posts". Quote the post when you can |
+| 2 | **The work inside the signal** | Open the posts and count the tasks they ask for (call debtors, send payment reminders, log promises to pay). Keep 3 tasks, each as "N of M posts". Quote the post when you can. `job_search` returns the title, company, date and link of each post, not its text. Open each `url` in a browser (the owner logged in to LinkedIn, or a browser tool) and paste the task lines into `research.md`. **Never infer the tasks from a job title** |
 | 3 | **One real calculator run** | Put stated example inputs (team size, hours per week) into the real calculator, and copy **its result and the inputs** exactly. The video shows what the tool returns, not a number you computed. Say in the video that the inputs are an example. **Open the calculator in a browser** (the owner, or a browser tool: the page needs JavaScript), set the inputs, and copy the numbers from the screen. **Never compute the result yourself**, even if the formula looks obvious: the page may round, add or use factors you cannot see. Save a screenshot as `videos/<slug>/calculator.png` |
 | 4 | **Weakest point** | One honest sentence |
 
@@ -61,8 +61,9 @@ Keep it in `research.md` for the bubbles and the campaign:
    distance to get everyone the prospect knows that the sender does not. If fewer than 3 fit,
    say what is true ("start from contacts in common") instead of inventing "your network".
 4. **Signal**: test two or three types, pick the best (below).
-5. **Mode B, the work**: `job_search` or `signal_search` returns the posts; read each one and tally
-   the tasks. Then run the real calculator with the example inputs.
+5. **Mode B, the work**: `job_search` finds the posts (title, company, date, link). Open each link and
+   tally the tasks from the text. If you cannot open them, ask the owner to paste the text of 10 posts.
+   Then run the real calculator with the example inputs.
 6. **Deciders**: `search_people` at the 2 or 3 companies, then `linkedin_fetch` each to confirm the
    title and the start month.
 7. **Messages**: write them last, from facts you verified.
@@ -73,7 +74,7 @@ Pick the list type by product, closest first.
 
 | Type | Fits when | Tool |
 |---|---|---|
-| Job posts | The role being hired IS the work the product replaces (hiring collectors for a collections tool) | `job_search` or `signal_search` |
+| Job posts | The role being hired IS the work the product replaces (hiring collectors for a collections tool) | `job_search` |
 | People who post about the problem | The pain has words people use in posts | `signal_search` (posted with keyword), `search_posts` |
 | People who engage with a competitor | The competitor has a LinkedIn page | `signal_search` (engaged with profile), `company_followers` |
 | People who react to the prospect's own posts | The prospect posts often | `post_interactions`, `profile_posts` |
