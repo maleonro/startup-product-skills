@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "brand": "Example Freight Tech",
+    "locale": "en-US",
+    "sampleLabel": "Example",
+    "accent": "#E73C00",
+    "captions": true,
+    "gap": 0.3,
+    "cam": { "show": "opening+closing", "seconds": 8 }
+  },
+  "voice": { "stability": 0.4, "similarity": 0.85, "style": 0.3 },
+  "beats": [
+    {
+      "id": "s01",
+      "say": "Jordan, I made this video for Sample Logistics.",
+      "scene": { "type": "statement", "text": "Jordan, I made this video for ==Sample Logistics.==" }
+    },
+    {
+      "id": "s02",
+      "kicker": "1 · Who you sell to",
+      "sample": true,
+      "source": "From your own site, checked 1 June",
+      "say": "First, who you sell to: shippers with their own fleet, in the United States and Canada.",
+      "scene": { "type": "statement", "text": "First, who you sell to: ==shippers with their own fleet==, in the United States and Canada." }
+    },
+    {
+      "id": "s03",
+      "kicker": "2 · How many",
+      "sample": true,
+      "source": "Example numbers, not real",
+      "say": "That is about nine thousand people with the right title, so the list will not run out.",
+      "scene": { "type": "stat", "value": 9000, "prefix": "~", "label": "fleet and logistics directors", "sub": "US and Canada, shippers with 50 to 500 trucks", "atWord": 4 }
+    },
+    {
+      "id": "s04",
+      "kicker": "3 · Your network first",
+      "sample": true,
+      "source": "Example names, not real",
+      "say": "You already know people who fit. For example, Riley, a director of fleet operations at Demo Haulage.",
+      "scene": {
+        "type": "people",
+        "title": "Already in your network",
+        "people": [
+          { "name": "Riley Placeholder", "title": "Director of Fleet Operations", "company": "Demo Haulage" },
+          { "name": "Sam Specimen", "title": "VP Logistics", "company": "Sample Cold Chain" },
+          { "name": "Alex Illustrative", "title": "Head of Transportation", "company": "Mock Freight Group" }
+        ]
+      }
+    },
+    {
+      "id": "s05",
+      "kicker": "4 · Why now",
+      "sample": true,
+      "source": "Example data, not real",
+      "say": "Then it looks for a signal. Companies that, this month, posted jobs for dispatch coordinators.",
+      "scene": {
+        "type": "table",
+        "title": "Hiring dispatch coordinators",
+        "head": ["Company", "Job post", "Posted"],
+        "rows": [
+          ["Demo Haulage", "Dispatch coordinator", "1 week ago"],
+          ["Mock Freight Group", "Senior dispatcher (3)", "2 weeks ago"],
+          ["Sample Cold Chain", "Dispatch coordinator", "2 weeks ago"],
+          ["Placeholder Transport", "Night dispatcher", "3 weeks ago"]
+        ],
+        "hl": [0, 1],
+        "widths": [1.4, 1.6, 0.9],
+        "hlAtWord": 9
+      }
+    },
+    {
+      "id": "s06",
+      "kicker": "5 · What it writes",
+      "sample": true,
+      "source": "Example message",
+      "say": "And it writes to each one in your voice, with one real reason.",
+      "scene": {
+        "type": "messages",
+        "title": "A first message, as you",
+        "messages": [
+          { "to": "Director of fleet operations", "lang": "en", "text": "Hi Riley, I saw Demo Haulage is hiring a dispatch coordinator. I put together a one-page map of where dispatch time usually goes in fleets your size. Want me to send it over?" }
+        ]
+      }
+    },
+    {
+      "id": "s07",
+      "say": "If it helps, I can run this for Sample Logistics this week.",
+      "scene": { "type": "cta", "headline": "I can run this for you this week", "button": "Reply to this message", "sub": "Casey Example · Example Freight Tech" }
+    }
+  ]
+}

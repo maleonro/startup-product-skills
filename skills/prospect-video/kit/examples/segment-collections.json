@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "brand": "Ficticia",
+    "locale": "es-AR",
+    "sampleLabel": "Ejemplo",
+    "accent": "#E73C00",
+    "captions": true,
+    "gap": 0.3,
+    "cam": { "show": "opening", "seconds": 8 }
+  },
+  "voice": { "stability": 0.4, "similarity": 0.85, "style": 0.3 },
+  "beats": [
+    {
+      "id": "s01",
+      "say": "Si llevás cobranzas en una financiera, este video es para vos.",
+      "scene": { "type": "statement", "text": "Si llevás ==cobranzas== en una financiera, este video es para vos." }
+    },
+    {
+      "id": "s02",
+      "say": "Somos Ficticia. Ayudamos a equipos de cobranzas a recuperar más cartera, sin sumar gente.",
+      "scene": { "type": "statement", "text": "Somos Ficticia. Ayudamos a equipos de cobranzas a ==recuperar más cartera,== sin sumar gente." }
+    },
+    {
+      "id": "s03",
+      "say": "Primero, buscamos a quién le escribirías. Después, vemos qué pasa hoy en su empresa. Y por último, te armamos el mensaje.",
+      "scene": { "type": "statement", "text": "==Primero,== buscamos a quién le escribirías. ==Después,== vemos qué pasa hoy en su empresa. Y ==por último,== te armamos el mensaje." }
+    },
+    {
+      "id": "s04",
+      "kicker": "1 · Cuántos son",
+      "sample": true,
+      "source": "Datos de ejemplo, no reales",
+      "say": "Hablamos con jefes de cobranzas de financieras y bancos medianos. Son unas cuatro mil doscientas personas en Argentina, Chile y México.",
+      "scene": { "type": "stat", "value": 4200, "label": "jefes de cobranzas", "sub": "Financieras y bancos medianos · Argentina, Chile y México", "atWord": 12 }
+    },
+    {
+      "id": "s05",
+      "kicker": "2 · Por qué ahora",
+      "sample": true,
+      "source": "Datos de ejemplo, no reales",
+      "say": "Este mes, once de esas empresas publicaron avisos para sumar gestores de cobranza.",
+      "scene": {
+        "type": "table",
+        "title": "Empresas que suman gestores",
+        "head": ["Empresa", "Aviso", "Fecha"],
+        "rows": [
+          ["Crédito Ejemplo S.A.", "Gestores de cobranza (6)", "3 sem."],
+          ["Financiera Muestra", "Analista de recupero", "2 sem."],
+          ["Banco Demo del Sur", "Gestor de mora temprana", "2 sem."],
+          ["Prestamos Ficticios", "Gestores de cobranza (4)", "1 sem."],
+          ["Cuotas Modelo", "Coordinador de cobranzas", "1 sem."]
+        ],
+        "hl": [0, 1],
+        "widths": [1.4, 1.6, 0.6],
+        "hlAtWord": 6
+      }
+    },
+    {
+      "id": "s06",
+      "say": "Si suman gestores para llamar, hoy lo hacen a mano.",
+      "scene": { "type": "statement", "text": "Si suman gestores para llamar, hoy lo hacen ==a mano.==" }
+    },
+    {
+      "id": "s07",
+      "kicker": "3 · Quién decide",
+      "sample": true,
+      "source": "Nombres de ejemplo, no reales",
+      "say": "Quien decide suele ser la gerente de cobranzas, o el de riesgo.",
+      "scene": {
+        "type": "people",
+        "title": "Quién decide en cada una",
+        "people": [
+          { "name": "Lucía Ejemplo", "title": "Gerente de Cobranzas", "company": "Crédito Ejemplo S.A." },
+          { "name": "Martín Muestra", "title": "Director de Riesgo", "company": "Financiera Muestra" },
+          { "name": "Camila Demo", "title": "Jefa de Recupero", "company": "Banco Demo del Sur" }
+        ]
+      }
+    },
+    {
+      "id": "s08",
+      "kicker": "4 · Qué les escribimos",
+      "sample": true,
+      "source": "Mensajes de ejemplo",
+      "say": "A cada uno le escribiríamos algo corto, hecho a su medida, en su idioma.",
+      "scene": {
+        "type": "messages",
+        "title": "Dos mensajes de ejemplo",
+        "messages": [
+          { "to": "Gerente de cobranzas", "lang": "es", "text": "Hola Lucía, vi que Crédito Ejemplo está sumando gestores de cobranza. Armé un cálculo de cuánta cartera podría recuperar tu equipo con el mismo personal, usando tus propios números. ¿Te lo mando?" },
+          { "to": "Director de riesgo", "lang": "es", "text": "Hola Martín, vi que Financiera Muestra publicó un aviso para analista de recupero. Preparé una hoja con cómo se ve la mora por tramo en equipos parecidos al tuyo. ¿Querés que te la pase?" }
+        ]
+      }
+    },
+    {
+      "id": "s09",
+      "say": "Ninguno ofrece una demo. Cada uno lleva algo hecho para esa persona.",
+      "scene": { "type": "statement", "text": "Ninguno ofrece una demo. Cada uno lleva ==algo hecho para esa persona.==" }
+    },
+    {
+      "id": "s10",
+      "kicker": "5 · Cuánto vale",
+      "sample": true,
+      "source": "Ejemplo con datos ficticios",
+      "say": "Con los datos de tu cartera, la calculadora te muestra cuánto recuperás hoy, y cuánto podrías recuperar.",
+      "scene": {
+        "type": "bars",
+        "title": "Recupero sobre cartera vencida",
+        "bars": [
+          { "label": "Con el proceso mejorado", "value": 71, "display": "71 %" },
+          { "label": "Hoy", "value": 62, "display": "62 %" }
+        ]
+      }
+    },
+    {
+      "id": "s11",
+      "say": "Probá la calculadora de cobranzas con tus números. Si te sirve, lo hablamos.",
+      "scene": { "type": "cta", "headline": "Probá la calculadora con tus números", "button": "ficticia.example/cobranzas", "sub": "Ana Ejemplo · Ficticia" }
+    }
+  ]
+}
