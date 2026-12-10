@@ -1,5 +1,5 @@
 // npm run frames -- <slug> [--n 6]   ->  frames/<slug>/<id>.png, spread across the video, one per chosen line
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { FPS, KIT, buildProps, die, flag, remotion, slugArg } from './lib.mjs';
 
@@ -23,6 +23,7 @@ const chosen = new Set(spread(firstOfType, want));
 for (let i = 0; chosen.size < want && i < bs.length; i++) chosen.add(i);
 const pick = [...chosen].sort((a, b) => a - b);
 const outDir = path.join(KIT, 'frames', slug);
+rmSync(outDir, { recursive: true, force: true }); // no stills of lines that no longer exist
 mkdirSync(outDir, { recursive: true });
 const still = (file, frame) => {
   const r = remotion(['still', 'src/index.ts', 'Video', file, `--frame=${frame}`, `--props=${path.join(dir, 'props.json')}`, '--image-format=png', '--log=error']);

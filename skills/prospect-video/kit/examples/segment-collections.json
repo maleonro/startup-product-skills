@@ -87,24 +87,25 @@
     },
     {
       "id": "s05",
-      "say": "Somos Ficticia. Automatizamos esas tareas con inteligencia artificial, sin sumar gente.",
+      "say": "Somos Ficticia. En vez de sumar gente, automatizamos esas tareas con inteligencia artificial.",
       "scene": {
         "type": "statement",
         "strike": "Sumar gestores.",
         "text": "==Automatizar== los recordatorios.",
-        "atWord": 2
+        "atWord": 7,
+        "strikeAtWord": 5
       }
     },
     {
       "id": "s06",
       "sample": true,
-      "say": "Con ocho gestores, la calculadora da unas doscientas sesenta horas por mes.",
+      "say": "Con seis gestores, diez horas por semana cada uno, la calculadora da doscientas sesenta horas por mes.",
       "scene": {
         "type": "stat",
         "value": 260,
-        "label": "horas por mes",
-        "sub": "Ejemplo: 8 gestores, 10 h por semana en tareas repetitivas",
-        "atWord": 7
+        "label": "horas por mes, entre todo el equipo",
+        "sub": "Ejemplo: 6 gestores × 10 h por semana",
+        "atWord": 12
       }
     },
     {

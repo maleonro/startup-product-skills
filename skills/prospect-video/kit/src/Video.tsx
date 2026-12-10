@@ -49,17 +49,23 @@ const Caption: React.FC<{ say: string; words: number[] }> = ({ say, words }) => 
 const Shell: React.FC<{ beat: Beat; meta: Meta; words: number[]; dur: number; frames: number; first: boolean }> = ({ beat, meta, words, dur, frames, first }) => {
   const f = useCurrentFrame();
   const accent = meta.accent ?? DEFAULT_ACCENT;
-  const a = first ? 1 : interpolate(f, [0, FADE], [0, 1], clamp);
+  // The opaque background covers the old scene in frames 0-3; the new content fades in over frames 3-8,
+  // so two texts are never on screen together.
+  const bg = first ? 1 : interpolate(f, [0, 3], [0, 1], clamp);
+  const body = first ? 1 : interpolate(f, [3, FADE], [0, 1], clamp);
   const push = interpolate(f, [0, frames], [1, 1.03], clamp); // a slow push-in: nothing sits perfectly still
   const t = beat.scene.type;
   return (
-    <AbsoluteFill style={{ background: D.bg, opacity: a }}>
+    <AbsoluteFill>
+      <AbsoluteFill style={{ background: D.bg, opacity: bg }} />
+      <AbsoluteFill style={{ opacity: body }}>
       {beat.kicker && <Kicker text={beat.kicker} accent={accent} />}
       {beat.source && !beat.sample && <div style={{ position: 'absolute', left: 96, top: 108, fontSize: 24, color: D.mute }}>{beat.source}</div>}
       <div style={{ position: 'absolute', left: 96, right: 96, top: 170, bottom: 270, display: 'flex', alignItems: 'center', transform: `scale(${push})` }}>
         <SceneBody scene={beat.scene} accent={accent} locale={meta.locale} words={words} dur={dur} say={beat.say} first={first} />
       </div>
       {meta.captions !== false && t !== 'statement' && t !== 'cta' && <Caption say={beat.say} words={words} />}
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

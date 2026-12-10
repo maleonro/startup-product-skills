@@ -5,10 +5,10 @@ export type Scene =
    * Big text. `==accent==` colours words. Keep it to 3-7 words: the voice says the rest.
    * If `text` has the same words as `say`, it lights word by word with the voice (karaoke).
    * If not, all of it lights together at `atWord` (default: the first word). In the first line it is lit from frame 0.
-   * `strike`: a grey line above that an orange line crosses out when the text lights.
+   * `strike`: a grey line above that an orange line crosses out at `strikeAtWord` (default: when the text lights).
    */
-  | { type: 'statement'; text?: string; strike?: string; atWord?: number }
-  /** One big number that counts up. `atWord`: index (counting from 0) of the spoken word where the number appears. */
+  | { type: 'statement'; text?: string; strike?: string; atWord?: number; strikeAtWord?: number }
+  /** One big number that counts up. With `sub` (the inputs), the inputs show first, large, while the voice says them; the number lands on `atWord` with `label` as its unit. `atWord`: index (counting from 0) of the spoken word where the number appears. */
   | { type: 'stat'; value: number; prefix?: string; suffix?: string; label: string; sub?: string; atWord?: number }
   /** Rows (companies, signals, tasks). `hl`: row indexes to light up. `widths`: relative column widths. `rowsAtWords`: the spoken word (from 0) where each row appears. */
   | { type: 'table'; title?: string; head?: string[]; rows: string[][]; hl?: number[]; widths?: number[]; hlAtWord?: number; rowsAtWords?: number[] }

@@ -47,57 +47,34 @@ const parseMarks = (text: string) => {
   });
 };
 
-export const Statement: React.FC<{ s: Extract<Scene, { type: 'statement' }> } & Ctx> = ({ s, accent, words, dur, say, first }) => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const toks = parseMarks(s.text ?? say);
-  const sayN = say.split(/\s+/).filter(Boolean).length;
-  const synced = !s.strike && s.atWord === undefined && toks.length === sayN && words.length === sayN && !first;
-  const litAt = first ? 0 : wordAt(words, s.atWord, words[0] ?? 0);
-  const size = toks.length <= 7 ? 132 : toks.length <= 14 ? 104 : 88;
-  const cross = ramp(f, fps, litAt, 0.2);
-  return (
-    <div style={{ maxWidth: 1650 }}>
-      {s.strike && (
-        <div style={{ position: 'relative', display: 'inline-block', fontSize: 72, fontWeight: 600, letterSpacing: '-0.02em', color: cross > 0.5 ? D.dim : D.mute, marginBottom: 20 }}>
-          {s.strike}
-          <div style={{ position: 'absolute', left: 0, top: '56%', height: 6, width: `${cross * 100}%`, background: accent, borderRadius: 3 }} />
-        </div>
-      )}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0 28px', fontSize: size, fontWeight: 600, lineHeight: 1.1, letterSpacing: '-0.025em' }}>
-        {toks.map((t, i) => {
-          const at = synced ? words[i] : litAt;
-          const lit = first ? 1 : interpolate(f, [at * fps, at * fps + 6], [0, 1], { ...clamp });
-          const color = lit > 0.5 ? (t.hl ? accent : D.text) : D.dim;
-          return (
-            <span key={i} style={{ color }}>
-              {t.w}
-            </span>
-          );
-        })}
-      </div>
-    </div>
-  );
-};
-
 export const Stat: React.FC<{ s: Extract<Scene, { type: 'stat' }> } & Ctx> = ({ s, accent, locale, words }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const start = wordAt(words, s.atWord, 0.4);
-  // The label says WHO the number is about while the voice names them; the number lands when the voice says it.
-  const lab = ramp(f, fps, Math.min(0.3, start));
-  const num = ramp(f, fps, Math.max(0, start - 0.1), 0.25);
+  const top = ramp(f, fps, Math.min(0.3, start)); // the inputs (or the label), while the voice says them
+  const num = ramp(f, fps, Math.max(0, start - 0.1), 0.25); // the number, when the voice says it
   const v = Math.round(interpolate(f, [start * fps, (start + 1.1) * fps], [0, s.value], { ...clamp, easing: ease }));
-  const sub = ramp(f, fps, start + 0.9);
+  const number = (
+    <div style={{ fontSize: 300, fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.04em', color: accent, fontVariantNumeric: 'tabular-nums', opacity: num }}>
+      {s.prefix ?? ''}
+      {v.toLocaleString(locale)}
+      {s.suffix ?? ''}
+    </div>
+  );
+  if (s.sub) {
+    // Inputs first and large, then the number, then its unit.
+    return (
+      <div>
+        <div style={{ fontSize: 60, fontWeight: 600, color: D.text, marginBottom: 12, opacity: top, transform: `translateY(${(1 - top) * 14}px)` }}>{s.sub}</div>
+        {number}
+        <div style={{ fontSize: 44, color: D.mute, marginTop: 8, opacity: num }}>{s.label}</div>
+      </div>
+    );
+  }
   return (
     <div>
-      <div style={{ fontSize: 64, fontWeight: 600, color: D.text, marginBottom: 8, opacity: lab, transform: `translateY(${(1 - lab) * 14}px)` }}>{s.label}</div>
-      <div style={{ fontSize: 300, fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.04em', color: accent, fontVariantNumeric: 'tabular-nums', opacity: num }}>
-        {s.prefix ?? ''}
-        {v.toLocaleString(locale)}
-        {s.suffix ?? ''}
-      </div>
-      {s.sub && <div style={{ fontSize: 36, color: D.mute, marginTop: 12, opacity: sub }}>{s.sub}</div>}
+      <div style={{ fontSize: 64, fontWeight: 600, color: D.text, marginBottom: 8, opacity: top, transform: `translateY(${(1 - top) * 14}px)` }}>{s.label}</div>
+      {number}
     </div>
   );
 };
@@ -276,13 +253,11 @@ export const Cta: React.FC<{ s: Extract<Scene, { type: 'cta' }> } & Ctx> = ({ s,
   return (
     <div style={{ textAlign: 'center', width: '100%' }}>
       <div style={{ fontSize: 112, fontWeight: 600, lineHeight: 1.1, letterSpacing: '-0.025em', color: D.text, opacity: a, transform: `translateY(${(1 - a) * 18}px)` }}>{s.headline}</div>
-      {s.link ? (
+      {s.link && (
         <div style={{ display: 'inline-block', marginTop: 48, fontSize: 40, color: D.text, opacity: sub }}>
           {s.link}
           <div style={{ height: 5, width: `${line * 100}%`, background: accent, borderRadius: 3, marginTop: 8 }} />
         </div>
-      ) : (
-        <div style={{ height: 6, width: `${line * 38}%`, background: accent, borderRadius: 3, margin: '40px auto 0' }} />
       )}
       {s.sub && <div style={{ fontSize: 36, color: D.mute, marginTop: 40, opacity: sub }}>{s.sub}</div>}
     </div>
