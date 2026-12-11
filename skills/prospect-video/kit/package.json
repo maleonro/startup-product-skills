@@ -1,0 +1,25 @@
+{
+  "name": "prospect-video-kit",
+  "private": true,
+  "type": "module",
+  "description": "Remotion kit for the prospect-video skill: one narrated video from a JSON file.",
+  "scripts": {
+    "new": "node scripts/new.mjs",
+    "voice": "node scripts/voice.mjs",
+    "render": "node scripts/render.mjs",
+    "frames": "node scripts/frames.mjs",
+    "web": "node scripts/web.mjs",
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.543",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.543"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.31",
+    "typescript": "^5.6.3"
+  }
+}

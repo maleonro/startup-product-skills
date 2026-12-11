@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "brand": "Ficticia",
+    "locale": "es-AR",
+    "samplePill": "EJEMPLO · datos ficticios",
+    "accent": "#E73C00",
+    "captions": true,
+    "gap": 0.3,
+    "cam": {
+      "show": "opening+closing",
+      "seconds": 8
+    }
+  },
+  "voice": {
+    "stability": 0.4,
+    "similarity": 0.85,
+    "style": 0.3
+  },
+  "beats": [
+    {
+      "id": "s01",
+      "sample": true,
+      "say": "Este mes, once financieras salieron a buscar gestores de cobranza.",
+      "scene": {
+        "type": "statement",
+        "text": "==11 financieras== buscan gestores de cobranza"
+      }
+    },
+    {
+      "id": "s02",
+      "sample": true,
+      "say": "Y en casi todos los avisos, la tarea es la misma.",
+      "scene": {
+        "type": "statement",
+        "text": "==La misma== tarea."
+      }
+    },
+    {
+      "id": "s03",
+      "sample": true,
+      "say": "Llamar a clientes y mandar recordatorios de pago.",
+      "scene": {
+        "type": "table",
+        "title": "Qué piden esos avisos",
+        "head": [
+          "Tarea",
+          "Avisos"
+        ],
+        "rows": [
+          [
+            "Llamar a clientes en mora",
+            "9 de 11"
+          ],
+          [
+            "Mandar recordatorios de pago",
+            "8 de 11"
+          ],
+          [
+            "Registrar promesas de pago",
+            "6 de 11"
+          ]
+        ],
+        "widths": [
+          3,
+          1
+        ],
+        "hl": [
+          0,
+          1
+        ],
+        "rowsAtWords": [
+          0,
+          4,
+          6
+        ],
+        "hlAtWord": 5
+      }
+    },
+    {
+      "id": "s04",
+      "say": "Si suman gente para eso, hoy lo hacen a mano.",
+      "scene": {
+        "type": "statement",
+        "text": "Hoy, ==a mano.==",
+        "atWord": 5
+      }
+    },
+    {
+      "id": "s05",
+      "say": "Somos Ficticia. En vez de sumar gente, automatizamos esas tareas con inteligencia artificial.",
+      "scene": {
+        "type": "statement",
+        "strike": "Sumar gestores.",
+        "text": "==Automatizar== los recordatorios.",
+        "atWord": 7,
+        "strikeAtWord": 5
+      }
+    },
+    {
+      "id": "s06",
+      "sample": true,
+      "say": "Con seis gestores, diez horas por semana cada uno, la calculadora da doscientas sesenta horas por mes.",
+      "scene": {
+        "type": "stat",
+        "value": 260,
+        "label": "horas por mes a mano, entre todo el equipo",
+        "sub": "Ejemplo: 6 gestores × 10 h por semana",
+        "atWord": 12
+      }
+    },
+    {
+      "id": "s07",
+      "say": "¿Cuántos son en tu equipo? Respondeme el número y te paso la cuenta hecha.",
+      "scene": {
+        "type": "cta",
+        "headline": "¿Cuántos son en tu equipo?",
+        "sub": "Ana · Ficticia"
+      }
+    }
+  ]
+}
