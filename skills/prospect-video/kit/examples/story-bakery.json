@@ -34,7 +34,7 @@
       "rule": { "title": "Pedido completo", "items": [{ "text": "Día y alergias", "ok": true }, { "text": "“Te confirmo”", "ok": false }], "foot": "Vos ponés las preguntas" },
       "quote": { "from": "De tu cuenta de Instagram (inventada):", "text": "“cada torta tiene su historia”" },
       "lines": [
-        { "id": "b2", "say": "¿Cómo lo hace? Toma el pedido por vos. Por ejemplo, alguien {request}manda la foto {match}de una torta.{q1}", "pause": 3.6 },
+        { "id": "b2", "say": "¿Cómo lo hace? Toma el pedido por vos. {request}Por ejemplo, alguien manda la foto {match}de una torta.{q1}", "pause": 3.6 },
         { "id": "b3", "say": "Parece que {tag}falta tiempo. Pero Turnito {q2}sigue preguntando.", "pause": 2.6 },
         { "id": "b4", "say": "No hace falta {myth}contratar a alguien. {kick}Hace falta {rule}un pedido completo." },
         { "id": "b5", "say": "{quote}Turnito pregunta, {check}y vos decidís qué." }

@@ -38,7 +38,7 @@
       "quote": { "from": "De tu charla (frase inventada):", "text": "“que nadie se vaya con las manos vacías”" },
       "lines": [
         { "id": "s3", "say": "¿Cómo lo hace? {show}Le pregunta a tu equipo, en {a1}el mostrador, {a2}el taller y {a3}el depósito." },
-        { "id": "s4", "say": "Por ejemplo, alguien {request}busca un tornillo {match}que ya no viene.{q1}", "pause": 3.1 },
+        { "id": "s4", "say": "{request}Por ejemplo, alguien busca un tornillo {match}que ya no viene.{q1}", "pause": 3.1 },
         { "id": "s5", "say": "Parece que {tag}te falta stock. Pero Anota {q2}sigue preguntando.", "pause": 2.9 },
         { "id": "s6", "say": "No te falta {myth}más stock. {kick}Te falta {rule}anotar lo que no vendes." },
         { "id": "s7", "say": "{quote}Anota lo guarda, {check}y tú decides qué pedir." }

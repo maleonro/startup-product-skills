@@ -87,6 +87,7 @@ export function advice(v, timeline, greeting) {
           if (has < needs) tips.push(`${name}: "${text}" is alone on screen for ${has.toFixed(1)} s and takes ${needs.toFixed(1)} s to read. Give more "pause" to the line before, or shorten it.`);
         }
       });
+      if (s.request && x.at.match - x.at.request < readTime(s.request) + 0.1) tips.push(`${name}: "${s.request}" is on screen for ${(x.at.match - x.at.request - 0.35).toFixed(1)} s, too short to read. Move {request} earlier or {match} later.`);
       if (s.myth && next('myth') - x.at.myth < 0.6) tips.push(`${name}: "${s.myth}" is kicked away before it can be read. Move {kick} later.`);
       if (s.rule && x.at.check - x.at.rule < 1.2) tips.push(`${name}: the rule is ticked before it can be read. Move {check} later.`);
       if (!s.quote) tips.push(`${name}: no quote. A public phrase of the prospect, with where it comes from, is what proves the video was made for them.`);
@@ -101,7 +102,7 @@ export function advice(v, timeline, greeting) {
   const total = timeline.total + (greeting ? 5 : 0);
   if (timeline.total > 62) tips.push(`it lasts ${total.toFixed(0)} s. Aim for 45 to 60.`);
   const talk = v.scenes.findIndex((s) => s.type === 'talk');
-  if (talk > 0 && T[talk].start > 16) tips.push(`what your product does starts at second ${T[talk].start.toFixed(0)}. Both answers ("what can it do for me" and "what does it do") have to be in the first 20 s.`);
+  if (talk > 0 && T[talk].start + (greeting?.seconds ?? 0) > 20) tips.push(`what your product does starts at second ${(T[talk].start + (greeting?.seconds ?? 0)).toFixed(0)}. Both answers ("what can it do for me" and "what does it do") have to be in the first 20 s.`);
   for (const b of beats) {
     const t = b.spoken ?? b.say;
     if (/\d/.test(t)) tips.push(`line ${b.id}: write the numbers as words, the voice reads them better.`);

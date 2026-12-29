@@ -1,7 +1,7 @@
 // npm run check -- <slug> [--draft]
 // Mode C. Watches the whole video for you, before the long render: texts that something covers or that leave the picture,
 // moments where nothing moves, and what usually goes wrong in the script. Works without a voice with --draft.
-import { existsSync, rmSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { CUT, isStory, storyTimes } from '../src/story/cues.mjs';
 import { FPS, KIT, buildProps, die, flag, slugArg } from './lib.mjs';
@@ -46,7 +46,6 @@ for (let i = 0, from = null; i <= moves.length; i++) {
   }
 }
 const out = path.join(KIT, 'frames', slug);
-rmSync(out, { recursive: true, force: true });
 const label = (f) => (f / FPS).toFixed(1);
 sheet(shots.filter((_, i) => i % 5 === 0).map((s) => ({ ...s, label: label(s.frame) })), path.join(out, 'video.png'), 6);
 const cuts = storyTimes(props.video, props.timeline).slice(1).map((T) => T.cut + off);
