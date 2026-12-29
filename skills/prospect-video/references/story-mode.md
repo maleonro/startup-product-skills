@@ -20,14 +20,19 @@ Ask them one at a time, in the owner's language. Do not write a line without the
 
 Then show the story as six lines of text and get a yes. Changing a line of text is free.
 
-## The four scenes
+## The scenes
 
 | Scene | What it answers | On screen | Voice |
 |---|---|---|---|
 | `groups` | **What can it do for me?** | The prospect's people walk into 2 or 3 groups | "Marina, this is what X can do for you: show you who buys, who..." |
 | `talk` or `phone` | **What does it do?** | `talk`: the product asks the person who works there. `phone`: it writes to their customer, on a big phone | "How does it do it? It..." and one example |
-| `money` | **What is it worth?** | People become a sum, and the sum splits | "Do the sum: eighty lost sales a month are..." |
+| `board` | **What do I see?** | The prospect looks at a board: each team, what is hard, what to do | "And you see what is hard for each team, and what to fix first." |
+| `money` | **What is it worth?** | People (or boxes, or hours) become a sum, and the sum splits | "Do the sum: eighty lost sales a month are..." |
 | `ask` | **What now?** | The same groups, as a question | "What happens more at your counter? Answer me, and we look at it on a call." |
+
+Use `board` when your product shows something to the one who decides, and that person is not the one who talks to it:
+training, quality, safety, sales coaching. If you leave it out, they see their team working and never what **they** get.
+To stay under 60 seconds with `board`, write short lines. The check tells you the total.
 
 ## The rules, and why
 
@@ -65,6 +70,8 @@ Then show the story as six lines of text and get a yes. Changing a line of text 
 10. **It has to look like their place in the first second.** Choose who works there (coat, apron, helmet), the
    `trade` and the `place`. A clinic with jars on a shelf is a shop, and the prospect sees a template. If nothing in
    the list looks like them, use `"trade": "image"` with a drawing of the thing they touch all day.
+   Every picture must agree with the words: if a box is **missing**, nothing may fit in place (leave `{match}` out);
+   if the sum counts deliveries, draw boxes (`unit`); if a group is a team, dress it like that team (`who`).
 
 ## Motion, and why
 
@@ -80,7 +87,8 @@ sheets it leaves in `frames/<slug>/`: the check does not see everything.
 ## People
 
 The prospect's customers and their staff are different people. List the customers in `crowd`: they fill the groups
-and the sum. The one who works there goes in `person` or `areas`.
+and the sum. The one who works there goes in `person` or `areas`. If you sell something for the prospect's own team
+(training, HR, safety), the groups **are** the staff: write `"crowd": "all"`.
 
 Skin tones are dealt equally by the kit, in every group. Do not try to change that: if "the ones who buy"
 and "the ones who leave" had different skins, the video would say something you do not mean. Pick

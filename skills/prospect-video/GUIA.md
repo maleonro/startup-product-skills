@@ -60,7 +60,9 @@ Decilo como se lo dirías a una persona, con el segundo:
 - "Usá nuestro azul, #1746C9, y nuestro logo", y pasale el archivo.
 - "La mascota es nuestra", y pasale el dibujo sin fondo.
 - "Mi producto le escribe al cliente final, no al empleado: usá la escena del teléfono."
-- "Tiene que parecer una clínica." Hay local, depósito, oficina, clínica y casa. Si no está tu rubro, pasale un dibujo sin fondo.
+- "Tiene que parecer una clínica." Hay local, depósito, oficina, clínica, casa y ruta. Si no está tu rubro, pasale un dibujo sin fondo.
+- "Falta lo que ve el jefe: poné el panel con cada equipo y qué hacer."
+- "La cuenta es de entregas (o de horas), no de personas."
 - "La cuenta es muy chica para una empresa así."
 
 Cambiar colores, dibujos o tiempos no cuesta. Solo se vuelve a grabar la frase que cambia.

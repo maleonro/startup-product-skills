@@ -87,7 +87,7 @@ Do not translate a finished script.
 - [ ] 2. Research with real data and pick the signal and the network   (references/research-brief.md)
 - [ ] 3. Fix the weakest point before building; show the idea as text and get a yes
 - [ ] 4. Script: 6 beats for an area, about 12 for one prospect         (references/script-structure.md)
-        Mode C: 4 scenes, then a free preview and a yes              (references/story-mode.md)
+        Mode C: 4 or 5 scenes, then a free preview and a yes              (references/story-mode.md)
 - [ ] 5. Voice: record the lines, listen, fix what sounds wrong         (references/voice.md)
 - [ ] 6. Stills: look at frame 0 and 6 more, fix, then render the MP4
 - [ ] 7. Review rounds until the checklist passes                       (references/review-checklist.md)

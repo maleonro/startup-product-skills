@@ -122,12 +122,18 @@ Marks count words, so keep the same number of words, or put the marks in `spoken
 | Scene | Marks, in order | Optional |
 |---|---|---|
 | `groups` | `t2` second title, `g1` `g2` `g3` each group, `t3` third title | `tour` the mascot walks over the groups, `help` it helps the last group |
-| `talk` | `a1` `a2` `a3` areas, `request`, `match` the piece finds its pair, `q1` `r1` first question and answer, `tag`, `q2` `r2`, `myth` the wrong answer falls, `kick` it is kicked away, `rule`, `quote`, `check` the rule is ticked | `show` the mascot arrives, `near` the camera goes to one person |
+| `talk` | `a1` `a2` `a3` areas, `request`, `match` the piece finds its pair (see below), `q1` `r1` first question and answer, `tag`, `q2` `r2`, `myth` the wrong answer falls, `kick` it is kicked away, `rule`, `quote`, `check` the rule is ticked | `show` the mascot arrives, `near` the camera goes to one person |
 | `phone` | `q1` `r1`, `tag`, `q2` `r2`, `myth`, `kick`, `rule`, `quote`, `check`: the same as in `talk` | |
+| `board` | `b1` `b2` `b3` each row, `first` what to do, and the row that goes first | |
 | `money` | `count`, `total`, `split`, `half`, `after` | `doubt` the question marks over the people |
 | `ask` | `cta` | |
 
 Marks of parts you leave out are not needed.
+
+**`{match}` is only for a story where the piece fits.** Without it nothing flies and nothing fits: the piece stays on the
+counter while they talk. Use that when the problem is that something is missing or wrong.
+
+**A longer `pause`** on the line with `{q1}` gives more time to the question and to the answer, each by its length.
 
 ### Fields
 
@@ -136,7 +142,7 @@ meta     locale, label?, header? ("for Bicis Cumbre"), sound? (false: no effects
          brand { name, color, accent?, font?, logo? }
 mascot?  { shape: block | ball | spark | badge | image, color? }   leave it out: a square with your initial
 people   { role: { hat, hair, hairColor?, shirt, apron?, vest?, coat?, stethoscope?, glasses?, beard?, skin? } }
-crowd?   [roles]: who fills the groups and the sum. Default: everybody in people
+crowd?   [roles]: who fills the groups and the sum. Default: everybody in people. "all": the groups are their own team
 uniform? colour of caps and aprons. Default: your brand colour
 hello?   { title, name, role, say?, audio?, from?, to? }            used only if there is a hello clip
 voice?   stability, similarity, style, seed, language
@@ -155,29 +161,49 @@ scenes   [{ type, cut?, lines: [{ id, say, spoken?, pause? }], ... }]
   `stethoscope` goes well with it. `skin` (0 to 4) works only for the person who talks: in groups the kit deals the tones equally.
 - **Customers and staff are different people.** Dress a few of each, and put only the customers in `crowd`:
   `"crowd": ["patient", "patient2"]`. Without it, the doctor would walk into the group of patients who do not come.
+  If the groups are the prospect's **own team**, write `"crowd": "all"`.
+- **`who` in a group or an option** says which roles stand there, one or a list: `{"label": "Drivers", "mood": "worried", "who": ["driver", "driver2"]}`.
+  Use it when the label is a team: without it, helmets can end up under "Office".
 - **Titles** are two lines with `|` between them. The second one takes your colour.
 
 | Scene | Fields |
 |---|---|
-| `groups` | `titles` (1 to 3), `groups: [{label, mood}]` (2 or 3) |
+| `groups` | `titles` (1 to 3), `groups: [{label, mood, who?}]` (2 or 3) |
 | `talk` | `trade`, `place?`, `title?`, `areas?: [{who, label, icon}]` (2 or 3), `person` (who talks; with `areas` it is the first one), `request?`, `chat?: [{q, a, mark?}]`, `tag?`, `myth?`, `mythAs?` (`box`, `book`), `rule?: {title, items: [{text, ok}], foot?}`, `quote?: {from, text}` |
 | `phone` | `person`, `chat: [{q, a, mark?}]`, `contact?` (name on top; default: your brand), `place?`, `title?`, `tag?`, `myth?`, `mythAs?`, `rule?`, `quote?` |
-| `money` | `what`, `count`, `each`, `times?` with `timesUnit`, `currency`, `label`, `per`, `split?: {share, label, side, part?, rest?}`, `after?`, `source: []`, `badge?` (`spark`, `clock`, `coin`, `none`) |
-| `ask` | `question`, `options?: [{label, mood}]` (default: the groups), `cta` |
+| `board` | `person` (who looks at it: the one who decides), `name?` (their first name), `title?`, `heads: ["What is hard", "What to do"]`, `rows: [{who, label, cost, do}]` (2 or 3), `first?` (the row that goes first; default 1) |
+| `money` | `what`, `count`, `each`, `times?` with `timesUnit`, `currency`, `label`, `per`, `split?: {share, label, side, part?, rest?}`, `after?`, `source: []`, `unit?`, `badge?` (`spark`, `clock`, `coin`, `none`) |
+| `ask` | `question`, `options?: [{label, mood, who?}]` (default: the groups), `cta` |
 
 - `mood`: `happy`, `shrug`, `no`, `worried`, `busy`.
 - `trade` is the object on the counter: `paint`, `parts` (hardware, spares), `bakery`, `parcel` (logistics),
   `document`, `agenda` (clinics, salons, anything with appointments), `screen` (a computer: offices, software).
   **Any other trade**: `image`, with your own picture in the folder of the video, called `object.png`, `object.svg`,
   `object.jpg` or `object.webp`. No background, and the thing seen from the front.
-- `place` is the wall behind: `shop`, `warehouse`, `office`, `clinic`, `home` or `none`. Each trade brings its own
+- `place` is the wall behind: `shop`, `warehouse`, `office`, `clinic`, `home`, `route` (a truck and the customer's door) or `none`. Each trade brings its own
   (`agenda` and `screen`: `office`), so write it only to change it: `"trade": "agenda", "place": "clinic"`.
 - `icon`: `object`, `tool`, `doc`, `chat`, `cart`, `box`, `phone`.
 - `cut`, how a scene comes in: `sweep` (neutral), `roller` (paint), `truck` (logistics).
+- `unit` is what the sum counts: `people` (default), `box` (deliveries, orders), `clock` (hours), or any `icon`:
+  `doc`, `phone`, `chat`, `cart`, `tool`, `object`. If `what` says "80 deliveries", draw boxes, not people.
 - `money`: the kit does the sum, `count` x `each` x `times`, and shows every step: "80 sales a month × US$25 × 12 months".
   `what` is the first step, with its number ("80 sales a month"); `timesUnit` is the last one ("months"). `label` says
   what the big number is ("in lost sales"). `side` is what the `share` means, `lost` or `won`; `part` and `rest` name
   the two halves ("you win back", "still lost").
+
+### `board`: what the one who decides sees
+
+A drawing of a board, with one row per team: what is hard for them, and what to do. It goes after `talk` or `phone`.
+It is not a picture of your product, and it must not look like one: keep each text under five words.
+
+```json
+{ "type": "board", "cut": "sweep", "person": "owner", "name": "Marina", "title": "And you see|what to fix first.",
+  "heads": ["What is hard", "What to do"],
+  "rows": [
+    { "who": "counter", "label": "Counter", "cost": "Noting what is missing", "do": "Practise this week" },
+    { "who": "workshop", "label": "Workshop", "cost": "Giving a date", "do": "Review in a month" }],
+  "lines": [{ "id": "s7", "say": "And you see {b1}what is hard {b2}for each team, {first}and what to fix first.", "pause": 1.9 }] }
+```
 
 ### `talk` or `phone`?
 
