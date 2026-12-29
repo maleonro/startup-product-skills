@@ -1,0 +1,66 @@
+{
+  "mode": "story",
+  "meta": {
+    "locale": "es-AR",
+    "label": "Ejemplo inventado",
+    "header": "para Panadería Trigal",
+    "brand": { "name": "Turnito", "color": "#ffc845", "accent": "#e2456b", "font": "Fraunces" }
+  },
+  "uniform": "#7a4b2a",
+  "mascot": { "shape": "spark", "color": "#e2456b" },
+  "people": {
+    "pastelera": { "hat": "chef", "hair": "bun", "shirt": "white", "apron": "Trigal" },
+    "caja": { "hat": "none", "hair": "long", "shirt": "dark", "apron": "Trigal" },
+    "reparto": { "hat": "cap", "shirt": "light", "beard": true }
+  },
+  "scenes": [
+    {
+      "type": "groups",
+      "titles": ["Tomás, mirá quién|te pide tortas:", "Turnito te muestra|a quién no llegás."],
+      "groups": [{ "label": "Encarga a tiempo", "mood": "happy" }, { "label": "Llega tarde|y se queda sin torta", "mood": "worried" }],
+      "lines": [
+        { "id": "b1", "say": "Tomás, esto puede hacer Turnito por vos: {t2}mostrarte quién {g1}encarga a tiempo, y quién {g2}llega tarde y se queda sin torta." }
+      ]
+    },
+    {
+      "type": "talk",
+      "person": "pastelera",
+      "trade": "bakery",
+      "title": "Turnito toma el pedido|y pregunta lo que falta.",
+      "request": "¿Me hacés esta torta?",
+      "chat": [{ "q": "¿Para cuántos y para cuándo?", "a": "Para veinte. Es mañana." }, { "q": "¿Alguien es celíaco?", "a": "Uy, eso no lo pregunté.", "mark": "no lo pregunté" }],
+      "tag": "Falta de tiempo",
+      "myth": "Contratar a alguien",
+      "rule": { "title": "Pedido completo", "items": [{ "text": "Día y alergias", "ok": true }, { "text": "“Te confirmo”", "ok": false }], "foot": "Vos ponés las preguntas" },
+      "quote": { "from": "De tu cuenta de Instagram (inventada):", "text": "“cada torta tiene su historia”" },
+      "lines": [
+        { "id": "b2", "say": "¿Cómo lo hace? Toma el pedido por vos. Por ejemplo, alguien {request}manda la foto {match}de una torta.{q1}", "pause": 3.6 },
+        { "id": "b3", "say": "Parece que {tag}falta tiempo. Pero Turnito {q2}sigue preguntando.", "pause": 2.6 },
+        { "id": "b4", "say": "No hace falta {myth}contratar a alguien. {kick}Hace falta {rule}un pedido completo." },
+        { "id": "b5", "say": "{quote}Turnito pregunta, {check}y vos decidís qué." }
+      ]
+    },
+    {
+      "type": "money",
+      "what": "20 tortas perdidas por mes",
+      "count": 20, "each": 30000, "times": 1,
+      "currency": "$", "per": "por mes",
+      "badge": "clock",
+      "split": { "share": 50, "label": "Si la mitad es por llegar tarde" },
+      "after": "Turnito te avisa|a tiempo.",
+      "source": ["Cuenta de ejemplo: 20 tortas de $30.000 cada una.", "Poné tus dos números."],
+      "lines": [
+        { "id": "b6", "say": "Hacé la cuenta: {count}veinte tortas perdidas {total}son seiscientos mil pesos por mes." },
+        { "id": "b7", "say": "{split}Si la mitad es por llegar tarde, {half}son trescientos mil." },
+        { "id": "b8", "say": "{after}Turnito te avisa a tiempo." }
+      ]
+    },
+    {
+      "type": "ask",
+      "question": "¿Qué te pasa más seguido con los encargos de tortas?",
+      "options": [{ "label": "Llegan bien", "mood": "happy" }, { "label": "Llegan tarde", "mood": "worried" }, { "label": "Incompletos", "mood": "shrug" }, { "label": "Ni idea", "mood": "no" }],
+      "cta": "Contestame y lo vemos en una llamada.",
+      "lines": [{ "id": "b9", "say": "¿Qué te pasa más seguido con los encargos? {cta}Contestame, y lo vemos en una llamada." }]
+    }
+  ]
+}

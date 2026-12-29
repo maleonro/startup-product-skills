@@ -1,0 +1,71 @@
+{
+  "mode": "story",
+  "meta": {
+    "locale": "es-MX",
+    "label": "Ejemplo inventado",
+    "header": "para Bicis Cumbre",
+    "brand": { "name": "Anota", "color": "#0f6b5c", "accent": "#ff8a3d", "font": "Nunito" }
+  },
+  "mascot": { "shape": "block", "color": "#ff8a3d" },
+  "hello": { "title": "Hola, Marina", "name": "Tu nombre", "role": "Tu cargo en Anota", "say": "Hola, Marina. Te hice un video corto sobre el mostrador de Cumbre." },
+  "people": {
+    "mostrador": { "hat": "cap", "shirt": "dark", "apron": "Cumbre" },
+    "taller": { "hat": "none", "hair": "curly", "shirt": "light", "apron": true, "glasses": true },
+    "deposito": { "hat": "none", "hair": "bun", "shirt": "white", "vest": true }
+  },
+  "voice": { "stability": 0.45, "similarity": 0.8, "style": 0.2 },
+  "scenes": [
+    {
+      "type": "groups",
+      "titles": ["Marina, esto puede|hacer Anota por ti:", "Ver por qué se va|quien no te compra.", "Sabes a quién llamar|y qué pieza pedir."],
+      "groups": [{ "label": "Compra", "mood": "happy" }, { "label": "Vuelve otro día", "mood": "shrug" }, { "label": "Se va", "mood": "no" }],
+      "lines": [
+        { "id": "s1", "say": "Marina, esto puede hacer Anota por ti: {t2}mostrarte quién {g1}compra, quién {g2}vuelve otro día, y quién {g3}se va." },
+        { "id": "s2", "say": "{t3}{tour}Así sabes a quién llamar, y {help}qué pieza pedir." }
+      ]
+    },
+    {
+      "type": "talk",
+      "cut": "sweep",
+      "title": "Le pregunta a tu equipo|justo cuando alguien se va.",
+      "areas": [{ "who": "mostrador", "label": "Mostrador", "icon": "chat" }, { "who": "taller", "label": "Taller", "icon": "tool" }, { "who": "deposito", "label": "Depósito", "icon": "box" }],
+      "trade": "parts",
+      "request": "¿Tienes este tornillo?",
+      "chat": [{ "q": "¿Se llevó el tornillo?", "a": "No había. Se fue." }, { "q": "¿Y quedó anotado?", "a": "No. Nadie anota lo que no vendemos.", "mark": "Nadie anota" }],
+      "tag": "Falta de stock",
+      "myth": "Más stock",
+      "rule": { "title": "Venta perdida", "items": [{ "text": "Pieza y teléfono", "ok": true }, { "text": "Papelitos sueltos", "ok": false }], "foot": "Queda anotada" },
+      "quote": { "from": "De tu charla (frase inventada):", "text": "“que nadie se vaya con las manos vacías”" },
+      "lines": [
+        { "id": "s3", "say": "¿Cómo lo hace? {show}Le pregunta a tu equipo, en {a1}el mostrador, {a2}el taller y {a3}el depósito." },
+        { "id": "s4", "say": "Por ejemplo, alguien {request}busca un tornillo {match}que ya no viene.{q1}", "pause": 3.1 },
+        { "id": "s5", "say": "Parece que {tag}te falta stock. Pero Anota {q2}sigue preguntando.", "pause": 2.9 },
+        { "id": "s6", "say": "No te falta {myth}más stock. {kick}Te falta {rule}anotar lo que no vendes." },
+        { "id": "s7", "say": "{quote}Anota lo guarda, {check}y tú decides qué pedir." }
+      ]
+    },
+    {
+      "type": "money",
+      "cut": "sweep",
+      "what": "80 ventas perdidas al mes",
+      "count": 80, "each": 25, "times": 12,
+      "currency": "US$", "per": "al año",
+      "badge": "coin",
+      "split": { "share": 25, "label": "Si vuelve una de cada cuatro", "side": "won" },
+      "after": "Anota te dice|a quién llamar.",
+      "source": ["Cuenta de ejemplo: 80 personas al mes, US$25 cada una.", "Cambia los dos números por los tuyos."],
+      "lines": [
+        { "id": "s8", "say": "Haz la cuenta: {count}ochenta ventas perdidas al mes {total}son veinticuatro mil dólares al año." },
+        { "id": "s9", "say": "{split}Si vuelve una de cada cuatro, {half}son seis mil." },
+        { "id": "s10", "say": "{after}Anota te dice a quién llamar." }
+      ]
+    },
+    {
+      "type": "ask",
+      "cut": "sweep",
+      "question": "¿Qué pasa más en tu mostrador?",
+      "cta": "Contéstame y lo vemos en una llamada.",
+      "lines": [{ "id": "s11", "say": "¿Qué crees que pasa más en tu mostrador? {cta}Contéstame, y lo vemos en una llamada." }]
+    }
+  ]
+}
