@@ -25,7 +25,7 @@ Then show the story as six lines of text and get a yes. Changing a line of text 
 | Scene | What it answers | On screen | Voice |
 |---|---|---|---|
 | `groups` | **What can it do for me?** | The prospect's people walk into 2 or 3 groups | "Marina, this is what X can do for you: show you who buys, who..." |
-| `talk` | **What does it do?** | The product talks to someone at the counter | "How does it do it? It..." and one example |
+| `talk` or `phone` | **What does it do?** | `talk`: the product asks the person who works there. `phone`: it writes to their customer, on a big phone | "How does it do it? It..." and one example |
 | `money` | **What is it worth?** | People become a sum, and the sum splits | "Do the sum: eighty lost sales a month are..." |
 | `ask` | **What now?** | The same groups, as a question | "What happens more at your counter? Answer me, and we look at it on a call." |
 
@@ -38,14 +38,14 @@ Then show the story as six lines of text and get a yes. Changing a line of text 
    longer made" beats "a customer with a problem". If the scene would fit any company, it is not
    the scene yet. Two scenes are two videos.
 3. **A twist: it looks like X, and the product finds Y.** `tag` is what everybody would think
-   ("out of stock"). `myth` is the expected fix, and it gets kicked off the counter ("more stock").
+   ("out of stock"). `myth` is the expected fix, and it gets kicked away ("more stock").
    The second question finds the real thing ("nobody writes down what we do not sell"). Without
    the twist it is a demo; with it, the viewer learns something about their own business.
 4. **Use a public phrase of the prospect, and say where it is from.** On screen, in `quote`: "From
    your talk at...:" and the exact words. It proves the video was made for them. Copy it from the page,
    never from memory, and save the link and the date in `research.md`. No phrase? Leave it out.
-5. **The money is a sum they can redo.** Two numbers and a multiplication, both on screen in
-   `source`. The price is public and read that day, with the date. The quantity is an example, and says so.
+5. **The money is a sum they can redo.** Every step is on screen (80 sales a month × US$25 × 12 months), the big
+   number says what it is (`label`), and `source` says where each number comes from, in two short lines. The price is public and read that day, with the date. The quantity is an example, and says so.
    - **Say "if".** "If one in four comes back" is honest. "You will recover 6,000" is not.
    - **Never show a saving from your product** unless a real customer case proves it and the
      customer agreed to be named.
@@ -62,6 +62,10 @@ Then show the story as six lines of text and get a yes. Changing a line of text 
 9. **Count two things: replies and booked calls.** A reply is not a call. In our own outreach they did
    not go together, so do not judge the video by replies alone.
 
+10. **It has to look like their place in the first second.** Choose who works there (coat, apron, helmet), the
+   `trade` and the `place`. A clinic with jars on a shelf is a shop, and the prospect sees a template. If nothing in
+   the list looks like them, use `"trade": "image"` with a drawing of the thing they touch all day.
+
 ## Motion, and why
 
 - **The opening decides.** Something moves in the first second and the prospect's name is there.
@@ -74,6 +78,9 @@ Then show the story as six lines of text and get a yes. Changing a line of text 
 sheets it leaves in `frames/<slug>/`: the check does not see everything.
 
 ## People
+
+The prospect's customers and their staff are different people. List the customers in `crowd`: they fill the groups
+and the sum. The one who works there goes in `person` or `areas`.
 
 Skin tones are dealt equally by the kit, in every group. Do not try to change that: if "the ones who buy"
 and "the ones who leave" had different skins, the video would say something you do not mean. Pick

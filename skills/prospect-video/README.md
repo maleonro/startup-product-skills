@@ -24,7 +24,7 @@ the MP4 and the 2 or 3 chat bubbles to send with it: it never sends anything.
 - A research brief that picks the signal and the network, with two tests every list must pass.
 - Two scripts: 12 beats for a named prospect and 6 for a buyer area, mapped to 8 scene types, with the word-sync rules that matter.
 - A Remotion kit: `video.json` in, a 1080p MP4 out. No code to touch.
-  - **Mode C:** characters, a mascot, five trades (or your own picture), three transitions, a sum that draws
+  - **Mode C:** characters, a mascot, seven trades (or your own picture), five places (shop, warehouse, office, clinic, home), a phone that chats with the prospect's customer, three transitions, a sum that draws
     itself, a closing question. You give one brand colour and it makes the rest.
   - **Modes A and B:** dark stage, one accent colour, word-synced text, captions, optional webcam box.
 - **A free preview** of the whole video without a voice, before you pay anything.

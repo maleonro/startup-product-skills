@@ -23,6 +23,8 @@ mode C the words are written under the picture. Agree on the story there, and pa
 
 **Mode C:** the narrator should be the person who greets, with their permission. If it is someone else,
 only the one who greets says "I". `npm run voices` lists the voices of the account with their ids.
+No clone yet? Choose a voice born in the viewer's language: the default ones of ElevenLabs speak Spanish with an
+English accent. `npm run voices -- --library es --accent mexican` lists native ones, with a link to hear each.
 Listen to the name of the product: a name that is also a common word can confuse the ear.
 
 ## Cloning a voice

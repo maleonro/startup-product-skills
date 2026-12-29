@@ -105,7 +105,7 @@ Do this before any research, so a wrong key or voice shows up now and not after 
    and open `out/example-preview.mp4` for the user. Do the next steps when they want the voice.
 5. The owner fills in `.env` with `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID`. Copy `.env.example` to `.env` and
    open it for them (`open -e .env` on a Mac, `notepad .env` on Windows): the name starts with a dot, so they
-   will not find it alone. They never paste the key into the chat, and you never print it. `npm run voices` lists the ids. Cloning a voice needs a paid
+   will not find it alone. They never paste the key into the chat, and you never print it. `npm run voices` lists the ids, and `npm run voices -- --library es` native voices of the public library, with a link to hear each one. Cloning a voice needs a paid
    ElevenLabs plan (see [references/voice.md](references/voice.md)).
 6. Smoke test: `npm run new -- test && npm run voice -- test --dry && npm run voice -- test && npm run frames -- test`.
    If the owner hears their voice and you see the stills in `frames/test/`, the setup works.

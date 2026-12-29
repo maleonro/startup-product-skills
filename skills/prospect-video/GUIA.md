@@ -42,6 +42,8 @@ Pegale esto, con tus datos:
 En ElevenLabs, cloná la voz de quien escribe el chat, **con su permiso**. Después decile a Claude:
 "abrime el archivo de claves". Pegá ahí tu clave y guardalo. **Nunca pegues la clave en el chat.**
 
+¿Todavía no tenés una voz clonada? Pedile: "mostrame voces latinas para escuchar". Elegís una y listo.
+
 ## Tu saludo (opcional, y es lo que más lo hace humano)
 
 Grabate 5 segundos con el celular **acostado**, a la altura de los ojos, frente a una ventana, con
@@ -57,6 +59,8 @@ Decilo como se lo dirías a una persona, con el segundo:
 - "Nadie dice 'depósito' en México, dicen 'bodega'."
 - "Usá nuestro azul, #1746C9, y nuestro logo", y pasale el archivo.
 - "La mascota es nuestra", y pasale el dibujo sin fondo.
+- "Mi producto le escribe al cliente final, no al empleado: usá la escena del teléfono."
+- "Tiene que parecer una clínica." Hay local, depósito, oficina, clínica y casa. Si no está tu rubro, pasale un dibujo sin fondo.
 - "La cuenta es muy chica para una empresa así."
 
 Cambiar colores, dibujos o tiempos no cuesta. Solo se vuelve a grabar la frase que cambia.
