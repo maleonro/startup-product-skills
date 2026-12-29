@@ -6,7 +6,7 @@ import path from 'node:path';
 import { CUT, isStory, readTime, storyTimes } from '../src/story/cues.mjs';
 import { FPS, KIT, buildProps, die, flag, slugArg } from './lib.mjs';
 import { advice } from './story.mjs';
-import { change, film, sheet } from './engine.mjs';
+import { change, film, moved, sheet } from './engine.mjs';
 
 const argv = process.argv.slice(2);
 const { slug, dir } = slugArg(argv);
@@ -44,7 +44,8 @@ const shots = await film({ ...props, draft: false, probe: true }, 'Story', {
 const hidden = [...seen.values()].map((s) => ({ ...s, ts: [...s.ts].sort((a, b) => a - b) })).filter((s) => s.ts.length > 1);
 
 const secs = EVERY / FPS;
-const moves = shots.slice(1).map((s, i) => change(shots[i].px, s.px));
+// Trembling is not movement: something has to change place.
+const moves = shots.slice(1).map((s, i) => (moved(shots[i].px, s.px) > 2 ? change(shots[i].px, s.px) : 0));
 const still = [];
 for (let i = 0, from = null; i <= moves.length; i++) {
   const quiet = i < moves.length && moves[i] < 0.8 && i * secs >= off; // the greeting is a real person: it moves by itself

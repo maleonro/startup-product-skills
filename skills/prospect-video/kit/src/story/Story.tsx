@@ -1,7 +1,7 @@
 // Mode C: puts the scenes one after the other, carries the mascot across the transitions and plays the sound.
 import React from 'react';
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from 'remotion';
-import type { AskScene, GroupsScene, MoneyScene, PhoneScene, StoryProps, StoryScene, TalkScene } from './types';
+import type { AskScene, BoardScene, GroupsScene, MoneyScene, PhoneScene, StoryProps, StoryScene, TalkScene } from './types';
 import { CUT, cutPasses, storyBeats, storyTimes, TAIL } from './cues.mjs';
 import type { SceneProps, Times } from './ctx';
 import { blink, inn, k, route, type Pos } from './motion';
@@ -14,18 +14,19 @@ import { Probe } from './Probe';
 import * as GroupsM from './Groups';
 import * as TalkM from './Talk';
 import * as PhoneM from './Phone';
+import * as BoardM from './Board';
 import * as MoneyM from './Money';
 import * as AskM from './Ask';
 
 const FPS = 30;
 /** Height of the strip with the script in a preview without a voice. */
-export const STRIP = 150;
+export const STRIP = 180;
 export const storyFrames = (p: StoryProps) => Math.round(((p.assets.hello?.seconds ?? 0) + p.timeline.total + TAIL) * FPS);
 
 type Enter = { x: number; y: number; r: number; h: number; dips?: boolean };
-const enterOf = (s: StoryScene, T: Times, p: StoryProps): Enter => (s.type === 'groups' ? GroupsM.enter(s) : s.type === 'talk' ? TalkM.enter(s, T) : s.type === 'phone' ? PhoneM.enter(s, T) : s.type === 'money' ? MoneyM.enter() : AskM.enter(s, T, p));
-const whereOf = (s: StoryScene, T: Times, t: number, p: StoryProps): Pos => (s.type === 'groups' ? GroupsM.where(s, T, t) : s.type === 'talk' ? TalkM.where(s, T, t) : s.type === 'phone' ? PhoneM.where(s, T, t) : s.type === 'money' ? MoneyM.where(s, T, t) : AskM.where(s, T, t, p));
-const BG = { groups: 'pale', talk: 'soft', phone: 'soft', money: 'pale', ask: 'main' } as const;
+const enterOf = (s: StoryScene, T: Times, p: StoryProps): Enter => (s.type === 'groups' ? GroupsM.enter(s) : s.type === 'talk' ? TalkM.enter(s, T) : s.type === 'phone' ? PhoneM.enter(s, T) : s.type === 'board' ? BoardM.enter() : s.type === 'money' ? MoneyM.enter() : AskM.enter(s, T, p));
+const whereOf = (s: StoryScene, T: Times, t: number, p: StoryProps): Pos => (s.type === 'groups' ? GroupsM.where(s, T, t) : s.type === 'talk' ? TalkM.where(s, T, t) : s.type === 'phone' ? PhoneM.where(s, T, t) : s.type === 'board' ? BoardM.where(s, T, t) : s.type === 'money' ? MoneyM.where(s, T, t) : AskM.where(s, T, t, p));
+const BG = { groups: 'pale', talk: 'soft', phone: 'soft', board: 'soft', money: 'pale', ask: 'main' } as const;
 
 export const Story: React.FC<StoryProps> = (props) => {
   const { video, timeline, assets, draft, probe } = props;
@@ -43,6 +44,7 @@ export const Story: React.FC<StoryProps> = (props) => {
     if (s.type === 'groups') return <GroupsM.Groups {...base} s={s as GroupsScene} />;
     if (s.type === 'talk') return <TalkM.Talk {...base} s={s as TalkScene} />;
     if (s.type === 'phone') return <PhoneM.Phone {...base} s={s as PhoneScene} />;
+    if (s.type === 'board') return <BoardM.Board {...base} s={s as BoardScene} />;
     if (s.type === 'money') return <MoneyM.Money {...base} s={s as MoneyScene} />;
     return <AskM.Ask {...base} s={s as AskScene} />;
   };
@@ -77,7 +79,7 @@ export const Story: React.FC<StoryProps> = (props) => {
       {draft && (
         <div style={{ position: 'absolute', left: 0, top: 1080, width: 1920, height: STRIP, background: '#111', color: '#fff', fontFamily: FAMILY }}>
           <div style={{ ...put(40, 16), fontSize: 24, color: '#ffd166' }}>{meta.locale.startsWith('es') ? 'Vista previa sin voz: tiempos aproximados. Lo que dirá la voz:' : meta.locale.startsWith('pt') ? 'Prévia sem voz: tempos aproximados. O que a voz vai dizer:' : 'Preview without a voice: rough timing. What the voice will say:'}</div>
-          {line && t < line.l.end + 0.3 && <div style={{ ...put(40, 58), width: 1840, fontSize: line.b.say.length > 110 ? 32 : 40, fontWeight: 600, lineHeight: 1.15, opacity: inn(t, line.l.start - 0.05, 0.15) }}>{line.b.say}</div>}
+          {line && t < line.l.end + 0.3 && <div style={{ ...put(40, 60), width: 1840, ...type(fit(line.b.say, 1840, 42, { max: 2, weight: 600 }).size, '#fff', 600, 1.2), opacity: inn(t, line.l.start - 0.05, 0.15) }}>{fit(line.b.say, 1840, 42, { max: 2, weight: 600 }).lines.map((x, i) => <div key={i}>{x}</div>)}</div>}
         </div>
       )}
       {probe && <Probe t={t} skip={moving} />}

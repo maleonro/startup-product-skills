@@ -3,7 +3,7 @@
 import React from 'react';
 import { AbsoluteFill, interpolateColors } from 'remotion';
 import type { AskScene, GroupsScene } from './types';
-import { crowd, roles, type SceneProps } from './ctx';
+import { crowd, lookers, roles, type SceneProps } from './ctx';
 import { bell, blink, inn, route, talking, type Pos, type Stop } from './motion';
 import { mood, Person, REST } from './people';
 import { at as put, fit, SvgText, type, width } from './text';
@@ -14,7 +14,7 @@ import { CUT } from './cues.mjs';
 
 export const bg = 'main' as const;
 const TOP = 472, BOTTOM = 824;
-const options = (s: AskScene, p: SceneProps['props']) => s.options ?? (p.video.scenes.find((x) => x.type === 'groups') as GroupsScene | undefined)?.groups.map((g) => ({ label: g.label.replace('|', ' '), mood: g.mood })) ?? [];
+const options = (s: AskScene, p: SceneProps['props']) => s.options ?? (p.video.scenes.find((x) => x.type === 'groups') as GroupsScene | undefined)?.groups.map((g) => ({ label: g.label.replace('|', ' '), mood: g.mood, who: g.who })) ?? [];
 const lay = (n: number) => { const w = Math.min(560, (1740 - 30 * (n - 1)) / n), x0 = 960 - (w * n + 30 * (n - 1)) / 2; return { w, x: Array.from({ length: n }, (_, i) => x0 + i * (w + 30)) }; };
 export const enter = (s: AskScene, _T: SceneProps['T'], p: SceneProps['props']) => { const L = lay(options(s, p).length); return { x: L.x[0] + L.w / 2, y: TOP, r: 46, h: 60 }; };
 const ctaW = (s: AskScene) => fit(s.cta, 1330, 70, { max: 1, weight: 600 });
@@ -31,7 +31,10 @@ export const where = (s: AskScene, T: SceneProps['T'], t: number, p: SceneProps[
 
 export const Ask: React.FC<SceneProps<AskScene>> = ({ t, s, T, c, props, bot }) => {
   const o = options(s, props), n = o.length, L = lay(n), b = where(s, T, t, props), cta = T.at.cta;
-  const people = React.useMemo(() => crowd(3, roles(props)), [props]);
+  const people = React.useMemo(() => {
+    const own = lookers(props, options(s, props)), all = roles(props), base = crowd(3, all);
+    return options(s, props).flatMap((_, g) => base.filter((x) => x.g === g % 3).map((x) => ({ ...x, g, look: own[g] ? own[g]![x.n % own[g]!.length] : x.look })));
+  }, [s, props]);
   const a = inn(t, T.cut + 0.55, 0.45), ll = inn(t, cta, 0.45), bye = props.assets.bye;
   const turn = t < cta + 0.4 ? -1 : Math.floor((t - cta - 0.4) / 0.85) % n;
   const q = fit(s.question, bye ? 1400 : 1700, 96, { max: 2 }), f = ctaW(s);
@@ -52,7 +55,7 @@ export const Ask: React.FC<SceneProps<AskScene>> = ({ t, s, T, c, props, bot }) 
               <rect x={L.x[g]} y={TOP} width={L.w} height={BOTTOM - TOP} rx="40" fill={interpolateColors(l, [0, 1], [c.mainCard, c.mainCardLit])} />
               <clipPath id={id}><rect x={L.x[g]} y={TOP - 60} width={L.w} height={BOTTOM - TOP + 60} rx="40" /></clipPath>
               <g clipPath={`url(#${id})`}>
-                {people.filter((x) => x.g === g % 3 && show.includes(x.n)).sort((p, r) => (p.n === 1 ? 1 : 0) - (r.n === 1 ? 1 : 0)).map((x) => {
+                {people.filter((x) => x.g === g && show.includes(x.n)).sort((p, r) => (p.n === 1 ? 1 : 0) - (r.n === 1 ? 1 : 0)).map((x) => {
                   const { jump, ...pose } = mood(opt.mood, l, t, x.n);
                   return <g key={x.n} transform={`translate(${cx + (x.n - (show.length - 1) / 2) * step} ${BOTTOM - 212 + (x.n === 1 ? 14 : 0) - jump + 2.5 * Math.sin(t * 2.3 + x.seed)}) scale(.53)`}><Person look={x.look} tone={[0, 2, 4][(x.n + g) % 3]} seed={x.seed} c={c} tall={600} {...REST} {...pose} blink={blink(t, x.seed * 0.73)} /></g>;
                 })}

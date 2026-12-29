@@ -1,11 +1,12 @@
-// The sum: as many people on screen as units in the sum, so it can be counted. The number and the people move together,
+// The sum: as many people (or boxes, or clocks: `unit`) on screen as units in the sum, so it can be counted. The number and the people move together,
 // and when the sum splits, the people split too. The kit does the arithmetic (cues.mjs), never the JSON.
 import React from 'react';
 import { AbsoluteFill, interpolateColors } from 'remotion';
-import type { MoneyScene } from './types';
+import type { MoneyScene, TalkScene } from './types';
 import { roles, type SceneProps } from './ctx';
 import { back, bell, blink, inn, io, k, out, passes, route, talking, type Pos, type Stop } from './motion';
 import { mood, Person, REST } from './people';
+import { IconArt } from './trades';
 import { FAMILY, at as put, fit, Title, type, width } from './text';
 import { Full } from './cuts';
 import { CUT, moneyGrid, moneySum } from './cues.mjs';
@@ -17,8 +18,11 @@ const SPOT = { x: 1690, y: 346, r: 98 };
 export const enter = () => ({ ...SPOT, h: 70 });
 const stops = (s: MoneyScene, T: SceneProps['T']): Stop[] => {
   const o: Stop[] = [{ a: 0, ...SPOT }];
-  if (s.split) o.push({ a: T.at.split - 0.08, d: 0.42, x: splitX(s) - GAP / 2, y: 906, r: 62, h: 40 });
-  if (s.after) o.push({ a: T.at.after, d: 0.6, ...SPOT, h: 30 });
+  // Between one step and the next it keeps hopping: a crowd that only breathes looks frozen.
+  const wait = (from: number, to: number, p: { x: number; y: number; r: number }) => { for (let x = from; x < to - 0.7; x += 0.92) o.push({ a: x, d: 0.3, ...p, h: 34 }); };
+  wait(Math.max(T.cut, 0) + CUT + 0.4, T.at.split ?? T.at.after ?? T.end + 1.5, SPOT);
+  if (s.split) o.push({ a: T.at.split - 0.08, d: 0.42, x: splitX(s) - GAP / 2, y: 906, r: 62, h: 40 }), wait(T.at.split + 1.1, T.at.after ?? T.end + 1.5, { x: splitX(s) - GAP / 2, y: 906, r: 62 });
+  if (s.after) o.push({ a: T.at.after, d: 0.6, ...SPOT, h: 30 }), wait(T.at.after + 1.4, T.end + 1.5, SPOT);
   return o;
 };
 export const where = (s: MoneyScene, T: SceneProps['T'], t: number): Pos => route(t, stops(s, T));
@@ -43,7 +47,7 @@ export const Money: React.FC<SceneProps<MoneyScene>> = ({ t, s, T, leave, c, pro
   const cut = (a.split ?? NEVER) + 0.32, half = a.half ?? NEVER, after = a.after ?? NEVER, doubt = a.doubt ?? NEVER;
   const gone = 1 - inn(t, after - 0.2, 0.22), go = k(t, [cut, cut + 0.75], [0, 1], io), fade = inn(t, cut + 0.55, 0.5, io);
   const cw = (X1 - X0) / G.cols, cw2 = (X1 - X0 - GAP) / G.cols, ch = AREA / G.rows;
-  const E = Math.min(cw / 430, ch / 480, 0.42);
+  const E = s.unit && s.unit !== 'people' ? Math.min(cw / 440, ch / 420, 0.42) : Math.min(cw / 430, ch / 480, 0.42);
   const left = G.cols - G.right, rx = splitX(s);
   // Who moves: spread evenly over the crowd, so the split does not take "the ones on the right".
   const cells = React.useMemo(() => {
@@ -66,6 +70,7 @@ export const Money: React.FC<SceneProps<MoneyScene>> = ({ t, s, T, leave, c, pro
       return { ...q, place, tone: (rank * 2 + q.row) % 5, look: looks[rank % looks.length] };
     });
   }, [G.n, G.cols, G.right, looks]);
+  const unit = s.unit && s.unit !== 'people' ? s.unit : null, trade = (props.video.scenes.find((x) => x.type === 'talk') as TalkScene | undefined)?.trade ?? 'image';
   const person = (q: (typeof cells)[number]) => {
     const { i, row, col, mine, place } = q;
     const on = k(count * G.cols - col, [0, 1.5], [0, 1], out), late = (Math.abs(col - (G.cols - 1) / 2) / G.cols) * 0.35;
@@ -73,14 +78,14 @@ export const Money: React.FC<SceneProps<MoneyScene>> = ({ t, s, T, leave, c, pro
     const xa = X0 + cw * (col + 0.5), xb = (mine ? rx : X0) + cw2 * (place + 0.5), x = xa + (xb - xa) * m, ground = Y0 + ch * (row + 1) + 4;
     const born = inn(t, T.cut < 0 ? -9 : passes(T.cut, xa) + 0.04 + row * 0.03, 0.4, back);
     const g = mine ? m : 0, glad = mine && won ? inn(t, half, 0.4) : 0;
-    const jump = 14 * bell(count * (G.cols + 3) - col - 1.5) + 30 * bell((climb * (G.cols + 4) - col - 2) / 2) + 18 * Math.sin(Math.PI * m) + (mine ? 24 * bell(((t - half) * 16 - place) / 2.5) : 0);
+    const jump = 14 * bell(count * (G.cols + 3) - col - 1.5) + 30 * bell((climb * (G.cols + 4) - col - 2) / 2) + 18 * Math.sin(Math.PI * m) + (mine ? 24 * bell(((t - half) * 16 - place) / 2.5) + (t > half + 0.9 ? 26 * bell((((t - half - 0.9) % 1.7) * 12 - place - row) / 2) : 0) : 0);
     const { jump: hop, ...pose } = mood('happy', glad * 0.9, t, place + row);
     const ask = mine && !won && (place + row) % 2 === 0 ? inn(t, doubt - 0.1 + place * 0.055 + row * 0.03, 0.35, back) : 0;
     return (
       <g key={i} transform={`translate(${x} ${ground - 400 * E - jump - hop * E * glad + 50 * (1 - born) + 2 * Math.sin(t * 2.3 + i * 1.9)}) scale(${E * (0.85 + 0.15 * born)})`} opacity={Math.min(1, born * 2)}>
         <clipPath id={`m${i}`}><rect x="-400" y="-400" width="800" height="800" /></clipPath>
-        <g clipPath={`url(#m${i})`}><Person look={{ ...q.look, apron: q.look.apron ? true : undefined }} small tone={q.tone} seed={i} c={c} {...REST} {...(glad ? pose : {})} blink={blink(t, i * 0.37)} mouth={g > 0.6 && !won ? 'flat' : 'smile'} ly={0.1 + (won ? 0 : 0.8 * g)} tilt={g * 5 * Math.sin(t * 1.6 + i)} /></g>
-        {s.badge !== 'none' && <g opacity={on * (1 - inn(t, doubt + place * 0.05, 0.2))} transform={`translate(118 300) scale(${0.6 + 0.4 * on})`}><rect x="-52" y="-52" width="104" height="104" rx="26" fill={interpolateColors(won ? 0 : g, [0, 1], [c.accentOnWhite, c.mute])} stroke={c.white} strokeWidth="12" /><Badge kind={s.badge} /></g>}
+        {unit ? <g><g transform="translate(0 236) scale(2.7)"><IconArt icon={unit} trade={trade} c={c} t={0} image={props.assets.object} /></g></g> : <g clipPath={`url(#m${i})`}><Person look={{ ...q.look, apron: q.look.apron ? true : undefined }} small tone={q.tone} seed={i} c={c} {...REST} {...(glad ? pose : {})} blink={blink(t, i * 0.37)} mouth={g > 0.6 && !won ? 'flat' : 'smile'} ly={0.1 + (won ? 0 : 0.8 * g)} tilt={g * 5 * Math.sin(t * 1.6 + i)} /></g>}
+        {s.badge !== 'none' && !(unit && !s.badge) && <g opacity={on * (1 - inn(t, doubt + place * 0.05, 0.2))} transform={`translate(118 300) scale(${0.6 + 0.4 * on})`}><rect x="-52" y="-52" width="104" height="104" rx="26" fill={interpolateColors(won ? 0 : g, [0, 1], [c.accentOnWhite, c.mute])} stroke={c.white} strokeWidth="12" /><Badge kind={s.badge} /></g>}
         {ask > 0 && <g transform={`translate(110 ${-196 + 6 * Math.sin(t * 3 + i)}) scale(${0.5 + 0.9 * ask})`} opacity={Math.min(1, ask * 2)}><circle r="92" fill={c.main} /><path d="M-60 60 L-92 130 L-10 88 Z" fill={c.main} /><text y="44" textAnchor="middle" fontFamily={FAMILY} fontWeight="700" fontSize="130" fill={c.onMain}>?</text></g>}
       </g>
     );
@@ -98,8 +103,8 @@ export const Money: React.FC<SceneProps<MoneyScene>> = ({ t, s, T, leave, c, pro
   const room = partX - 180, restText = `${s.split?.rest ?? ''} ${s.per}`.trim(), restSize = Math.min(46, (room / width(restText, 46)) * 46);
   const small = Math.min(84, (room / width(money(sum.rest), 84)) * 84), restShown = small >= 46 && restSize >= 38;
   const sf = Math.min(66, (1390 / width(steps.join('  ×  '), 66, 600)) * 66);
-  const unit = s.what.match(/^\D*?([\d.,]+)/)?.[1];
-  const shown = unit && count < 1 ? s.what.replace(unit, Math.max(2, Math.round(s.count * count)).toLocaleString(locale)) : s.what;
+  const figureIn = s.what.match(/^\D*?([\d.,]+)/)?.[1];
+  const shown = figureIn && count < 1 ? s.what.replace(figureIn, Math.max(2, Math.round(s.count * count)).toLocaleString(locale)) : s.what;
   return (
     <AbsoluteFill style={{ background: c.pale }}>
       <Full>

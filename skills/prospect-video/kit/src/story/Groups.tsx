@@ -2,7 +2,7 @@
 import React from 'react';
 import { AbsoluteFill, interpolateColors } from 'remotion';
 import type { GroupsScene, Mood } from './types';
-import { crowd, roles, type SceneProps } from './ctx';
+import { crowd, lookers, roles, type SceneProps } from './ctx';
 import { bell, blink, inn, io, k, passes, route, type Pos, type Stop } from './motion';
 import { mood, Person, REST } from './people';
 import { SvgText, Title } from './text';
@@ -40,7 +40,7 @@ export const bg = 'pale' as const;
 
 export const Groups: React.FC<SceneProps<GroupsScene>> = ({ t, s, T, leave, c, props, bot }) => {
   const n = s.groups.length, L = lay(n), cx = L.x.map((v) => v + L.w / 2), H = heads(n);
-  const people = React.useMemo(() => crowd(n, roles(props)), [n, props]);
+  const people = React.useMemo(() => crowd(n, roles(props), lookers(props, s.groups)), [n, props, s.groups]);
   const at = s.groups.map((_, i) => T.at[`g${i + 1}`]);
   const b = where(s, T, t);
   const t0 = Math.max(0, T.cut + CUT) + 0.2;

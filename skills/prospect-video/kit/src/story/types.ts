@@ -21,13 +21,15 @@ export type Look = {
 export type Mood = 'happy' | 'shrug' | 'no' | 'worried' | 'busy';
 export type Trade = 'paint' | 'parts' | 'bakery' | 'parcel' | 'document' | 'agenda' | 'screen' | 'image';
 /** What is on the wall behind. */
-export type Place = 'shop' | 'warehouse' | 'office' | 'clinic' | 'home' | 'none';
+export type Place = 'shop' | 'warehouse' | 'office' | 'clinic' | 'home' | 'route' | 'none';
 export type Cut = 'roller' | 'sweep' | 'truck';
 
 export type Line = { id: string; say: string; spoken?: string; pause?: number };
 type Base = { lines: Line[]; cut?: Cut };
 
-export type GroupsScene = Base & { type: 'groups'; titles: string[]; groups: { label: string; mood: Mood }[] };
+/** `who`: the roles of people that stand there. Default: the crowd. */
+export type Option = { label: string; mood: Mood; who?: string | string[] };
+export type GroupsScene = Base & { type: 'groups'; titles: string[]; groups: Option[] };
 export type TalkScene = Base & {
   type: 'talk';
   title?: string;
@@ -78,18 +80,34 @@ export type MoneyScene = Base & {
   split?: { share: number; label: string; side?: 'lost' | 'won'; part?: string; rest?: string };
   after?: string;
   source: string[];
+  /** What is drawn and counted. Default: people. */
+  unit?: 'people' | 'clock' | Icon;
   badge?: 'spark' | 'clock' | 'coin' | 'none';
 };
-export type AskScene = Base & { type: 'ask'; question: string; options?: { label: string; mood: Mood }[]; cta: string };
-export type StoryScene = GroupsScene | TalkScene | PhoneScene | MoneyScene | AskScene;
+/** What the one who decides sees: a row per team, what is hard for them, and what to do. A drawing, never a fake screen. */
+export type BoardScene = Base & {
+  type: 'board';
+  title?: string;
+  /** Who looks at it: a role of `people`. */
+  person: string;
+  /** The prospect's first name, under them. */
+  name?: string;
+  /** What the two columns say: "What is hard", "What to do". */
+  heads: [string, string];
+  rows: { who: string; label: string; cost: string; do: string }[];
+  /** Which row goes first, from 1. Default 1. */
+  first?: number;
+};
+export type AskScene = Base & { type: 'ask'; question: string; options?: Option[]; cta: string };
+export type StoryScene = GroupsScene | TalkScene | PhoneScene | BoardScene | MoneyScene | AskScene;
 
 export type StoryData = {
   mode?: 'story';
   meta: { locale: string; label?: string; brand: Brand; header?: string; sound?: boolean };
   /** The looks of the prospect's people, by role. */
   people: Record<string, Look>;
-  /** Which roles make up the groups and the sum: usually the prospect's customers, not their staff. Default: all. */
-  crowd?: string[];
+  /** Which roles make up the groups and the sum: usually the prospect's customers, not their staff. 'all': the groups are the prospect's own team. */
+  crowd?: string[] | 'all';
   /** Colour of caps and aprons. Default: your brand colour. */
   uniform?: string;
   mascot?: { shape: 'block' | 'ball' | 'spark' | 'badge' | 'image'; color?: string };

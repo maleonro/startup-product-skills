@@ -142,6 +142,20 @@ const screen: Kit = {
 };
 export const TRADES: Record<Trade, Kit> = { paint, parts, bakery, parcel, document, agenda, screen, image };
 
+/** The street in front of the customer's door: the truck that brings it, and the door. */
+export const Route: React.FC<{ c: Palette }> = ({ c }) => {
+  const a = c.softUp, b = c.softDown;
+  return (
+    <g>
+      <path d="M1540 300 L1735 196 L1930 300 Z" fill={b} /><rect x="1564" y="296" width="342" height="520" fill={a} />
+      <rect x="1650" y="430" width="180" height="390" rx="14" fill={b} /><circle cx="1800" cy="640" r="11" fill={a} /><rect x="1682" y="466" width="116" height="104" rx="10" fill={a} />
+      <rect x="500" y="430" width="400" height="330" rx="22" fill={a} /><rect x="500" y="650" width="400" height="26" fill={b} />
+      <path d="M916 760 V530 Q916 512 934 512 H1010 Q1030 512 1038 530 L1066 620 Q1106 630 1106 664 V760 Z" fill={a} /><path d="M944 546 H1004 L1026 620 H944 Z" fill={b} />
+      {[610, 1000].map((x) => <g key={x}><circle cx={x} cy="762" r="50" fill={b} /><circle cx={x} cy="762" r="20" fill={a} /></g>)}
+    </g>
+  );
+};
+
 /** The wall of each kind of place, quiet on purpose. 270 wide, up to 190 high; (0,0) is the middle of its bottom edge. */
 export const PLACE_OF: Record<Trade, Place> = { paint: 'shop', parts: 'shop', bakery: 'shop', parcel: 'warehouse', document: 'office', agenda: 'office', screen: 'office', image: 'none' };
 export const Wall: React.FC<{ place: Place; c: Palette }> = ({ place, c }) => {
@@ -174,12 +188,13 @@ export const Wall: React.FC<{ place: Place; c: Palette }> = ({ place, c }) => {
   return null;
 };
 
-export const IconArt: React.FC<{ icon: Icon; trade: Trade; c: Palette; t: number; image: string | null }> = ({ icon, trade, c, t, image: src }) => {
+export const IconArt: React.FC<{ icon: Icon | 'clock'; trade: Trade; c: Palette; t: number; image: string | null }> = ({ icon, trade, c, t, image: src }) => {
   const m = c.mainOnWhite;
   if (icon === 'object') { const S = TRADES[trade].Stand; return <g transform="translate(0 62) scale(.54)"><S c={c} done={1} image={src} /></g>; }
   if (icon === 'tool') return <g transform={`rotate(${t * 60})`}>{[0, 45, 90, 135].map((r) => <rect key={r} x="-15" y="-66" width="30" height="132" rx="8" fill={m} transform={`rotate(${r})`} />)}<circle r="48" fill={m} /><circle r="22" fill={c.white} /></g>;
   if (icon === 'doc') return <g><rect x="-48" y="-62" width="96" height="124" rx="12" fill={m} />{[-34, -8, 18].map((y, i) => <rect key={y} x="-30" y={y} width={[60, 60, 36][i]} height="12" rx="6" fill={c.white} />)}</g>;
   if (icon === 'chat') return <g><path d="M-66 -52 H66 Q78 -52 78 -40 V22 Q78 34 66 34 H-8 L-38 62 V34 H-66 Q-78 34 -78 22 V-40 Q-78 -52 -66 -52 Z" fill={m} />{[-34, 0, 34].map((x, i) => <circle key={x} cx={x} cy={-9 - 6 * Math.max(0, Math.sin(t * 6 - i))} r="10" fill={c.white} />)}</g>;
+  if (icon === 'clock') return <g><circle r="64" fill={m} /><path d={`M0 -38 V0`} stroke={c.white} strokeWidth="13" strokeLinecap="round" transform={`rotate(${t * 90})`} /><path d="M0 0 L24 14" stroke={c.white} strokeWidth="13" strokeLinecap="round" /></g>;
   if (icon === 'cart') return <g><path d="M-78 -52 H-54 L-34 24 H46 L64 -28 H-46" stroke={m} strokeWidth="17" fill="none" strokeLinecap="round" strokeLinejoin="round" /><circle cx="-24" cy="50" r="13" fill={m} /><circle cx="38" cy="50" r="13" fill={m} /></g>;
   if (icon === 'phone') return <g transform={`rotate(${4 * Math.sin(t * 9)})`}><rect x="-38" y="-66" width="76" height="132" rx="16" fill={m} /><rect x="-26" y="-46" width="52" height="82" rx="4" fill={c.white} /><circle cy="50" r="7" fill={c.white} /></g>;
   return <g><rect x="-62" y="-46" width="124" height="104" rx="10" fill={m} /><rect x="-62" y="-46" width="124" height="30" rx="10" fill={c.mainUp} /><rect x="-13" y="-46" width="26" height="48" fill={c.white} /></g>;

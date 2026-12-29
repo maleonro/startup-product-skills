@@ -7,7 +7,7 @@ import type { SceneProps } from './ctx';
 import { back, bell, blink, inn, io, k, lin, out, passes, route, talking, type Pos, type Stop } from './motion';
 import { Arm, Person, REST, TONES } from './people';
 import { MythBox, RuleCard, thud, ticked } from './Props';
-import { IconArt, PLACE_OF, TRADES, Wall } from './trades';
+import { IconArt, PLACE_OF, Route, TRADES, Wall } from './trades';
 import { at as put, Bubble, bubbleBox, fit, SvgText, Title, type } from './text';
 import { Full } from './cuts';
 import { CUT } from './cues.mjs';
@@ -68,7 +68,7 @@ const stops = (s: TalkScene, T: SceneProps['T']): Stop[] => {
     o.push({ a: a.near, d: 0.85, x: HOME, y: FLOOR, r, h: 420 });
   } else o.push({ a: a.show, d: 0.5, x: HOME, y: FLOOR, r, h: 210 });
   const hop = (at: number | undefined, h = 34) => at !== undefined && at > o[o.length - 1].a + 0.9 && o.push({ a: at, d: 0.3, x: HOME, y: FLOOR, r, h });
-  if (a.match !== undefined) for (let x = a.request + 1; x < a.match - 0.4; x += 0.92) hop(x, 24);
+  if (a.request !== undefined) for (let x = a.request + 1; x < Math.min(a.match ?? 1e6, a.q1 ?? 1e6, a.myth ?? 1e6, a.rule ?? 1e6, T.end) - 0.4; x += 0.92) hop(x, 24);
   if (a.match !== undefined) for (let x = a.match + 1.2; x < Math.min(a.q1 ?? 1e6, a.myth ?? 1e6, a.rule ?? 1e6, a.quote ?? 1e6, T.end) - 0.6; x += 0.92) hop(x, 24);
   s.chat?.forEach((_, i) => hop(a[`q${i + 1}`]));
   // Nothing asks it to move: it waits with small hops.
@@ -114,7 +114,7 @@ export const Talk: React.FC<SceneProps<TalkScene>> = ({ t, s, T, leave, c, props
   const te = t - on('tag'), sway = te > 0 ? 24 * Math.exp(-2.6 * te) * Math.cos(7 * te) + 1.6 * Math.sin(t * 2) : 0, drop = Math.max(0, t - Math.min(on('rule'), on('quote'), NEVER) - 0.1);
   const botTalks = Math.max(talking(t, a.show + 0.62, 0.65), ...(s.chat ?? []).map((q, i) => talking(t, a[`q${i + 1}`] + 0.05, Math.min(1.4, q.q.length / 26))));
   const says = Math.max(areas.length ? talking(t, a.a1 - 0.1, 0.8) : 0, ...(s.chat ?? []).map((q, i) => talking(t, a[`r${i + 1}`] + 0.05, Math.min(1.6, q.a.length / 24))));
-  const watching = t > on('request') && t < on('match') ? -0.8 : t > on('tag') + 0.15 && t < on('q2') - 0.2 ? 1 : t > on('rule') && t < on('check') + 0.6 ? -0.9 : see(PX[0]);
+  const watching = t > on('request') && t < Math.min(on('match'), on('q1')) ? -0.8 : t > on('tag') + 0.15 && t < on('q2') - 0.2 ? 1 : t > on('rule') && t < on('check') + 0.6 ? -0.9 : see(PX[0]);
   const chef = me.hat === 'chef', qf = s.quote && fit(s.quote.text, chef ? 1030 : 1480, 82, { max: chef ? 2 : 1, min: 40 });
   const place = s.place ?? PLACE_OF[s.trade];
   const hidden = trade.dips && t < a.show;
@@ -123,9 +123,10 @@ export const Talk: React.FC<SceneProps<TalkScene>> = ({ t, s, T, leave, c, props
       <AbsoluteFill style={{ transformOrigin: '0 0', transform: `translate(${960 - v.x * v.z}px, ${540 - v.y * v.z}px) scale(${v.z})` }}>
         <Full>
           <g transform={`${place === 'shop' || place === 'warehouse' ? 'translate(1775 246)' : s.tag ? 'translate(1775 246) scale(.86)' : 'translate(1728 420) scale(1.3)'}`}><Wall place={place} c={c} /></g>
+          {place === 'route' && <Route c={c} />}
           {te > 0 && drop < 1.2 && s.tag && (
             <g transform={`translate(1700 ${240 + 1500 * drop * drop}) rotate(${sway + 50 * drop})`} opacity={Math.min(1, te * 8)}>
-              <path d={`M0 ${place === 'shop' || place === 'warehouse' ? 0 : -500} V104`} stroke={c.ink} strokeWidth="7" /><rect x="-198" y="84" width="396" height="196" rx="34" fill={c.white} /><circle cx="0" cy="106" r="11" fill={c.soft} />
+              <path d={`M0 ${place === 'shop' || place === 'warehouse' ? 0 : place === 'route' ? -24 : -130} V104`} stroke={c.ink} strokeWidth="7" />{place !== 'shop' && place !== 'warehouse' && <circle cy={place === 'route' ? -24 : -130} r="13" fill={c.ink} />}<rect x="-198" y="84" width="396" height="196" rx="34" fill={c.white} /><circle cx="0" cy="106" r="11" fill={c.soft} />
               <SvgText quiet={drop > 0} y={214} mid text={s.tag} w={350} size={58} color={c.ink} lh={1.1} />
             </g>
           )}
@@ -166,7 +167,7 @@ export const Talk: React.FC<SceneProps<TalkScene>> = ({ t, s, T, leave, c, props
           {wave > 0 && wave < 1 && (s.request ? [[OX, 680], [cx, cy]] : [[OX, 680]]).map(([x, y]) => <circle key={x} cx={x} cy={y} r={120 + 90 * wave} fill="none" stroke={c.white} strokeWidth={16 * (1 - wave)} opacity={1 - wave} />)}
         </Full>
         <RuleCard t={t} rule={s.rule} at={a} x={CARD.x} w={CARD.w} floor={FLOOR} c={c} />
-        {s.request && <Bubble x={150} y={84} t={t} from={on('request') + 0.1} until={on('match') - 0.25} bg={c.white} ink={c.ink} tail="down" tailX={560} size={92} w={900} text={s.request} />}
+        {s.request && <Bubble x={150} y={84} t={t} from={on('request') + 0.1} until={Math.min(on('match'), on('q1') - 0.1, on('myth'), on('rule'), on('quote')) - 0.25} bg={c.white} ink={c.ink} tail="down" tailX={560} size={92} w={900} text={s.request} />}
         {s.chat?.map((q, i) => {
           const qb = bubbleBox(q.q, 940, 66), y = Math.max(310, 102 + qb.h + 44), from = a[`r${i + 1}`];
           return (

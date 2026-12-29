@@ -66,6 +66,18 @@ export function change(a, b) {
   return (n / (a.length / 3)) * 100;
 }
 
+/** How many blocks of the picture (of 1296) really change: a crowd that only trembles gives almost none. */
+export function moved(a, b) {
+  const B = 10;
+  let n = 0;
+  for (let y = 0; y < H; y += B) for (let x = 0; x < W; x += B) {
+    let d = 0;
+    for (let j = 0; j < B; j++) for (let i = ((y + j) * W + x) * 3, e = i + B * 3; i < e; i++) d += a[i] - b[i];
+    if (Math.abs(d) / (3 * B * B) > 8) n++;
+  }
+  return n;
+}
+
 /** A sheet of frames with the second under each one. */
 export function sheet(shots, file, cols = 5) {
   const cw = W + 8, ch = H + 34, rows = Math.ceil(shots.length / cols), w = cols * cw, h = rows * ch;

@@ -24,6 +24,9 @@ export const readTime = (text = '') => Math.max(1.1, 0.45 + text.replace('|', ' 
 
 export const isStory = (video) => Array.isArray(video.scenes);
 
+/** The customer's piece finds its place only if the voice says when. With no {match}, it is something that does not fit. */
+const fits = (s) => (s.lines ?? []).some((l) => /\{match\}/.test(`${l.say} ${l.spoken ?? ''}`));
+
 /** The marks each scene understands, in the order they happen. Marks of parts that are not in the JSON are left out. */
 export function order(s) {
   const has = (x) => x !== undefined && x !== null && x !== false;
@@ -31,13 +34,14 @@ export function order(s) {
   if (s.type === 'talk' || s.type === 'phone') {
     const chat = (s.chat ?? []).flatMap((_, i) => [`q${i + 1}`, `r${i + 1}`]);
     if (has(s.tag) && chat.length) chat.splice(2, 0, 'tag');
-    return [...(s.areas ? s.areas.map((_, i) => `a${i + 1}`) : []), ...(s.type === 'talk' && has(s.request) ? ['request', 'match'] : []), ...chat, ...(has(s.myth) ? ['myth', 'kick'] : []), ...(has(s.rule) ? ['rule'] : []), ...(has(s.quote) ? ['quote'] : []), ...(has(s.rule) ? ['check'] : [])];
+    return [...(s.areas ? s.areas.map((_, i) => `a${i + 1}`) : []), ...(s.type === 'talk' && has(s.request) ? ['request', ...(fits(s) ? ['match'] : [])] : []), ...chat, ...(has(s.myth) ? ['myth', 'kick'] : []), ...(has(s.rule) ? ['rule'] : []), ...(has(s.quote) ? ['quote'] : []), ...(has(s.rule) ? ['check'] : [])];
   }
+  if (s.type === 'board') return [...s.rows.map((_, i) => `b${i + 1}`), 'first'];
   if (s.type === 'money') return ['count', 'total', ...(has(s.split) ? ['split', 'half'] : []), ...(has(s.after) ? ['after'] : [])];
   return ['cta'];
 }
 /** Marks that switch an extra on. Without the mark, the extra does not happen. */
-export const EXTRA = { groups: ['tour', 'help'], talk: ['show', 'near'], phone: [], money: ['doubt'], ask: [] };
+export const EXTRA = { groups: ['tour', 'help'], talk: ['show', 'near'], phone: [], board: [], money: ['doubt'], ask: [] };
 
 /** beats of the voice (one per line) out of the scenes. */
 export const storyBeats = (video) =>
@@ -77,7 +81,12 @@ export function storyTimes(video, timeline) {
       guessed.push(m);
       const before = n ? at[seq[n - 1]] : Math.max(start + 0.4, cut + CUT * 0.8);
       const r = m.match(/^r(\d)$/);
-      if (r) return void (at[m] = before + readTime(s.chat[r[1] - 1].q));
+      if (r) {
+        // The time until the next thing is shared: the question gets its part of a longer pause, not only the answer.
+        const { q, a } = s.chat[r[1] - 1], need = readTime(q), then = n + 1 < seq.length ? at[seq[n + 1]] : last;
+        const room = then === undefined ? 0 : then - before - 0.35;
+        return void (at[m] = before + Math.max(need, (room * need) / (need + readTime(a))));
+      }
       if (m === 'kick') return void (at[m] = before + 1);
       if (m === 'match') return void (at[m] = before + 1.9);
       if (m === 'half') return void (at[m] = before + 1.25);
