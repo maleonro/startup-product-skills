@@ -1,4 +1,6 @@
-# Script structure
+# Script structure (modes A and B)
+
+Mode C, the story with characters, has its own page: [story-mode.md](story-mode.md).
 
 One line = one scene. The voice speaks a line, the scene appears with it, the next line replaces
 it. The kit's `video.json` holds the lines; see [`kit/examples/`](../kit/examples/) for a full
