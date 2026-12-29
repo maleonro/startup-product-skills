@@ -16,7 +16,16 @@ ELEVENLABS_VOICE_ID=...       # the id of the cloned voice
 **Cloning needs a paid plan.** The free plan does not include Instant Voice Cloning: check ElevenLabs' pricing page for the cheapest plan that does. Prices and plan limits change: read it again before a large batch. The voice
 step shows the character count before it sends anything, stops above `ELEVENLABS_MAX_CHARS`
 (default 4000), and keeps every take in `videos/<slug>/takes/`. A line whose text did not change is
-never sent again. An 80-second video is about 1000 to 1400 characters.
+never sent again. An 80-second video is about 1000 to 1400 characters; a mode C story, 600 to 800.
+
+**No key yet?** `npm run preview -- <slug>` makes the whole video without a voice, with estimated times. In
+mode C the words are written under the picture. Agree on the story there, and pay for the voice after.
+
+**Mode C:** the narrator should be the person who greets, with their permission. If it is someone else,
+only the one who greets says "I". `npm run voices` lists the voices of the account with their ids.
+No clone yet? Choose a voice born in the viewer's language: the default ones of ElevenLabs speak Spanish with an
+English accent. `npm run voices -- --library es --accent mexican` lists native ones, with a link to hear each.
+Listen to the name of the product: a name that is also a common word can confuse the ear.
 
 ## Cloning a voice
 
@@ -54,7 +63,9 @@ You cannot hear the result: ask the owner to listen with headphones, and give th
 - Is it too fast or too slow? The owner judges that, not you. Do not speed it up to hit a length: cut words.
 - Never send the voice at a low bitrate: the light copy uses 128 kbps AAC. A 47 kbps copy sounded bad.
 
-## The webcam box (optional)
+## The webcam box (optional, modes A and B)
+
+Mode C uses a filmed hello instead: see [story-mode.md](story-mode.md#the-filmed-hello).
 
 Not AI video, no lip-sync. It is a short clip of the person, shown in a small box at the bottom
 left while their cloned voice speaks. It tells the viewer a person made this.

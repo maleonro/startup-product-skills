@@ -22,6 +22,17 @@ watches the full MP4 with sound. Fix every note in one batch and render as `--na
 - [ ] The messages in the send list are 40 to 59 words, one real reason, one yes/no question, no link, and promise instead of claiming ("I can put together...", never "I put together..."). The bubbles that go with the video are one short line each.
 - [ ] Mode B only: the video talks about the viewer's work. It has no market size of their peers, no "who decides" and no example messages.
 
+**Mode C only**
+- [ ] By second 20 the viewer knows what the product can do for them, and what it does.
+- [ ] One scene, with a detail that only this trade has. There is a twist: it looks like X, the product finds Y.
+- [ ] The quote is copied from a public page, with the link and the date in `research.md`. On screen it says where it is from.
+- [ ] The sum can be redone with the numbers on screen. The price is public and was read this week. The sentence says "if". No saving from the product without a real case.
+- [ ] The figure is big enough to matter to a company of that size, and still true.
+- [ ] The last question is answered with one word, and sounds natural in the viewer's country.
+- [ ] `npm run check -- <slug>` has no text to fix and no still moment, and you looked at both sheets.
+- [ ] A new agent with no context answered the "muted viewer" questions right ([story-mode.md](story-mode.md#the-muted-viewer)).
+- [ ] The face and the voice belong to someone who said yes. `meta.label` is gone only if everything is real.
+
 **Language**
 - [ ] Voseo only for Argentina and Uruguay, "tú" elsewhere, in the lines AND the bubbles.
 - [ ] No acronyms or foreign terms in `say`; pronunciation fixes are in `spoken`.
@@ -42,7 +53,7 @@ watches the full MP4 with sound. Fix every note in one batch and render as `--na
 
 Ask for one batch of notes, and give a short list of what to listen for (see `voice.md`).
 - [ ] The voice sounds like them. No wrong word, no odd breath, an even volume.
-- [ ] The length is right: 35 to 50 s for an area, 60 to 95 s for one prospect. Nothing drags.
+- [ ] The length is right: 35 to 50 s for an area, 60 to 95 s for one prospect, 45 to 60 s for a story (plus the hello). Nothing drags.
 - [ ] They would be comfortable if the prospect checked any claim.
 - [ ] Text and channel approved: the owner picked the channel and will press send.
 

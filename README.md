@@ -51,7 +51,7 @@ We use them together with skills from other authors. Install those from their so
 | [`lead-magnet`](skills/lead-magnet/) | A lead magnet built from your core offer, biased to a done-for-you artifact made from each prospect's own public data, designed as an engine an agent runs across a list. |
 | [`gtm-roadmap`](skills/gtm-roadmap/) | Your ICP and lead magnet turned into a sequenced outreach plan, warmest leads first, with a message and an autonomy level per wave and a first move this week. |
 | [`radar-de-rondas-latam`](skills/radar-de-rondas-latam/) | A weekly radar of LATAM startup funding rounds (in Spanish), consolidated into a ledger that flags companies in expansion mode for prospecting. In a six-week test it found 31 rounds; the best single source found 17. |
-| [`prospect-video`](skills/prospect-video/) | A personalized video of about 80 seconds for one prospect, or for one buyer area sent to many: real research on LinkedIn, a script, a cloned voice through ElevenLabs, an optional webcam box, rendered in Remotion. It stops at the MP4 and the chat bubbles and never sends. |
+| [`prospect-video`](skills/prospect-video/) | A personalized prospecting video in three modes: a [story with animated characters](skills/prospect-video/examples/story-example.mp4) where your product solves one scene of the prospect's work, a data video for one prospect, or one for a buyer area sent to many. One JSON file, a free preview without a voice, a cloned voice through ElevenLabs, an optional filmed hello, rendered in Remotion. With [a guide in Spanish](skills/prospect-video/GUIA.md) for people who do not program. It never sends anything. |
 
 The first three are a chain: **`icp-definition` → `lead-magnet` → `gtm-roadmap`**.
 
@@ -139,7 +139,7 @@ These skills stand on other people's work:
   - The interactive mascot is adapted from [page-mascot](https://github.com/nilbuild/page-mascot) by Kamran Ahmed (MIT).
   - The design judge's bar was set by the designer-founder of [Ato](https://heyato.ai/launch).
 - **`product-launch-video`, `explainer-video` and `prospect-video`**: built on [Remotion](https://www.remotion.dev). Its license is free for individuals and companies with up to 3 employees.
-- **`prospect-video`**: its voice runs on [ElevenLabs](https://elevenlabs.io) with your own cloned voice.
+- **`prospect-video`**: its voice runs on [ElevenLabs](https://elevenlabs.io) with your own cloned voice. Its kit includes Poppins, Nunito, Space Grotesk and Fraunces, all under the SIL Open Font License 1.1.
 - **`omni-video-ads`**: runs on Google's Gemini Omni Flash.
 - **`explainer-video`**:
   - It takes its bar from **[Kurzgesagt – In a Nutshell](https://kurzgesagt.org)** (not affiliated or endorsed).

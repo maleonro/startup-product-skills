@@ -11,9 +11,17 @@ network results depend on whose account runs the search.
 
 ## What to produce
 
-The two modes need different research, because the viewer is different. In mode A the viewer
+Each mode needs different research, because the viewer is different. In mode A the viewer
 sells, so their buyers are the value. In mode B the viewer is the buyer, so **their own work** is
 the value.
+
+### Mode C: a story with characters
+
+You need less, and all of it about the viewer: (1) what they sell and to whom, from their site; (2) one
+scene of their work with a detail only their trade has; (3) one public phrase of theirs, word by word, with
+link and date; (4) one public price, read that day, and a quantity that makes sense for their size; (5) photos of
+their shops or teams, to dress the characters. No LinkedIn tool is required: web pages are enough. Then
+follow [story-mode.md](story-mode.md).
 
 ### Mode A: one named prospect
 
