@@ -16,12 +16,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@remotion/bundler": "4.0.543",
-    "@remotion/cli": "4.0.543",
-    "@remotion/renderer": "4.0.543",
+    "@remotion/bundler": "4.0.552",
+    "@remotion/cli": "4.0.552",
+    "@remotion/renderer": "4.0.552",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remotion": "4.0.543"
+    "remotion": "4.0.552"
   },
   "devDependencies": {
     "@types/react": "^18.3.31",
