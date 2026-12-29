@@ -84,7 +84,7 @@ export const palette = (brand: Brand, uniform?: string, mascot?: string) => {
     mainCardLit: hex([light ? L - 0.13 : L + 0.18, c * 0.85, h]),
     softUp: hex([light ? 0.95 : 0.88, Math.min(c * 0.4, 0.07), h]),
     softDown: hex([light ? 0.8 : 0.71, Math.min(c * 0.7, 0.14), h]),
-    mute: hex([0.7, Math.min(c * 0.35, 0.05), h]),
+    mute: hex([0.62, Math.min(c * 0.35, 0.05), h]),
     grey: hex([0.88, Math.min(c * 0.2, 0.03), h]),
     dotOnMain: contrast(accent, main) >= 1.8 ? accent : light ? ink : hex([0.88, Math.min(c * 0.4, 0.07), h]),
     /** Clothes. */

@@ -5,7 +5,7 @@ shows on screen for each), the kit records the voice with ElevenLabs, and render
 with word-synced scenes, captions and an optional webcam box.
 
 Remotion's license is free for individuals and companies of up to 3 people. Larger companies need
-a license: read [remotion.pro/license](https://www.remotion.pro/license).
+a license: read [its license page](https://www.remotion.dev/docs/license).
 
 ## Install
 
@@ -38,14 +38,17 @@ Remotion's own ffmpeg: nothing else to install.
 ```bash
 npm run new -- my-video                 # videos/my-video/video.json, from an example
 npm run new -- my-video --from prospect # same, from the named-prospect example
+npm run new -- my-video --from story    # mode C: a story with characters (also: story-bakery)
 # edit videos/my-video/video.json
 # optional: put a 10-20 s webcam clip at videos/my-video/cam.mp4
+npm run preview -- my-video             # out/my-video-preview.mp4: no key, no voice, nothing spent
 npm run voice -- my-video               # records changed lines, joins them, times every word
 npm run frames -- my-video              # frame 0 (00-first.png, the chat thumbnail) + 6 stills (--n 8 for more)
 npm run render -- my-video              # out/my-video-v1.mp4  (a few minutes)
 npm run web -- my-video                 # out/my-video-v1-web.mp4, about 14 MB
 ```
 
+- `npm run voices` lists the voices of your account with their ids.
 - `npm run voice -- my-video --dry` shows the character count without calling ElevenLabs.
 - `render` and `frames` rebuild `props.json` from `video.json` themselves, so a visual edit needs no
   voice run. If you changed the **text** of a line, they stop and tell you to run `npm run voice`
@@ -53,9 +56,10 @@ npm run web -- my-video                 # out/my-video-v1-web.mp4, about 14 MB
 - Keep your research in `videos/my-video/research.md` (`npm run new` creates it).
 - A second version: `npm run render -- my-video --name v2`.
 - Live preview: `npm run studio -- --props=videos/my-video/props.json`.
+- `npm run frames -- my-video --at 24` draws the picture at one second. Add `--draft` when there is no voice yet.
 - `videos/`, `out/`, `frames/`, `public/` and `.env` are git-ignored.
 
-## video.json
+## video.json (modes A and B)
 
 ```
 meta   brand, locale ("es-AR", "en-US", "pt-BR"), samplePill, accent (hex), captions, gap, cam
@@ -83,23 +87,113 @@ Scene types (`scene.type`):
 | `proof` | `items: [{value, label, atWord?}]`, `title?` | Results or logos-as-text you can show. Optional |
 | `cta` | `headline`, `link?`, `sub?` | The ask. A question that can be answered in chat. `link` is underlined text, not a button |
 
-Two full examples are in `examples/`: a 6-beat Spanish buyer-area video (about 35 s) and an English named-prospect video.
+Two full examples of these modes are in `examples/`: a 6-beat Spanish buyer-area video (about 35 s) and an English named-prospect video.
 Both use invented companies and people.
 
-## Webcam box
+## Mode C: the story
+
+`npm run new -- my-video --from story`, then edit `videos/my-video/video.json`. How to write it well:
+[`../references/story-mode.md`](../references/story-mode.md). A video with `scenes` is mode C.
+
+```bash
+npm run preview -- my-video         # the whole story, with the words written under the picture
+npm run check -- my-video --draft   # covered or cut texts, still moments, story advice
+npm run voice -- my-video           # then the real voice
+npm run check -- my-video           # again: the real voice changes the timing
+npm run render -- my-video
+```
+
+`check` leaves two sheets in `frames/my-video/`: `video.png` (one frame per second) and
+`transitions.png`. Look at both.
+
+### Marks: when things happen
+
+Inside `say`, a mark like `{g1}` means "this happens at the next word". Marks are never spoken. A mark
+at the end of the line fires in the silence after it, so give that line a `pause` in seconds:
+
+```json
+{ "id": "s4", "say": "{request}For example, someone wants a screw {match}that is no longer made.{q1}", "pause": 3 }
+```
+
+Without a mark the kit guesses, and `check` tells you. `spoken` replaces the words for the voice only.
+Marks count words, so keep the same number of words, or put the marks in `spoken` too.
+
+| Scene | Marks, in order | Optional |
+|---|---|---|
+| `groups` | `t2` second title, `g1` `g2` `g3` each group, `t3` third title | `tour` the mascot walks over the groups, `help` it helps the last group |
+| `talk` | `a1` `a2` `a3` areas, `request`, `match` the piece finds its pair, `q1` `r1` first question and answer, `tag`, `q2` `r2`, `myth` the wrong answer falls, `kick` it is kicked away, `rule`, `quote`, `check` the rule is ticked | `show` the mascot arrives, `near` the camera goes to one person |
+| `money` | `count`, `total`, `split`, `half`, `after` | `doubt` the question marks over the people |
+| `ask` | `cta` | |
+
+Marks of parts you leave out are not needed.
+
+### Fields
+
+```
+meta     locale, label?, header? ("for Bicis Cumbre"), sound? (false: no effects),
+         brand { name, color, accent?, font?, logo? }
+mascot?  { shape: block | ball | spark | badge | image, color? }   leave it out: a square with your initial
+people   { role: { hat, hair, hairColor?, shirt, apron?, vest?, coat?, glasses?, beard?, skin? } }
+uniform? colour of caps and aprons. Default: your brand colour
+hello?   { title, name, role, say?, audio?, from?, to? }            used only if there is a hello clip
+voice?   stability, similarity, style, seed, language
+scenes   [{ type, cut?, lines: [{ id, say, spoken?, pause? }], ... }]
+```
+
+- **`meta.label`** is a small text on the whole video ("Invented example"). Remove it only when every fact is real.
+- **Colours**: give one brand colour. The kit makes the rest and keeps every text readable, also with yellow or light blue.
+- **Font**: `Poppins`, `Nunito`, `Space Grotesk` or `Fraunces`. Your own: put `font.woff2` (or ttf, otf) in the
+  folder of the video. Check that its license lets you use it.
+- **Logo**: put the file in the folder of the video and write its name in `brand.logo`.
+- **Your mascot**: `"shape": "image"` and `mascot.png` with no background. `badge` is a square with your initial.
+- **People**: `hat` is `cap`, `helmet`, `chef`, `headset` or `none`; `hair` is `short`, `long`, `bun`, `curly` or
+  `bald`; `shirt` is `brand`, `light`, `dark`, `white` or a colour; `apron` is a short name, or `true` for a plain
+  one. `skin` (0 to 4) works only for the person who talks: in groups the kit deals the tones equally.
+- **Titles** are two lines with `|` between them. The second one takes your colour.
+
+| Scene | Fields |
+|---|---|
+| `groups` | `titles` (1 to 3), `groups: [{label, mood}]` (2 or 3) |
+| `talk` | `trade`, `title?`, `areas?: [{who, label, icon}]` (2 or 3), `person?`, `request?`, `chat?: [{q, a, mark?}]`, `tag?`, `myth?`, `mythAs?` (`box`, `book`), `rule?: {title, items: [{text, ok}], foot?}`, `quote?: {from, text}` |
+| `money` | `what`, `count`, `each`, `times?`, `currency`, `per`, `split?: {share, label, side}`, `after?`, `source: []`, `badge?` (`spark`, `clock`, `coin`, `none`) |
+| `ask` | `question`, `options?: [{label, mood}]` (default: the groups), `cta` |
+
+- `mood`: `happy`, `shrug`, `no`, `worried`, `busy`.
+- `trade`: `paint`, `parts` (hardware, spares), `bakery`, `parcel` (logistics), `document` (offices, software).
+  **Any other trade**: `image`, with `object.png` (no background) in the folder of the video.
+- `icon`: `object`, `tool`, `doc`, `chat`, `cart`, `box`, `phone`.
+- `cut`, how a scene comes in: `sweep` (neutral), `roller` (paint), `truck` (logistics).
+- `money`: the kit does the sum: `count` x `each` x `times`. `side` is what the `share` means: `lost` or `won`.
+
+### The filmed hello
+
+`hello.mp4` (or `.mov`, from the phone) in the folder of the video opens it in a circle. `bye.mp4`, silent, comes back
+next to the last question. Both are optional. How to film them: [`../references/story-mode.md`](../references/story-mode.md#the-filmed-hello).
+
+## Webcam box (modes A and B)
 
 Put `videos/<slug>/cam.mp4` next to `video.json` and set `meta.cam`:
 `{ "show": "opening" | "opening+closing" | "always", "seconds": 8 }`. The clip is muted and looped
 in a small box at the bottom left. It is in frame 0 and leaves at the end of the line, never mid-word;
 `opening+closing` brings it back for the last lines. See [`../references/voice.md`](../references/voice.md).
 
-## Changing the look
+## Changing the look (modes A and B)
 
 Colours and fonts are in `src/theme.ts` (system fonts only, nothing to download). The accent is
 `meta.accent`. Scenes are in `src/scenes.tsx`; the layout, captions and webcam box are in
 `src/Video.tsx`. Run `npm run typecheck` after a change.
 
+## Fonts and sounds in this folder
+
+`assets/fonts/` has Poppins, Nunito, Space Grotesk and Fraunces, used by mode C. All four are under the
+SIL Open Font License 1.1, which allows sharing them with the software. Each license is next to its font. The
+sound effects and all the drawings are made by the code: there is nothing else to license.
+
 ## Troubleshooting
+
+- `npm run preview` or `check` is slow the first time: Remotion downloads its browser once.
+- "The greeting clip has no sound that can be used": film it again, or run `npm run voice` and the narrator says `hello.say`.
+- "cannot be drawn as an exact block": use a round `count` (20, 40, 60, 80, 100, 200...) and a `share` of 10, 20, 25 or 50.
 
 - `ElevenLabs answered 401`: the key is wrong. `404` or `422` about the voice: check `ELEVENLABS_VOICE_ID` and the model.
 - A headline lights all at once instead of word by word: its `text` has different words than `say`. That is on purpose for short headlines. To light with the voice, use the same words.

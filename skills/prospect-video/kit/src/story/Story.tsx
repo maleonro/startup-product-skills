@@ -35,7 +35,7 @@ export const Story: React.FC<StoryProps> = (props) => {
   const times = React.useMemo(() => storyTimes(video, timeline) as Times[], [video, timeline]);
   const ready = useFont(meta.brand.font, assets.font);
   if (!ready) return null;
-  const kind = { shape: video.mascot?.shape ?? 'block', image: assets.mascot, initial: meta.brand.name[0].toUpperCase() } as const;
+  const kind = { shape: video.mascot?.shape ?? 'badge', image: assets.mascot, initial: meta.brand.name[0].toUpperCase() } as const;
   const botAt = (id: string): SceneProps['bot'] => (pos, f = {}) => <Mascot id={id} pos={pos} c={c} kind={kind} blink={blink(t, 2)} {...f} />;
   const draw = (s: StoryScene, i: number) => {
     const base = { t, T: times[i], leave: times[i + 1]?.cut ?? 999, c, props, bot: botAt(`bot${i}`) };

@@ -13,18 +13,18 @@ import { Circle } from './Hello';
 import { CUT } from './cues.mjs';
 
 export const bg = 'main' as const;
-const TOP = 456, BOTTOM = 812;
+const TOP = 472, BOTTOM = 824;
 const options = (s: AskScene, p: SceneProps['props']) => s.options ?? (p.video.scenes.find((x) => x.type === 'groups') as GroupsScene | undefined)?.groups.map((g) => ({ label: g.label.replace('|', ' '), mood: g.mood })) ?? [];
 const lay = (n: number) => { const w = Math.min(560, (1740 - 30 * (n - 1)) / n), x0 = 960 - (w * n + 30 * (n - 1)) / 2; return { w, x: Array.from({ length: n }, (_, i) => x0 + i * (w + 30)) }; };
-export const enter = (s: AskScene, _T: SceneProps['T'], p: SceneProps['props']) => { const L = lay(options(s, p).length); return { x: L.x[0] + L.w / 2, y: TOP, r: 56, h: 60 }; };
+export const enter = (s: AskScene, _T: SceneProps['T'], p: SceneProps['props']) => { const L = lay(options(s, p).length); return { x: L.x[0] + L.w / 2, y: TOP, r: 46, h: 60 }; };
 const ctaW = (s: AskScene) => fit(s.cta, 1330, 70, { max: 1, weight: 600 });
 const stops = (s: AskScene, T: SceneProps['T'], p: SceneProps['props']): Stop[] => {
   const o = options(s, p), L = lay(o.length), t0 = T.cut + CUT, gap = Math.max(0.42, (T.at.cta - 0.2 - t0) / (o.length + 0.6)), f = ctaW(s);
   const x = p.assets.bye ? 1780 : Math.min(1800, 110 + width(s.cta, f.size, 600) + 120);
-  const out: Stop[] = [{ a: 0, x: L.x[0] + L.w / 2, y: TOP, r: 56 }];
-  for (let i = 1; i < o.length; i++) out.push({ a: t0 + gap * i, d: 0.36, x: L.x[i] + L.w / 2, y: TOP, r: 56, h: 24 });
+  const out: Stop[] = [{ a: 0, x: L.x[0] + L.w / 2, y: TOP, r: 46 }];
+  for (let i = 1; i < o.length; i++) out.push({ a: t0 + gap * i, d: 0.36, x: L.x[i] + L.w / 2, y: TOP, r: 46, h: 24 });
   // Down the right edge, never across a card's text.
-  if (!p.assets.bye) out.push({ a: T.at.cta - 0.05, d: 0.32, x: 1856, y: TOP + 20, r: 56, h: 50 }, { a: T.at.cta + 0.3, d: 0.34, x: 1846, y: 1036, r: 60, h: 4 }, { a: T.at.cta + 0.7, d: 0.5, x, y: 1036, r: 62, roll: true }, { a: T.at.cta + 1.9, d: 0.3, x, y: 1036, r: 62, h: 20 }, { a: T.at.cta + 2.7, d: 0.3, x, y: 1036, r: 62, h: 20 });
+  if (!p.assets.bye) out.push({ a: T.at.cta - 0.05, d: 0.32, x: 1856, y: TOP + 20, r: 50, h: 50 }, { a: T.at.cta + 0.3, d: 0.34, x: 1846, y: 1036, r: 60, h: 4 }, { a: T.at.cta + 0.7, d: 0.5, x, y: 1036, r: 62, roll: true }, { a: T.at.cta + 1.9, d: 0.3, x, y: 1036, r: 62, h: 20 }, { a: T.at.cta + 2.7, d: 0.3, x, y: 1036, r: 62, h: 20 });
   return out;
 };
 export const where = (s: AskScene, T: SceneProps['T'], t: number, p: SceneProps['props']): Pos => route(t, stops(s, T, p));

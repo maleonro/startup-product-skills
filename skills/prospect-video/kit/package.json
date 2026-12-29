@@ -6,6 +6,7 @@
   "scripts": {
     "new": "node scripts/new.mjs",
     "preview": "node scripts/preview.mjs",
+    "voices": "node scripts/voices.mjs",
     "voice": "node scripts/voice.mjs",
     "render": "node scripts/render.mjs",
     "frames": "node scripts/frames.mjs",

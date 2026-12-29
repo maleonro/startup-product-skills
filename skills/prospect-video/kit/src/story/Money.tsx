@@ -106,13 +106,13 @@ export const Money: React.FC<SceneProps<MoneyScene>> = ({ t, s, T, leave, c, pro
         <div style={{ ...put(110, 158), ...type(sizeBig, c.mainOnPale, 700, 1.1), fontVariantNumeric: 'tabular-nums', opacity: inn(t, a.total, 0.2) * (1 - inn(t, cut - 0.08, 0.16)) }}><span data-text={climb === 1 ? 'money' : undefined}>{money(sum.total * climb)}<span style={{ fontSize: sizeBig * 0.46, color: c.ink, letterSpacing: '-0.02em' }}> {s.per}</span></span></div>
         {two > 0 && (
           <>
-            {restShown && figure(110, 268, 84, sum.rest, c.mute, two * (1 - 0.45 * fade))}
+            {restShown && figure(110, 268, 84, sum.rest, c.mute, two * (1 - 0.1 * fade))}
             {figure(partX - 110 * (1 - go), 222, big, sum.part, c.mainOnPale, inn(t, cut + 0.2, 0.25), inn(t, half, 0.4, back))}
           </>
         )}
       </div>
       {s.after && <Title t={t} text={s.after} from={after} from2={after + 0.25} y={80} w={1380} size={108} c1={c.ink} c2={c.mainOnPale} />}
-      <div style={{ ...put(110, 940), opacity: inn(t, a.count, 0.4) }}>{s.source.map((l, i) => <div key={i} data-text="source" style={{ ...type(fit(l, 1700, 44, { max: 1, weight: 500 }).size, c.ink, 500, 1.26), width: 'fit-content' }}>{l}</div>)}</div>
+      <div style={{ ...put(110, 932), opacity: inn(t, a.count, 0.4) }}>{s.source.map((l, i) => <div key={i} data-text="source" style={{ ...type(fit(l, 1700, 50, { max: 1, weight: 500 }).size, c.ink, 500, 1.26), width: 'fit-content' }}>{l}</div>)}</div>
     </AbsoluteFill>
   );
 };
