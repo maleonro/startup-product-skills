@@ -195,7 +195,7 @@ You can use both, one after the other: the patient answers on the phone, then th
   "lines": [
     { "id": "s3", "say": "How? It writes to every owner on WhatsApp." },
     { "id": "s4", "say": "{q1}For example, Milo has surgery tomorrow at nine.", "pause": 1.2 },
-    { "id": "s5", "say": "It looks {tag}confirmed. But the app {q2}keeps asking.", "pause": 2.3 }] }
+    { "id": "s5", "say": "It looks {tag}confirmed. But the app {q2}keeps asking.", "pause": 3 }] }
 ```
 
 ### The filmed hello

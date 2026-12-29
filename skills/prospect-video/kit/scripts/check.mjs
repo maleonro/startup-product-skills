@@ -67,7 +67,7 @@ for (const r of read.values()) {
     if (i && x - ts[i - 1] > EVERY / FPS + 0.02 && !swaps.some((c) => c > ts[i - 1] - 0.2 && c < x + 0.2)) from = x;
     if (x - from + 0.2 > best) [best, at] = [x - from + 0.2, from];
   });
-  const need = readTime(r.text) - 0.35;
+  const need = readTime(r.text) - (r.kind === 'money' ? 0.7 : 0.35); // a sum is already read while it climbs
   if (best < need && !swaps.some((c) => Math.abs(c - ts.at(-1)) < 0.35 || Math.abs(c + CUT - ts[0]) < 0.35)) quick.push({ ...r, best, need, at });
 }
 const out = path.join(KIT, 'frames', slug);
