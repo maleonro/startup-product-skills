@@ -50,6 +50,7 @@ export const Person: React.FC<Pose & { look: Look; tone: number; c: Palette; tal
       <path d={`M-178 ${tall} V${262 + h} Q-178 ${148 + h} -64 ${140 + h} H64 Q178 ${148 + h} 178 ${262 + h} V${tall} Z`} fill={shirt} />
       {q.coat && <path d={`M-178 ${tall} V${262 + h} Q-178 ${148 + h} -64 ${140 + h} L-34 ${tall} Z M178 ${tall} V${262 + h} Q178 ${148 + h} 64 ${140 + h} L34 ${tall} Z`} fill={c.white} />}
       {!q.apron && !q.vest && !q.coat && <path d={`M-58 ${140 + h} L0 ${214 + h} L58 ${140 + h}`} stroke={c.softUp} strokeWidth="16" fill="none" strokeLinejoin="round" />}
+      {q.stethoscope && <g fill="none" stroke={ink} strokeWidth="11" strokeLinecap="round"><path d={`M-52 ${146 + h} Q-62 ${236 + h} 0 ${244 + h} Q62 ${236 + h} 52 ${146 + h} M0 ${244 + h} V${290 + h}`} /><circle cx="0" cy={308 + h} r="17" fill={c.mute} /></g>}
       {q.vest && <><path d={`M-150 ${tall} V${190 + h} Q-120 ${146 + h} -66 ${142 + h} L-20 ${tall} Z M150 ${tall} V${190 + h} Q120 ${146 + h} 66 ${142 + h} L20 ${tall} Z`} fill={c.uniform} /><path d={`M-152 ${318 + h} H-34 M152 ${318 + h} H34`} stroke={c.white} strokeWidth="22" /></>}
       {q.apron && (
         <>

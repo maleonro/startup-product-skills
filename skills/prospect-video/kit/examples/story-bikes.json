@@ -11,8 +11,13 @@
   "people": {
     "mostrador": { "hat": "cap", "shirt": "dark", "apron": "Cumbre" },
     "taller": { "hat": "none", "hair": "curly", "shirt": "light", "apron": true, "glasses": true },
-    "deposito": { "hat": "none", "hair": "bun", "shirt": "white", "vest": true }
+    "deposito": { "hat": "none", "hair": "bun", "shirt": "white", "vest": true },
+    "clienta": { "hair": "long", "shirt": "light" },
+    "cliente": { "hair": "short", "shirt": "#ff8a3d", "beard": true },
+    "ciclista": { "hat": "helmet", "hair": "short", "shirt": "dark" },
+    "vecina": { "hair": "curly", "shirt": "white", "glasses": true }
   },
+  "crowd": ["clienta", "cliente", "ciclista", "vecina"],
   "voice": { "stability": 0.45, "similarity": 0.8, "style": 0.2 },
   "scenes": [
     {
@@ -47,13 +52,13 @@
     {
       "type": "money",
       "cut": "sweep",
-      "what": "80 ventas perdidas al mes",
-      "count": 80, "each": 25, "times": 12,
-      "currency": "US$", "per": "al año",
+      "what": "80 ventas al mes",
+      "count": 80, "each": 25, "times": 12, "timesUnit": "meses",
+      "currency": "US$", "per": "al año", "label": "en ventas perdidas",
       "badge": "coin",
-      "split": { "share": 25, "label": "Si vuelve una de cada cuatro", "side": "won" },
+      "split": { "share": 25, "label": "Si vuelve una de cada cuatro", "side": "won", "part": "recuperas", "rest": "siguen perdidas" },
       "after": "Pizarra te dice|a quién llamar.",
-      "source": ["Cuenta de ejemplo: 80 personas al mes, US$25 cada una.", "Cambia los dos números por los tuyos."],
+      "source": ["80 y US$25 son números de ejemplo.", "Cámbialos por los tuyos."],
       "lines": [
         { "id": "s8", "say": "Haz la cuenta: {count}ochenta ventas perdidas al mes {total}son veinticuatro mil dólares al año." },
         { "id": "s9", "say": "{split}Si vuelve una de cada cuatro, {half}son seis mil." },

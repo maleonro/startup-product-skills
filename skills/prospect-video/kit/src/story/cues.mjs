@@ -28,16 +28,16 @@ export const isStory = (video) => Array.isArray(video.scenes);
 export function order(s) {
   const has = (x) => x !== undefined && x !== null && x !== false;
   if (s.type === 'groups') return [...(s.titles.length > 1 ? ['t2'] : []), ...s.groups.map((_, i) => `g${i + 1}`), ...(s.titles.length > 2 ? ['t3'] : [])];
-  if (s.type === 'talk') {
+  if (s.type === 'talk' || s.type === 'phone') {
     const chat = (s.chat ?? []).flatMap((_, i) => [`q${i + 1}`, `r${i + 1}`]);
     if (has(s.tag) && chat.length) chat.splice(2, 0, 'tag');
-    return [...(s.areas ? s.areas.map((_, i) => `a${i + 1}`) : []), ...(has(s.request) ? ['request', 'match'] : []), ...chat, ...(has(s.myth) ? ['myth', 'kick'] : []), ...(has(s.rule) ? ['rule'] : []), ...(has(s.quote) ? ['quote'] : []), ...(has(s.rule) ? ['check'] : [])];
+    return [...(s.areas ? s.areas.map((_, i) => `a${i + 1}`) : []), ...(s.type === 'talk' && has(s.request) ? ['request', 'match'] : []), ...chat, ...(has(s.myth) ? ['myth', 'kick'] : []), ...(has(s.rule) ? ['rule'] : []), ...(has(s.quote) ? ['quote'] : []), ...(has(s.rule) ? ['check'] : [])];
   }
   if (s.type === 'money') return ['count', 'total', ...(has(s.split) ? ['split', 'half'] : []), ...(has(s.after) ? ['after'] : [])];
   return ['cta'];
 }
 /** Marks that switch an extra on. Without the mark, the extra does not happen. */
-export const EXTRA = { groups: ['tour', 'help'], talk: ['show', 'near'], money: ['doubt'], ask: [] };
+export const EXTRA = { groups: ['tour', 'help'], talk: ['show', 'near'], phone: [], money: ['doubt'], ask: [] };
 
 /** beats of the voice (one per line) out of the scenes. */
 export const storyBeats = (video) =>
@@ -86,6 +86,12 @@ export function storyTimes(video, timeline) {
       const next = k < seq.length ? at[seq[k]] : last - 0.4;
       at[m] = n ? before + Math.max(0.5, (next - before) / (k - n + 1)) : before;
     });
+    // What falls has to be read before it is kicked away, and the rule comes when it is gone.
+    if (at.myth !== undefined) {
+      at.kick = Math.max(at.kick, at.myth + 0.35 + readTime(s.myth));
+      if (at.rule !== undefined) at.rule = Math.max(at.rule, at.kick + 0.3);
+    }
+    if (at.check !== undefined) at.check = Math.max(at.check, at.rule + 1.3);
     if (s.type === 'talk') {
       if (at.show === undefined) at.show = Math.max(start + 0.35, cut + CUT);
       const la = s.areas ? at[`a${s.areas.length}`] : null;

@@ -10,6 +10,7 @@ import { FAMILY, at as put, fit, Title, type, width } from './text';
 import { Full } from './cuts';
 import { CUT, moneyGrid, moneySum } from './cues.mjs';
 
+const money0 = (s: MoneyScene, n: number, locale: string) => `${s.currency}${n.toLocaleString(locale, { useGrouping: 'always' } as unknown as Intl.NumberFormatOptions)}`;
 export const bg = 'pale' as const;
 const X0 = 80, X1 = 1840, Y0 = 392, AREA = 510, GAP = 152;
 const SPOT = { x: 1690, y: 346, r: 98 };
@@ -35,7 +36,9 @@ const Badge: React.FC<{ kind: MoneyScene['badge'] }> = ({ kind = 'spark' }) =>
 export const Money: React.FC<SceneProps<MoneyScene>> = ({ t, s, T, leave, c, props, bot }) => {
   const a = T.at, G = moneyGrid(s)!, sum = moneySum(s), b = where(s, T, t), looks = roles(props), locale = props.video.meta.locale;
   const NEVER = 1e6, won = s.split?.side === 'won';
-  const money = (n: number) => `${s.currency}${Math.round(n).toLocaleString(locale, { useGrouping: 'always' } as unknown as Intl.NumberFormatOptions)}`;
+  // The whole sum, step by step: what, how much each, how many times.
+  const steps = [s.what, money0(s, s.each, locale), ...(s.times && s.times !== 1 ? [`${s.times.toLocaleString(locale)} ${s.timesUnit}`] : [])];
+  const money = (n: number) => money0(s, Math.round(n), locale);
   const count = k(t, [a.count, a.count + 0.8], [0, 1]), climb = k(t, [a.total, a.total + 1.15], [0, 1]);
   const cut = (a.split ?? NEVER) + 0.32, half = a.half ?? NEVER, after = a.after ?? NEVER, doubt = a.doubt ?? NEVER;
   const gone = 1 - inn(t, after - 0.2, 0.22), go = k(t, [cut, cut + 0.75], [0, 1], io), fade = inn(t, cut + 0.55, 0.5, io);
@@ -83,12 +86,18 @@ export const Money: React.FC<SceneProps<MoneyScene>> = ({ t, s, T, leave, c, pro
     );
   };
   const two = s.split ? inn(t, cut, 0.25) : 0;
-  const sizeBig = Math.min(176, (1390 / width(`${money(sum.total)} ${s.per}`, 176)) * 176);
+  const sizeBig = Math.min(176, (1390 / (width(money(sum.total), 176) + 26 + Math.max(width(s.label, 62), width(s.per, 62)))) * 176);
   // The number that matters is big and over its own people; the rest is small and fades.
-  const wide = (n: number, size: number) => width(money(n), size) + width(` ${s.per}`, size * 0.5, 700);
-  const big = Math.min(132, (860 / wide(sum.part, 132)) * 132), partX = Math.min(rx, 1870 - wide(sum.part, big));
-  const figure = (x: number, y: number, size: number, n: number, color: string, o: number, z = 0) => <div style={{ ...put(x, y), ...type(size, color, 700, 1.1), opacity: o, transform: `scale(${1 + 0.06 * z})`, transformOrigin: '100% 100%' }}><span data-text={o > 0.9 ? 'money' : undefined}>{money(n)}<span style={{ fontSize: size * 0.5, letterSpacing: '-0.02em', color: c.ink }}> {s.per}</span></span></div>;
-  const restShown = partX > 110 + wide(sum.rest, 84) + 60;
+  const tag = (size: number) => Math.max(46, size * 0.4); // the name next to a number, never smaller than a phone can show
+  const wide = (n: number, size: number, l?: string) => width(money(n), size) + size * 0.14 + Math.max(width(s.per, tag(size)), l ? width(l, tag(size)) : 0);
+  const big = Math.min(128, (980 / wide(sum.part, 128, s.split?.part)) * 128), partX = Math.min(rx, 1860 - wide(sum.part, big, s.split?.part));
+  /** A number with its name next to it: what it is, and per how long. Never a number alone. */
+  const named = (n: number, size: number, l: string | undefined, f: number) => <>{money(n)}<span style={{ display: 'inline-block', verticalAlign: 'baseline', marginLeft: size * 0.14, fontSize: size * f, lineHeight: 1.08, letterSpacing: '-0.02em', color: c.ink }}>{l && <>{l}<br /></>}{s.per}</span></>;
+  const figure = (x: number, y: number, size: number, n: number, l: string | undefined, color: string, o: number, z = 0) => <div style={{ ...put(x, y), ...type(size, color, 700, 1.1), opacity: o, transform: `scale(${1 + 0.05 * z})`, transformOrigin: '100% 100%' }}><span data-text={o > 0.9 ? 'money' : undefined}>{named(n, size, l, tag(size) / size)}</span></div>;
+  // The rest goes in two lines, the number and what it is: next to a long number there is no room for both.
+  const room = partX - 180, restText = `${s.split?.rest ?? ''} ${s.per}`.trim(), restSize = Math.min(46, (room / width(restText, 46)) * 46);
+  const small = Math.min(84, (room / width(money(sum.rest), 84)) * 84), restShown = small >= 46 && restSize >= 38;
+  const sf = Math.min(66, (1390 / width(steps.join('  ×  '), 66, 600)) * 66);
   const unit = s.what.match(/^\D*?([\d.,]+)/)?.[1];
   const shown = unit && count < 1 ? s.what.replace(unit, Math.max(2, Math.round(s.count * count)).toLocaleString(locale)) : s.what;
   return (
@@ -101,18 +110,20 @@ export const Money: React.FC<SceneProps<MoneyScene>> = ({ t, s, T, leave, c, pro
         {t > T.cut + CUT && t < leave && bot(b, { lx: t < (a.split ?? NEVER) ? -0.7 : t < after ? 0.9 : -0.6, ly: t < (a.split ?? NEVER) ? 0.4 : t < after ? -0.5 : 0.9, talk: talking(t, after + 0.4, 0.9) })}
       </Full>
       <div style={{ opacity: gone }}>
-        <div data-text="money" style={{ ...put(110, 74), ...type(fit(s.what, 1380, 70, { max: 1, weight: 600 }).size, c.ink, 600), fontVariantNumeric: 'tabular-nums', opacity: inn(t, a.count, 0.3) * (1 - inn(t, a.split ?? NEVER, 0.2)) }}>{shown}</div>
+        <div style={{ ...put(110, 78), ...type(sf, c.ink, 600), fontVariantNumeric: 'tabular-nums', opacity: 1 - inn(t, a.split ?? NEVER, 0.2) }}>
+          {steps.map((x, i) => { const v = inn(t, i ? Math.max(a.count + 0.5, a.total - 0.75) + (i - 1) * 0.35 : a.count, 0.35, back); return <span key={i} data-text={v > 0.98 && (i || shown === s.what) && t < (a.split ?? NEVER) ? 'steps' : undefined} style={{ display: 'inline-block', opacity: Math.min(1, v), transform: `translateY(${(1 - v) * 20}px)`, whiteSpace: 'pre' }}>{i ? '  ×  ' : ''}{i ? x : shown}</span>; })}
+        </div>
         {s.split && <div data-text="money" style={{ ...put(110, 74), ...type(fit(s.split.label, 1500, 70, { max: 1, weight: 600 }).size, c.ink, 600), opacity: inn(t, a.split + 0.2, 0.3) }}>{s.split.label}</div>}
-        <div style={{ ...put(110, 158), ...type(sizeBig, c.mainOnPale, 700, 1.1), fontVariantNumeric: 'tabular-nums', opacity: inn(t, a.total, 0.2) * (1 - inn(t, cut - 0.08, 0.16)) }}><span data-text={climb === 1 ? 'money' : undefined}>{money(sum.total * climb)}<span style={{ fontSize: sizeBig * 0.46, color: c.ink, letterSpacing: '-0.02em' }}> {s.per}</span></span></div>
+        <div style={{ ...put(110, 158), ...type(sizeBig, c.mainOnPale, 700, 1.1), fontVariantNumeric: 'tabular-nums', opacity: inn(t, a.total, 0.2) * (1 - inn(t, cut - 0.08, 0.16)) }}><span data-text={climb === 1 ? 'money' : undefined}>{named(sum.total * climb, sizeBig, s.label, 0.35)}</span></div>
         {two > 0 && (
           <>
-            {restShown && figure(110, 268, 84, sum.rest, c.mute, two * (1 - 0.1 * fade))}
-            {figure(partX - 110 * (1 - go), 222, big, sum.part, c.mainOnPale, inn(t, cut + 0.2, 0.25), inn(t, half, 0.4, back))}
+            {restShown && <div style={{ ...put(110, 308 - small), ...type(small, c.mute, 700, 1), opacity: two }}><span data-text={two > 0.9 ? 'money' : undefined}>{money(sum.rest)}</span><div data-text={two > 0.9 ? 'money' : undefined} style={{ ...type(restSize, c.ink, 600, 1.2), width: 'fit-content', marginTop: 4 }}>{restText}</div></div>}
+            {figure(partX - 110 * (1 - go), 232, big, sum.part, s.split?.part, c.mainOnPale, inn(t, cut + 0.2, 0.25), inn(t, half, 0.4, back))}
           </>
         )}
       </div>
       {s.after && <Title t={t} text={s.after} from={after} from2={after + 0.25} y={80} w={1380} size={108} c1={c.ink} c2={c.mainOnPale} />}
-      <div style={{ ...put(110, 932), opacity: inn(t, a.count, 0.4) }}>{s.source.map((l, i) => <div key={i} data-text="source" style={{ ...type(fit(l, 1700, 50, { max: 1, weight: 500 }).size, c.ink, 500, 1.26), width: 'fit-content' }}>{l}</div>)}</div>
+      <div style={{ ...put(110, 922), opacity: inn(t, a.count, 0.4) }}>{s.source.map((l, i) => <div key={i} data-text="source" style={{ ...type(fit(l, 1700, 58, { max: 1, weight: 600 }).size, c.ink, 600, 1.2), width: 'fit-content' }}>{l}</div>)}</div>
     </AbsoluteFill>
   );
 };

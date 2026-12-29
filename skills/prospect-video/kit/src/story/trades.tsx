@@ -3,7 +3,7 @@
 // and Token (what flies from the piece to the stand). To add a trade, add one entry to TRADES.
 import React from 'react';
 import { Img, interpolateColors, staticFile } from 'remotion';
-import type { Icon, Trade } from './types';
+import type { Icon, Place, Trade } from './types';
 import type { Palette } from './theme';
 
 type P = { c: Palette; done?: number; image?: string | null };
@@ -102,7 +102,77 @@ const image: Kit = {
   top: 236, ...paper,
   Stand: ({ c, done = 0, image: src }) => <g>{src && <foreignObject x="-140" y="-260" width="280" height="260"><Img src={staticFile(src)} style={{ width: 280, height: 260, objectFit: 'contain', objectPosition: '50% 100%' }} /></foreignObject>}<g transform={`translate(104 -40) scale(${done})`}><Check c={c} /></g></g>,
 };
-export const TRADES: Record<Trade, Kit> = { paint, parts, bakery, parcel, document, image };
+/** The day's agenda on a stand: who comes, and if they are ready. The one in the middle gets solved. */
+const Day: React.FC<{ c: Palette; day: string; tick?: number }> = ({ c, day, tick = 0 }) => (
+  <g>
+    <rect x="-140" y="-250" width="280" height="250" rx="22" fill={c.white} /><path d="M-140 -194 V-228 Q-140 -250 -118 -250 H118 Q140 -250 140 -228 V-194 Z" fill={c.uniform} />
+    {[-72, 72].map((x) => <rect key={x} x={x - 9} y="-272" width="18" height="46" rx="9" fill={c.ink} />)}
+    {[0, 1, 2].map((r) => {
+      const y = -158 + r * 58, mine = r === 1;
+      return (
+        <g key={r}>
+          {mine && <rect x="-130" y={y - 28} width="260" height="56" rx="16" fill={c.pale} />}
+          <circle cx="-100" cy={y - 7} r="11" fill={mine ? c.ink : c.mute} /><path d={`M-120 ${y + 20} Q-120 ${y + 5} -100 ${y + 5} Q-80 ${y + 5} -80 ${y + 20} Z`} fill={mine ? c.ink : c.mute} />
+          <rect x="-62" y={y - 8} width={[112, 128, 92][r]} height="16" rx="8" fill={c.grey} />
+          <circle cx="102" cy={y} r="21" fill={mine ? day : c.mainOnWhite} />
+          {mine && <g opacity={1 - tick} fill={c.white}><rect x="98" y={y - 13} width="8" height="16" rx="4" /><circle cx="102" cy={y + 10} r="4.5" /></g>}
+          <path d={`M93 ${y} L100 ${y + 7} L112 ${y - 7}`} pathLength="1" strokeDasharray="1" strokeDashoffset={mine ? 1 - tick : 0} opacity={mine && tick === 0 ? 0 : 1} stroke={c.white} strokeWidth="7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      );
+    })}
+  </g>
+);
+const agenda: Kit = {
+  top: 233,
+  Stand: ({ c, done = 0 }) => <g transform="scale(.93)"><Day c={c} day={mix(c.mute, c.accentOnWhite, done)} tick={Math.max(0, Math.min(1, done))} /></g>,
+  Piece: ({ c }) => <g><rect x="-138" y="-92" width="296" height="204" rx="20" fill={c.mute} /><rect x="-148" y="-102" width="296" height="204" rx="20" fill={c.white} /><rect x="-122" y="-74" width="92" height="92" rx="16" fill={c.accentOnWhite} /><path d="M-76 -52 V-26 L-58 -16" stroke={c.white} strokeWidth="11" fill="none" strokeLinecap="round" strokeLinejoin="round" />{[[-6, -66, 128], [-6, -30, 90], [-122, 42, 244], [-122, 70, 150]].map(([x, y, w]) => <rect key={y} x={x} y={y} width={w} height="16" rx="8" fill={c.grey} />)}</g>,
+  Token: ({ c }) => <g><rect x="-50" y="-40" width="100" height="80" rx="18" fill={c.accentOnWhite} stroke={c.white} strokeWidth="8" /><path d="M-18 2 L-4 15 L20 -12" stroke={c.white} strokeWidth="11" fill="none" strokeLinecap="round" strokeLinejoin="round" /></g>,
+};
+/** A computer on a desk: the office, and almost anything sold as software. */
+const screen: Kit = {
+  top: 236, ...paper,
+  Stand: ({ c, done = 0 }) => (
+    <g>
+      <path d="M-26 -60 H26 L36 -8 H-36 Z" fill={c.mute} /><rect x="-76" y="-16" width="152" height="16" rx="8" fill={c.ink} /><rect x="-146" y="-236" width="292" height="188" rx="18" fill={c.ink} /><rect x="-130" y="-220" width="260" height="156" rx="8" fill={c.white} />
+      <rect x="-130" y="-220" width="62" height="156" rx="8" fill={c.uniform} />{[-200, -174, -148].map((y) => <rect key={y} x="-116" y={y} width="34" height="11" rx="5" fill={c.white} opacity=".7" />)}
+      {[0, 1, 2].map((i) => <g key={i}><rect x="-50" y={-202 + i * 44} width="28" height="28" rx="8" fill={i === 1 ? mix(c.mute, c.accentOnWhite, done) : c.grey} /><rect x="-10" y={-195 + i * 44} width={[118, 96, 108][i]} height="14" rx="7" fill={c.grey} /></g>)}
+      <g transform={`translate(112 -66) scale(${done})`}><Check c={c} /></g>
+    </g>
+  ),
+};
+export const TRADES: Record<Trade, Kit> = { paint, parts, bakery, parcel, document, agenda, screen, image };
+
+/** The wall of each kind of place, quiet on purpose. 270 wide, up to 190 high; (0,0) is the middle of its bottom edge. */
+export const PLACE_OF: Record<Trade, Place> = { paint: 'shop', parts: 'shop', bakery: 'shop', parcel: 'warehouse', document: 'office', agenda: 'office', screen: 'office', image: 'none' };
+export const Wall: React.FC<{ place: Place; c: Palette }> = ({ place, c }) => {
+  const a = c.softUp, b = c.softDown;
+  if (place === 'shop' || place === 'warehouse') return (
+    <g>
+      <rect x="-135" y="-20" width="270" height="20" rx="10" fill={a} />
+      {place === 'shop' ? [-85, 0, 85].map((x, i) => <g key={x}><rect x={x - 36} y="-112" width="72" height="92" rx="8" fill={a} /><rect x={x - 36} y="-91" width="72" height="46" fill={i === 1 ? a : b} /></g>)
+        : [[-78, 104, 84], [18, 74, 60], [92, 58, 96]].map(([x, w, h]) => <g key={x}><rect x={x - w / 2} y={-20 - h} width={w} height={h} rx="8" fill={a} /><rect x={x - 9} y={-20 - h} width="18" height={h * 0.45} fill={b} /></g>)}
+    </g>
+  );
+  if (place === 'clinic') return (
+    <g>
+      <rect x="-135" y="-150" width="126" height="126" rx="30" fill={a} /><path d="M-72 -124 V-50 M-109 -87 H-35" stroke={b} strokeWidth="26" strokeLinecap="round" />
+      <rect x="18" y="-176" width="117" height="176" rx="14" fill={a} /><path d="M34 -132 H54 L64 -154 L80 -108 L90 -132 H119" stroke={b} strokeWidth="9" fill="none" strokeLinecap="round" strokeLinejoin="round" />{[-82, -58, -34].map((y, i) => <rect key={y} x="36" y={y} width={[80, 80, 48][i]} height="11" rx="5" fill={b} />)}
+    </g>
+  );
+  if (place === 'office') return (
+    <g>
+      <rect x="-135" y="-180" width="176" height="180" rx="14" fill={a} />{[-154, -124, -94, -64, -34].map((y) => <rect key={y} x="-117" y={y} width="140" height="13" rx="6" fill={b} opacity=".55" />)}
+      <circle cx="98" cy="-134" r="37" fill={a} /><path d="M98 -156 V-134 L113 -125" stroke={b} strokeWidth="9" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  );
+  if (place === 'home') return (
+    <g>
+      <rect x="-135" y="-180" width="160" height="180" rx="14" fill={a} /><path d="M-55 -168 V-12 M-123 -92 H13" stroke={b} strokeWidth="10" />
+      <path d="M92 -58 Q40 -92 56 -146 Q92 -128 92 -58 Q96 -138 136 -142 Q144 -90 92 -58" fill={b} /><path d="M58 -62 H126 L116 0 H68 Z" fill={a} />
+    </g>
+  );
+  return null;
+};
 
 export const IconArt: React.FC<{ icon: Icon; trade: Trade; c: Palette; t: number; image: string | null }> = ({ icon, trade, c, t, image: src }) => {
   const m = c.mainOnWhite;

@@ -10,9 +10,12 @@
   "mascot": { "shape": "spark", "color": "#e2456b" },
   "people": {
     "pastelera": { "hat": "chef", "hair": "bun", "shirt": "white", "apron": "Trigal" },
-    "caja": { "hat": "none", "hair": "long", "shirt": "dark", "apron": "Trigal" },
-    "reparto": { "hat": "cap", "shirt": "light", "beard": true }
+    "clienta": { "hair": "long", "shirt": "#e2456b" },
+    "cliente": { "hair": "short", "shirt": "dark", "beard": true },
+    "vecina": { "hair": "curly", "shirt": "white", "glasses": true },
+    "vecino": { "hat": "cap", "hair": "short", "shirt": "light" }
   },
+  "crowd": ["clienta", "cliente", "vecina", "vecino"],
   "scenes": [
     {
       "type": "groups",
@@ -42,13 +45,13 @@
     },
     {
       "type": "money",
-      "what": "20 tortas perdidas por mes",
+      "what": "20 tortas por mes",
       "count": 20, "each": 30000, "times": 1,
-      "currency": "$", "per": "por mes",
+      "currency": "$", "per": "por mes", "label": "en tortas perdidas",
       "badge": "clock",
-      "split": { "share": 50, "label": "Si la mitad es por llegar tarde" },
+      "split": { "share": 50, "label": "Si la mitad es por llegar tarde", "part": "por llegar tarde", "rest": "por otra cosa" },
       "after": "Turnito te avisa|a tiempo.",
-      "source": ["Cuenta de ejemplo: 20 tortas de $30.000 cada una.", "Poné tus dos números."],
+      "source": ["20 y $30.000 son números de ejemplo.", "Poné los tuyos."],
       "lines": [
         { "id": "b6", "say": "Hacé la cuenta: {count}veinte tortas perdidas {total}son seiscientos mil pesos por mes." },
         { "id": "b7", "say": "{split}Si la mitad es por llegar tarde, {half}son trescientos mil." },

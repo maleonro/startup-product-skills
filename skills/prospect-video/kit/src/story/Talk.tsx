@@ -6,7 +6,8 @@ import type { TalkScene } from './types';
 import type { SceneProps } from './ctx';
 import { back, bell, blink, inn, io, k, lin, out, passes, route, talking, type Pos, type Stop } from './motion';
 import { Arm, Person, REST, TONES } from './people';
-import { IconArt, TRADES } from './trades';
+import { MythBox, RuleCard, thud, ticked } from './Props';
+import { IconArt, PLACE_OF, TRADES, Wall } from './trades';
 import { at as put, Bubble, bubbleBox, fit, SvgText, Title, type } from './text';
 import { Full } from './cuts';
 import { CUT } from './cues.mjs';
@@ -51,7 +52,7 @@ const camera = (s: TalkScene, T: SceneProps['T'], t: number) => {
   const open = k(t, [Math.max(T.cut, 0) + 0.6, areas ? a.a1 + 0.3 : Math.max(T.cut + 1.6, Math.min(a.request ?? 1e6, a.q1 ?? 1e6, calm) - 0.3)], [1, 0], lin);
   if (!areas) cam = [cam[0] - 80 * open, cam[1] + 30 * open, cam[2] + 0.13 * open];
   const zw = 0.66 + 0.07 * open - 0.09 * w, xw = 1250 + 350 * w;
-  const hit = a.myth !== undefined && t > a.myth + 0.3 ? Math.exp(-(t - a.myth - 0.3) * 7) * Math.sin((t - a.myth - 0.3) * 50) * 9 : 0;
+  const hit = thud(t, a);
   return { near, hit, z: zw + (cam[2] - zw) * near, x: xw + (cam[0] - xw) * near, y: (800 - 290 / zw) * (1 - near) + cam[1] * near + hit * 0.5 };
 };
 const toScreen = (p: { x: number; y: number; r: number }, v: { x: number; y: number; z: number }) => ({ x: 960 + (p.x - v.x) * v.z, y: 540 + (p.y - v.y) * v.z, r: p.r * v.z });
@@ -67,10 +68,17 @@ const stops = (s: TalkScene, T: SceneProps['T']): Stop[] => {
     o.push({ a: a.near, d: 0.85, x: HOME, y: FLOOR, r, h: 420 });
   } else o.push({ a: a.show, d: 0.5, x: HOME, y: FLOOR, r, h: 210 });
   const hop = (at: number | undefined, h = 34) => at !== undefined && at > o[o.length - 1].a + 0.9 && o.push({ a: at, d: 0.3, x: HOME, y: FLOOR, r, h });
+  if (a.match !== undefined) for (let x = a.request + 1; x < a.match - 0.4; x += 0.92) hop(x, 24);
+  if (a.match !== undefined) for (let x = a.match + 1.2; x < Math.min(a.q1 ?? 1e6, a.myth ?? 1e6, a.rule ?? 1e6, a.quote ?? 1e6, T.end) - 0.6; x += 0.92) hop(x, 24);
   s.chat?.forEach((_, i) => hop(a[`q${i + 1}`]));
+  // Nothing asks it to move: it waits with small hops.
+  if (!areas) for (let x = a.show + 1.3; x < Math.min(a.request ?? 1e6, a.q1 ?? 1e6, a.kick ?? 1e6, a.rule ?? 1e6, a.quote ?? 1e6, T.end) - 0.6; x += 0.92) hop(x, 24);
   if (a.kick !== undefined) o.push({ a: a.kick - 0.12, d: 0.24, x: HOME + 170, y: FLOOR, r, h: 30 }, { a: a.kick + 0.2, d: 0.3, x: HOME, y: FLOOR, r, h: 26 });
   hop(a.rule, 40);
+  if (s.rule) for (let x = a.rule + 1; x < a.check - 0.9; x += 0.92) hop(x, 22);
   hop(a.check, 30);
+  // After the last tick it keeps bouncing softly until the scene ends.
+  if (s.rule) for (let x = ticked(s.rule, a.check) + 0.35; x < T.end + 0.8; x += 0.92) hop(x, 26);
   return o.sort((p, q) => p.a - q.a);
 };
 const world = (s: TalkScene, T: SceneProps['T'], t: number) => route(t, stops(s, T));
@@ -94,46 +102,33 @@ export const Talk: React.FC<SceneProps<TalkScene>> = ({ t, s, T, leave, c, props
   const up = inn(t, on('request'), 0.6) * (1 - inn(t, P.pieceOut, 0.5, io));
   const lets = inn(t, on('request') + 0.75, 0.5, io) * (t < P.pieceOut - 0.3 ? 1 : 0);
   const cx = 760, cy = 672 + 760 * (1 - up), fly = k(t, [on('match'), on('match') + 0.42], [0, 1], lin);
-  const full = inn(t, on('match') + 0.4, 0.5, back), wave = k(t, [on('match') + 0.4, on('match') + 1.05], [0, 1], out);
-  const bounce = t > on('match') + 0.4 ? Math.exp(-(t - on('match') - 0.4) * 7) * Math.cos((t - on('match') - 0.4) * 22) : 0;
+  // The object on the counter is solved when the request reaches it. With no request, when the rule is ticked, or at the first answer.
+  const solved = (a.match ?? (s.rule ? a.check : a.r1) ?? NEVER) + 0.4;
+  const full = inn(t, solved, 0.5, back), wave = k(t, [solved, solved + 0.65], [0, 1], out);
+  const bounce = t > solved ? Math.exp(-(t - solved) * 7) * Math.cos((t - solved) * 22) : 0;
   const land = T.cut > 0 && t > T.cut + CUT * 0.9 ? Math.exp(-(t - T.cut - CUT * 0.9) * 9) : 0;
-  // The myth falls, gets crossed out and is kicked away.
-  const fall = k(t, [on('myth'), on('myth') + 0.3], [0, 1], (x) => x * x), away = k(t, [on('kick'), on('kick') + 0.72], [0, 1], lin), strike = inn(t, on('kick') - 0.36, 0.24);
-  // The rule, ticked with a pencil.
-  const card = inn(t, on('rule'), 0.5, back), items = s.rule?.items ?? [], mark = on('check') - 0.2, STEP = 0.4;
-  const H = 156 + items.length * 118 + (s.rule?.foot ? 118 : 24), cardTop = FLOOR - H;
-  const tick = (i: number) => k(t, [mark + i * STEP, mark + i * STEP + 0.26], [0, 1]);
-  const ticked = mark + items.length * STEP;
-  const foot = inn(t, ticked - 0.05, 0.3), pencil = inn(t, mark - 0.35, 0.35), pencilOut = inn(t, ticked + 0.06, 0.3, io);
-  const now = Math.max(0, Math.min(items.length - 1, Math.floor((t - mark) / STEP + 0.12))), tv = tick(now), ok = items[now]?.ok;
-  // All the items in one size: the longest one decides.
-  const itemSize = Math.min(56, ...items.map((it) => { const f = fit(it.text, CARD.w - 174, 56, { max: 2, weight: 600, min: 30 }); return f.lines.length > 1 && f.size > 44 ? Math.max(44, fit(it.text, CARD.w - 174, 56, { max: 1, weight: 600, min: 30 }).size) : f.size; }));
-  const box = (i: number) => ({ x: CARD.x + 44, y: cardTop + 60 + (i + 1) * 118 - 6 });
-  const tip: [number, number] = ok ? [box(now).x + k(tv, [0, 0.35, 1], [21, 32, 52], lin), box(now).y + k(tv, [0, 0.35, 1], [37, 48, 26], lin)] : [box(now).x + k(tv, [0, 0.45, 0.55, 1], [25, 47, 47, 25], lin), box(now).y + k(tv, [0, 0.45, 0.55, 1], [25, 47, 25, 47], lin)];
   const doubtAt = n ? a[`r${n}`] : NEVER;
   const doubt = n > 1 ? inn(t, doubtAt - 0.1, 0.4, back) * (1 - inn(t, Math.min(on('myth'), on('rule')), 0.4)) : 0;
-  const glad = t > on('rule') + 0.3 || t < on('r1');
+  const glad = t > Math.min(on('rule'), on('quote')) + 0.3 || t < on('r1');
   const quote = inn(t, on('quote'), 0.5);
   const te = t - on('tag'), sway = te > 0 ? 24 * Math.exp(-2.6 * te) * Math.cos(7 * te) + 1.6 * Math.sin(t * 2) : 0, drop = Math.max(0, t - Math.min(on('rule'), on('quote'), NEVER) - 0.1);
   const botTalks = Math.max(talking(t, a.show + 0.62, 0.65), ...(s.chat ?? []).map((q, i) => talking(t, a[`q${i + 1}`] + 0.05, Math.min(1.4, q.q.length / 26))));
   const says = Math.max(areas.length ? talking(t, a.a1 - 0.1, 0.8) : 0, ...(s.chat ?? []).map((q, i) => talking(t, a[`r${i + 1}`] + 0.05, Math.min(1.6, q.a.length / 24))));
   const watching = t > on('request') && t < on('match') ? -0.8 : t > on('tag') + 0.15 && t < on('q2') - 0.2 ? 1 : t > on('rule') && t < on('check') + 0.6 ? -0.9 : see(PX[0]);
   const chef = me.hat === 'chef', qf = s.quote && fit(s.quote.text, chef ? 1030 : 1480, 82, { max: chef ? 2 : 1, min: 40 });
+  const place = s.place ?? PLACE_OF[s.trade];
   const hidden = trade.dips && t < a.show;
   return (
     <AbsoluteFill style={{ background: c.soft }}>
       <AbsoluteFill style={{ transformOrigin: '0 0', transform: `translate(${960 - v.x * v.z}px, ${540 - v.y * v.z}px) scale(${v.z})` }}>
         <Full>
+          <g transform={`${place === 'shop' || place === 'warehouse' ? 'translate(1775 246)' : s.tag ? 'translate(1775 246) scale(.86)' : 'translate(1728 420) scale(1.3)'}`}><Wall place={place} c={c} /></g>
           {te > 0 && drop < 1.2 && s.tag && (
             <g transform={`translate(1700 ${240 + 1500 * drop * drop}) rotate(${sway + 50 * drop})`} opacity={Math.min(1, te * 8)}>
-              <path d="M0 0 V104" stroke={c.ink} strokeWidth="7" /><rect x="-198" y="84" width="396" height="196" rx="34" fill={c.white} /><circle cx="0" cy="106" r="11" fill={c.soft} />
+              <path d={`M0 ${place === 'shop' || place === 'warehouse' ? 0 : -500} V104`} stroke={c.ink} strokeWidth="7" /><rect x="-198" y="84" width="396" height="196" rx="34" fill={c.white} /><circle cx="0" cy="106" r="11" fill={c.soft} />
               <SvgText quiet={drop > 0} y={214} mid text={s.tag} w={350} size={58} color={c.ink} lh={1.1} />
             </g>
           )}
-          <g>
-            <rect x="1640" y="226" width="270" height="20" rx="10" fill={c.softUp} />
-            {[1690, 1775, 1860].map((x, i) => <g key={x}><rect x={x - 36} y={134} width="72" height="92" rx="8" fill={c.softUp} /><rect x={x - 36} y={155} width="72" height="46" fill={i === 1 ? c.softUp : c.softDown} /></g>)}
-          </g>
           {v.near < 1 && areas.slice(1).map((q, i) => (
             <g key={i} transform={`translate(${PX[i + 1]} ${400 + (T.cut < 0 ? 0 : rise(PX[i + 1])) + live(i + 1)})`}>
               <Person look={lookOf(q.who)} tone={[1, 4, 0][i + 1]} seed={i + 2} c={c} {...REST} tall={1200} blink={blink(t, 1.7 - i * 0.8)} lx={see(PX[i + 1])} ly={0.6} tilt={5 * see(PX[i + 1]) * hears(a.show, a.near)} brow={0.8 * hears(a[`a${i + 2}`], a[`a${i + 3}`] ?? a.near)} talk={talking(t, a[`a${i + 2}`] + 0.35, 0.8)} />
@@ -168,28 +163,9 @@ export const Talk: React.FC<SceneProps<TalkScene>> = ({ t, s, T, leave, c, props
             </>
           )}
           {fly > 0 && fly < 1 && <g transform={`translate(${700 - 530 * fly} ${610 - 60 * fly - 1000 * fly * (1 - fly)}) rotate(${(Math.atan2(-60 - 1000 * (1 - 2 * fly), -530) * 180) / Math.PI})`}><trade.Token c={c} image={image} /></g>}
-          {wave > 0 && wave < 1 && [[OX, 680], [cx, cy]].map(([x, y]) => <circle key={x} cx={x} cy={y} r={120 + 90 * wave} fill="none" stroke={c.white} strokeWidth={16 * (1 - wave)} opacity={1 - wave} />)}
+          {wave > 0 && wave < 1 && (s.request ? [[OX, 680], [cx, cy]] : [[OX, 680]]).map(([x, y]) => <circle key={x} cx={x} cy={y} r={120 + 90 * wave} fill="none" stroke={c.white} strokeWidth={16 * (1 - wave)} opacity={1 - wave} />)}
         </Full>
-        {s.rule && card > 0 && (
-          <div data-solid="" style={{ ...put(CARD.x, cardTop), width: CARD.w, height: H, borderRadius: 30, background: c.white, transformOrigin: '50% 100%', transform: `translateY(${(1 - card) * -240}px) scale(${0.6 + 0.4 * card})`, opacity: Math.min(1, card * 3), boxShadow: '0 18px 44px rgba(13,10,26,.2)' }}>
-            <div data-text="rule" style={{ ...put(44, 36), ...type(fit(s.rule.title, CARD.w - 88, 80, { max: 1 }).size, c.mainOnWhite) }}>{s.rule.title}</div>
-            {items.map((it, i) => {
-              const q = inn(t, on('rule') + 0.65 + i * 0.3, 0.35, back), g = tick(i), ring = k(t, [on('quote') + i * 0.35, on('quote') + 0.7 + i * 0.35], [0, 1], out);
-              const small = fit(it.text, CARD.w - 174, itemSize, { max: 2, weight: 600, min: 30 });
-              return (
-                <div key={i} style={{ ...put(44, 60 + (i + 1) * 118 - 6), height: 72, ...type(small.size, c.ink, 600, 1.08), display: 'flex', alignItems: 'center', gap: 24, opacity: Math.min(1, q * 2), transform: `translateX(${(1 - q) * -20}px)` }}>
-                  <svg width="72" height="72" viewBox="0 0 72 72" style={{ overflow: 'visible', flex: 'none' }}>
-                    {ring > 0 && ring < 1 && <circle cx="36" cy="36" r={34 + 30 * ring} fill="none" stroke={c.main} strokeWidth={10 * (1 - ring)} />}
-                    <circle cx="36" cy="36" r="33" fill={g > 0 ? (it.ok ? c.mainOnWhite : c.ink) : c.white} stroke={g > 0 ? 'none' : c.mute} strokeWidth="6" strokeDasharray="13 10" transform={`rotate(${t * 40} 36 36)`} />
-                    <path d={it.ok ? 'M21 37 L32 48 L52 26' : 'M25 25 L47 47 M47 25 L25 47'} pathLength="1" strokeDasharray="1" strokeDashoffset={1 - g} opacity={g > 0 ? 1 : 0} stroke={c.white} strokeWidth="8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  <div>{small.lines.map((l, j) => <div key={j} data-text="rule" style={{ width: 'fit-content' }}>{l}</div>)}</div>
-                </div>
-              );
-            })}
-            {s.rule.foot && <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 112, background: c.main, display: 'grid', placeItems: 'center', ...type(fit(s.rule.foot, CARD.w - 60, 60, { max: 1 }).size, c.onMain), borderRadius: '0 0 30px 30px', clipPath: `inset(${(1 - foot) * 100}% 0 0 0)` }}><span data-text={foot > 0.95 ? 'rule' : undefined}>{s.rule.foot}</span></div>}
-          </div>
-        )}
+        <RuleCard t={t} rule={s.rule} at={a} x={CARD.x} w={CARD.w} floor={FLOOR} c={c} />
         {s.request && <Bubble x={150} y={84} t={t} from={on('request') + 0.1} until={on('match') - 0.25} bg={c.white} ink={c.ink} tail="down" tailX={560} size={92} w={900} text={s.request} />}
         {s.chat?.map((q, i) => {
           const qb = bubbleBox(q.q, 940, 66), y = Math.max(310, 102 + qb.h + 44), from = a[`r${i + 1}`];
@@ -203,16 +179,7 @@ export const Talk: React.FC<SceneProps<TalkScene>> = ({ t, s, T, leave, c, props
           );
         })}
         <Full>
-          {s.myth && fall > 0 && away < 1 && (
-            <g data-solid="" transform={`translate(${840 + 330 * away} ${FLOOR - 1000 * (1 - fall) - 330 * Math.sin(Math.PI * Math.min(1, away * 1.25)) + 860 * away * away}) rotate(${v.hit * 0.4 + 55 * away}) scale(${1 + 0.4 * away})`}>
-              {s.mythAs === 'book' ? <><rect x="-190" y="-330" width="380" height="330" rx="18" fill={c.ink} /><rect x="-160" y="-330" width="26" height="330" fill={c.mainUp} /><path d="M190 -306 h26 v284 h-26 Z" fill={c.white} /></> : <><rect x="-204" y="-300" width="408" height="300" rx="18" fill={c.ink} /><rect x="-222" y="-330" width="444" height="74" rx="16" fill={c.dark} /><rect x="-222" y="-262" width="444" height="8" fill={c.mainUp} /></>}
-              <SvgText quiet={away > 0 || fall < 1} x={s.mythAs === 'book' ? 26 : 0} y={s.mythAs === 'book' ? -160 : -116} mid text={s.myth} w={s.mythAs === 'book' ? 280 : 350} max={fit(s.myth, s.mythAs === 'book' ? 280 : 350, 80, { max: 1 }).size >= 50 ? 1 : 2} size={80} color={c.white} />
-              {strike > 0 && <path d={s.mythAs === 'book' ? 'M-118 -164 Q20 -218 172 -214' : 'M-168 -92 Q0 -150 168 -154'} pathLength="1" strokeDasharray="1" strokeDashoffset={1 - strike} stroke={c.softDown} strokeWidth="20" fill="none" strokeLinecap="round" />}
-            </g>
-          )}
-          {items.length > 0 && pencil > 0 && pencilOut < 1 && (
-            <g data-solid="" transform={`translate(${tip[0] - 760 * (1 - pencil + pencilOut)} ${tip[1] - 247 * (1 - pencil + pencilOut)}) rotate(108) scale(.7)`}><path d="M0 0 L-24 58 V330 Q-24 346 -8 346 H8 Q24 346 24 330 V58 Z" fill={c.uniformUp} stroke={c.white} strokeWidth="8" strokeLinejoin="round" /><path d="M0 0 L-24 58 H24 Z" fill="#ffe9d6" stroke={c.white} strokeWidth="6" strokeLinejoin="round" /><path d="M0 0 L-9 24 H9 Z" fill={c.ink} /><rect x="-24" y="292" width="48" height="54" rx="14" fill={c.ink} /></g>
-          )}
+          <MythBox t={t} text={s.myth} as={s.mythAs} at={a} x={840} floor={FLOOR} c={c} hit={v.hit} />
         </Full>
         {s.quote && qf && (
           <>
@@ -221,7 +188,7 @@ export const Talk: React.FC<SceneProps<TalkScene>> = ({ t, s, T, leave, c, props
           </>
         )}
       </AbsoluteFill>
-      {s.title && <Title t={t} text={s.title} from={T.cut < 0 ? -9 : Math.max(T.cut + 0.5, T.start - 0.1)} from2={T.cut < 0 ? -9 : Math.max(T.cut + 0.9, T.start + 0.6)} until={areas.length ? a.near : on('request') - 0.3} y={86} w={areas.length ? 1480 : 1130} size={88} c1={c.ink} c2={c.mainOnSoft} />}
+      {s.title && <Title t={t} text={s.title} from={T.cut < 0 ? -9 : Math.max(T.cut + 0.5, T.start - 0.1)} from2={T.cut < 0 ? -9 : Math.max(T.cut + 0.9, T.start + 0.6)} until={areas.length ? a.near : Math.min(on('request'), on('q1'), on('myth'), on('rule') + 1.2, on('quote')) - 0.3} y={86} w={areas.length ? 1480 : 1130} size={88} c1={c.ink} c2={c.mainOnSoft} />}
     </AbsoluteFill>
   );
 };

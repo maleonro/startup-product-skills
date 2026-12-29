@@ -14,8 +14,11 @@ export const Probe: React.FC<{ t: number; skip: boolean }> = ({ t, skip }) => {
     // The page may be drawn scaled: 1080 px of picture are this many on the page.
     const root = document.querySelector('[data-text]')?.closest('[style*="1080px"]')?.getBoundingClientRect();
     if (!root) return;
+    const m0 = root.width / 1920;
     const say = (kind: string, el: Element, by = '') => console.log(`PROBE ${JSON.stringify({ t: Math.round(t * 100) / 100, kind, text: (el.textContent ?? '').slice(0, 60), by })}`);
     const boxes = texts.map((e) => ({ e, r: e.getBoundingClientRect() }));
+    // What is on screen now, and how tall its letters are in a 1920 picture.
+    for (const { e, r } of boxes) console.log(`SEEN ${JSON.stringify({ t: Math.round(t * 100) / 100, kind: e.getAttribute('data-text'), text: (e.textContent ?? '').trim(), size: Math.round((r.height / m0 / 1.12) / Math.max(1, e.querySelectorAll('tspan').length)) })}`);
     for (const { e, r } of boxes) {
       const m = root.width / 1920;
       if (r.left < root.left - 4 * m || r.top < root.top - 4 * m || r.right > root.right + 4 * m || r.bottom > root.bottom + 4 * m) say('cut off', e);

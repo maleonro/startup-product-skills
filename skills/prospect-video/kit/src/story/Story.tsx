@@ -1,7 +1,7 @@
 // Mode C: puts the scenes one after the other, carries the mascot across the transitions and plays the sound.
 import React from 'react';
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from 'remotion';
-import type { AskScene, GroupsScene, MoneyScene, StoryProps, StoryScene, TalkScene } from './types';
+import type { AskScene, GroupsScene, MoneyScene, PhoneScene, StoryProps, StoryScene, TalkScene } from './types';
 import { CUT, cutPasses, storyBeats, storyTimes, TAIL } from './cues.mjs';
 import type { SceneProps, Times } from './ctx';
 import { blink, inn, k, route, type Pos } from './motion';
@@ -13,6 +13,7 @@ import { Hello, Offset } from './Hello';
 import { Probe } from './Probe';
 import * as GroupsM from './Groups';
 import * as TalkM from './Talk';
+import * as PhoneM from './Phone';
 import * as MoneyM from './Money';
 import * as AskM from './Ask';
 
@@ -22,9 +23,9 @@ export const STRIP = 150;
 export const storyFrames = (p: StoryProps) => Math.round(((p.assets.hello?.seconds ?? 0) + p.timeline.total + TAIL) * FPS);
 
 type Enter = { x: number; y: number; r: number; h: number; dips?: boolean };
-const enterOf = (s: StoryScene, T: Times, p: StoryProps): Enter => (s.type === 'groups' ? GroupsM.enter(s) : s.type === 'talk' ? TalkM.enter(s, T) : s.type === 'money' ? MoneyM.enter() : AskM.enter(s, T, p));
-const whereOf = (s: StoryScene, T: Times, t: number, p: StoryProps): Pos => (s.type === 'groups' ? GroupsM.where(s, T, t) : s.type === 'talk' ? TalkM.where(s, T, t) : s.type === 'money' ? MoneyM.where(s, T, t) : AskM.where(s, T, t, p));
-const BG = { groups: 'pale', talk: 'soft', money: 'pale', ask: 'main' } as const;
+const enterOf = (s: StoryScene, T: Times, p: StoryProps): Enter => (s.type === 'groups' ? GroupsM.enter(s) : s.type === 'talk' ? TalkM.enter(s, T) : s.type === 'phone' ? PhoneM.enter(s, T) : s.type === 'money' ? MoneyM.enter() : AskM.enter(s, T, p));
+const whereOf = (s: StoryScene, T: Times, t: number, p: StoryProps): Pos => (s.type === 'groups' ? GroupsM.where(s, T, t) : s.type === 'talk' ? TalkM.where(s, T, t) : s.type === 'phone' ? PhoneM.where(s, T, t) : s.type === 'money' ? MoneyM.where(s, T, t) : AskM.where(s, T, t, p));
+const BG = { groups: 'pale', talk: 'soft', phone: 'soft', money: 'pale', ask: 'main' } as const;
 
 export const Story: React.FC<StoryProps> = (props) => {
   const { video, timeline, assets, draft, probe } = props;
@@ -41,6 +42,7 @@ export const Story: React.FC<StoryProps> = (props) => {
     const base = { t, T: times[i], leave: times[i + 1]?.cut ?? 999, c, props, bot: botAt(`bot${i}`) };
     if (s.type === 'groups') return <GroupsM.Groups {...base} s={s as GroupsScene} />;
     if (s.type === 'talk') return <TalkM.Talk {...base} s={s as TalkScene} />;
+    if (s.type === 'phone') return <PhoneM.Phone {...base} s={s as PhoneScene} />;
     if (s.type === 'money') return <MoneyM.Money {...base} s={s as MoneyScene} />;
     return <AskM.Ask {...base} s={s as AskScene} />;
   };

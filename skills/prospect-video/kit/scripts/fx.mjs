@@ -35,14 +35,14 @@ export function makeFx(video, timeline, file) {
       if (a.tour) put(a.tour, rub(1.05, 200, 700), 0.07);
       if (a.help) { const h = Math.max(a.help, (a.tour ?? -9) + 1.15); put(h, rub(0.6, 200, 700), 0.07); put(h + 0.95, knock(), 0.14); }
     }
-    if (s.type === 'talk') {
-      put(a.show, pop(300, 0.2), 0.16); put(a.show + 0.5, knock(), 0.1);
+    if (s.type === 'talk' || s.type === 'phone') {
+      if (a.show !== undefined) { put(a.show, pop(300, 0.2), 0.16); put(a.show + 0.5, knock(), 0.1); }
       (s.areas ?? []).forEach((_, i) => { put(a[`a${i + 1}`] + 0.1, knock(), 0.09); put(a[`a${i + 1}`] + 0.08, pop(560), 0.1); });
       if (s.areas) put(a.near + 0.85, knock(), 0.14);
-      if (s.request) { put(a.request + 0.45, knock(), 0.16); put(a.match, pop(340, 0.14), 0.1); put(a.match + 0.4, drop(420), 0.3); put(a.match + 0.52, drop(620), 0.15); }
-      (s.chat ?? []).forEach((_, i) => { put(a[`q${i + 1}`], pop(520), 0.16); put(a[`r${i + 1}`], pop(380), 0.16); });
+      if (s.type === 'talk' && s.request) { put(a.request + 0.45, knock(), 0.16); put(a.match, pop(340, 0.14), 0.1); put(a.match + 0.4, drop(420), 0.3); put(a.match + 0.52, drop(620), 0.15); }
+      (s.chat ?? []).forEach((_, i) => { put(a[`q${i + 1}`], pop(520), 0.16); if (s.type === 'phone') put(a[`q${i + 1}`] - 0.08, tone(0.34, () => 88, (t) => 0.5 * Math.sin((Math.PI * t) / 0.34)), 0.2); put(a[`r${i + 1}`], pop(380), 0.16); });
       if (a.tag) { put(a.tag + 0.05, pop(660), 0.14); put(a.tag + 0.2, rub(0.3, 900, 2600), 0.05); }
-      if (a.myth) { put(a.myth + 0.27, knock(), 0.42); put(a.kick - 0.36, rub(0.24, 1500, 4000), 0.14); put(a.kick, knock(), 0.2); put(a.kick + 0.05, rub(0.6, 500, 2000), 0.1); }
+      if (a.myth) { put(a.myth + 0.27, knock(), 0.42); put(a.kick - 0.3, rub(0.24, 1500, 4000), 0.14); put(a.kick, knock(), 0.2); put(a.kick + 0.05, rub(0.6, 500, 2000), 0.1); }
       if (a.rule) { put(a.rule + 0.05, pop(700), 0.18); s.rule.items.forEach((_, i) => { put(a.rule + 0.65 + i * 0.3, pop(880 - 100 * i, 0.1), 0.1); put(a.check - 0.2 + i * 0.4, rub(0.22, 1800, 5000), 0.13); }); put(a.check - 0.2 + s.rule.items.length * 0.4, knock(), 0.16); }
     }
     if (s.type === 'money') {

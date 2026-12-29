@@ -67,7 +67,11 @@ export function readJson(p) {
 /** Reads video.json. In mode C (a file with `scenes`) it checks the story first and adds `beats`, one per spoken line. */
 export function loadVideo(dir) {
   const video = readJson(path.join(dir, 'video.json'));
-  if (!isStory(video)) return video;
+  if (!isStory(video)) {
+    if (video.mode === 'story') die('video.json says "mode": "story" but has no scenes. Copy them from examples/story-bikes.json.');
+    if (!Array.isArray(video.beats)) die('video.json has no scenes (mode C) and no beats (modes A and B).');
+    return video;
+  }
   const bad = problems(video, dir);
   if (bad.length) die(`video.json needs a fix:\n${bad.map((x) => `  - ${x}`).join('\n')}`);
   return { ...video, beats: storyBeats(video) };

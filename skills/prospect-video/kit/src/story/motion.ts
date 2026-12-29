@@ -6,7 +6,9 @@ export const out = Easing.bezier(0.22, 1, 0.36, 1);
 export const io = Easing.bezier(0.65, 0, 0.35, 1);
 export const back = Easing.bezier(0.34, 1.5, 0.64, 1);
 export const lin = Easing.linear;
-export const k = (t: number, xs: number[], ys: number[], e: (n: number) => number = io) => interpolate(t, xs, ys, { easing: e, extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+/** `xs` may come out of order when a part of the scene is not in the JSON: each one is pushed after the one before. */
+const climbing = (xs: number[]) => xs.reduce<number[]>((a, x, i) => [...a, i ? Math.max(x, a[i - 1] + 0.001) : x], []);
+export const k = (t: number, xs: number[], ys: number[], e: (n: number) => number = io) => interpolate(t, climbing(xs), ys, { easing: e, extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 /** 0 to 1, starting at second `at`. */
 export const inn = (t: number, at: number, d = 0.4, e: (n: number) => number = out) => k(t, [at, at + d], [0, 1], e);
 export const blink = (t: number, f = 0) => ((t + f + 31) % 3.1 < 0.13 ? 0.12 : 1);

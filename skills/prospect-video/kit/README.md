@@ -48,7 +48,8 @@ npm run render -- my-video              # out/my-video-v1.mp4  (a few minutes)
 npm run web -- my-video                 # out/my-video-v1-web.mp4, about 14 MB
 ```
 
-- `npm run voices` lists the voices of your account with their ids.
+- `npm run voices` lists the voices of your account with their ids. `npm run voices -- --library es --accent mexican`
+  lists native voices of the public library, each with a link to hear it.
 - `npm run voice -- my-video --dry` shows the character count without calling ElevenLabs.
 - `render` and `frames` rebuild `props.json` from `video.json` themselves, so a visual edit needs no
   voice run. If you changed the **text** of a line, they stop and tell you to run `npm run voice`
@@ -122,6 +123,7 @@ Marks count words, so keep the same number of words, or put the marks in `spoken
 |---|---|---|
 | `groups` | `t2` second title, `g1` `g2` `g3` each group, `t3` third title | `tour` the mascot walks over the groups, `help` it helps the last group |
 | `talk` | `a1` `a2` `a3` areas, `request`, `match` the piece finds its pair, `q1` `r1` first question and answer, `tag`, `q2` `r2`, `myth` the wrong answer falls, `kick` it is kicked away, `rule`, `quote`, `check` the rule is ticked | `show` the mascot arrives, `near` the camera goes to one person |
+| `phone` | `q1` `r1`, `tag`, `q2` `r2`, `myth`, `kick`, `rule`, `quote`, `check`: the same as in `talk` | |
 | `money` | `count`, `total`, `split`, `half`, `after` | `doubt` the question marks over the people |
 | `ask` | `cta` | |
 
@@ -133,7 +135,8 @@ Marks of parts you leave out are not needed.
 meta     locale, label?, header? ("for Bicis Cumbre"), sound? (false: no effects),
          brand { name, color, accent?, font?, logo? }
 mascot?  { shape: block | ball | spark | badge | image, color? }   leave it out: a square with your initial
-people   { role: { hat, hair, hairColor?, shirt, apron?, vest?, coat?, glasses?, beard?, skin? } }
+people   { role: { hat, hair, hairColor?, shirt, apron?, vest?, coat?, stethoscope?, glasses?, beard?, skin? } }
+crowd?   [roles]: who fills the groups and the sum. Default: everybody in people
 uniform? colour of caps and aprons. Default: your brand colour
 hello?   { title, name, role, say?, audio?, from?, to? }            used only if there is a hello clip
 voice?   stability, similarity, style, seed, language
@@ -145,25 +148,55 @@ scenes   [{ type, cut?, lines: [{ id, say, spoken?, pause? }], ... }]
 - **Font**: `Poppins`, `Nunito`, `Space Grotesk` or `Fraunces`. Your own: put `font.woff2` (or ttf, otf) in the
   folder of the video. Check that its license lets you use it.
 - **Logo**: put the file in the folder of the video and write its name in `brand.logo`.
-- **Your mascot**: `"shape": "image"` and `mascot.png` with no background. `badge` is a square with your initial.
+- **Your mascot**: `"shape": "image"` and `mascot.png` (or `.svg`, `.webp`) with no background. `badge` is a square with your initial.
 - **People**: `hat` is `cap`, `helmet`, `chef`, `headset` or `none`; `hair` is `short`, `long`, `bun`, `curly` or
   `bald`; `shirt` is `brand`, `light`, `dark`, `white` or a colour; `apron` is a short name, or `true` for a plain
-  one. `skin` (0 to 4) works only for the person who talks: in groups the kit deals the tones equally.
+  one. `vest` is a safety vest. `coat` is an open white coat over the shirt, for a clinic, a lab or a pharmacy;
+  `stethoscope` goes well with it. `skin` (0 to 4) works only for the person who talks: in groups the kit deals the tones equally.
+- **Customers and staff are different people.** Dress a few of each, and put only the customers in `crowd`:
+  `"crowd": ["patient", "patient2"]`. Without it, the doctor would walk into the group of patients who do not come.
 - **Titles** are two lines with `|` between them. The second one takes your colour.
 
 | Scene | Fields |
 |---|---|
 | `groups` | `titles` (1 to 3), `groups: [{label, mood}]` (2 or 3) |
-| `talk` | `trade`, `title?`, `areas?: [{who, label, icon}]` (2 or 3), `person?`, `request?`, `chat?: [{q, a, mark?}]`, `tag?`, `myth?`, `mythAs?` (`box`, `book`), `rule?: {title, items: [{text, ok}], foot?}`, `quote?: {from, text}` |
-| `money` | `what`, `count`, `each`, `times?`, `currency`, `per`, `split?: {share, label, side}`, `after?`, `source: []`, `badge?` (`spark`, `clock`, `coin`, `none`) |
+| `talk` | `trade`, `place?`, `title?`, `areas?: [{who, label, icon}]` (2 or 3), `person` (who talks; with `areas` it is the first one), `request?`, `chat?: [{q, a, mark?}]`, `tag?`, `myth?`, `mythAs?` (`box`, `book`), `rule?: {title, items: [{text, ok}], foot?}`, `quote?: {from, text}` |
+| `phone` | `person`, `chat: [{q, a, mark?}]`, `contact?` (name on top; default: your brand), `place?`, `title?`, `tag?`, `myth?`, `mythAs?`, `rule?`, `quote?` |
+| `money` | `what`, `count`, `each`, `times?` with `timesUnit`, `currency`, `label`, `per`, `split?: {share, label, side, part?, rest?}`, `after?`, `source: []`, `badge?` (`spark`, `clock`, `coin`, `none`) |
 | `ask` | `question`, `options?: [{label, mood}]` (default: the groups), `cta` |
 
 - `mood`: `happy`, `shrug`, `no`, `worried`, `busy`.
-- `trade`: `paint`, `parts` (hardware, spares), `bakery`, `parcel` (logistics), `document` (offices, software).
-  **Any other trade**: `image`, with `object.png` (no background) in the folder of the video.
+- `trade` is the object on the counter: `paint`, `parts` (hardware, spares), `bakery`, `parcel` (logistics),
+  `document`, `agenda` (clinics, salons, anything with appointments), `screen` (a computer: offices, software).
+  **Any other trade**: `image`, with your own picture in the folder of the video, called `object.png`, `object.svg`,
+  `object.jpg` or `object.webp`. No background, and the thing seen from the front.
+- `place` is the wall behind: `shop`, `warehouse`, `office`, `clinic`, `home` or `none`. Each trade brings its own
+  (`agenda` and `screen`: `office`), so write it only to change it: `"trade": "agenda", "place": "clinic"`.
 - `icon`: `object`, `tool`, `doc`, `chat`, `cart`, `box`, `phone`.
 - `cut`, how a scene comes in: `sweep` (neutral), `roller` (paint), `truck` (logistics).
-- `money`: the kit does the sum: `count` x `each` x `times`. `side` is what the `share` means: `lost` or `won`.
+- `money`: the kit does the sum, `count` x `each` x `times`, and shows every step: "80 sales a month × US$25 × 12 months".
+  `what` is the first step, with its number ("80 sales a month"); `timesUnit` is the last one ("months"). `label` says
+  what the big number is ("in lost sales"). `side` is what the `share` means, `lost` or `won`; `part` and `rest` name
+  the two halves ("you win back", "still lost").
+
+### `talk` or `phone`?
+
+`talk` when your product helps the person who works there: a customer comes, and the product asks the employee.
+`phone` when your product writes to the prospect's customer: a big phone shows the chat, and that customer answers.
+You can use both, one after the other: the patient answers on the phone, then the doctor sees the agenda.
+
+```json
+{ "type": "phone", "cut": "sweep", "place": "home", "person": "owner", "contact": "Vet Norte",
+  "title": "It writes to every owner|on WhatsApp, a day before.",
+  "chat": [
+    { "q": "Hi, Ana. Milo's surgery is tomorrow at 9. Are you coming?", "a": "Yes, see you there." },
+    { "q": "Did you know he cannot eat tonight?", "a": "No. Nobody told me.", "mark": "Nobody told me" }],
+  "tag": "Confirmed",
+  "lines": [
+    { "id": "s3", "say": "How? It writes to every owner on WhatsApp." },
+    { "id": "s4", "say": "{q1}For example, Milo has surgery tomorrow at nine.", "pause": 1.2 },
+    { "id": "s5", "say": "It looks {tag}confirmed. But the app {q2}keeps asking.", "pause": 2.3 }] }
+```
 
 ### The filmed hello
 
@@ -194,7 +227,8 @@ sound effects and all the drawings are made by the code: there is nothing else t
 - `npm run preview` or `check` is slow the first time: Remotion downloads its browser once.
 - "The greeting clip has no sound that can be used": film it again, or run `npm run voice` and the narrator says `hello.say`.
 - "cannot be drawn as an exact block": use a round `count` (20, 40, 60, 80, 100, 200...) and a `share` of 10, 20, 25 or 50.
-
+- `Texts that go away too soon to be read`: shorten the text, or give that line more `pause`. What falls on the counter
+  (`myth`) stays until it can be read, so leave a few words between `{myth}` and `{kick}`.
 - `ElevenLabs answered 401`: the key is wrong. `404` or `422` about the voice: check `ELEVENLABS_VOICE_ID` and the model.
 - A headline lights all at once instead of word by word: its `text` has different words than `say`. That is on purpose for short headlines. To light with the voice, use the same words.
 - Render fails with `NaN` in an input range: an `atWord` points past the last word of the line. Remember it counts from 0.

@@ -15,7 +15,7 @@ export type SceneProps<S extends StoryScene = StoryScene> = {
   /** Draws the mascot of this video. */
   bot: (pos: Pos, face?: { lx?: number; ly?: number; talk?: number; tilt?: number; ring?: boolean }) => React.ReactNode;
 };
-export const roles = (p: StoryProps) => Object.values(p.video.people);
+export const roles = (p: StoryProps) => (p.video.crowd?.length ? p.video.crowd.map((r) => p.video.people[r]) : Object.values(p.video.people));
 
 /** The crowd: five people per group, one of each skin tone. The jobs rotate from group to group, so no job is a tone either. */
 export type Extra = { g: number; n: number; look: Look; tone: number; seed: number };
